@@ -1,0 +1,98 @@
+import { pgTable, text, serial, integer, boolean, timestamp, decimal, varchar } from "drizzle-orm/pg-core";
+import { createInsertSchema, createSelectSchema } from "drizzle-zod";
+import { z } from "zod";
+import { relations } from "drizzle-orm";
+
+export const users = pgTable("users", {
+  id: serial("id").primaryKey(),
+  username: text("username").notNull().unique(),
+  password: text("password").notNull(),
+  role: text("role").notNull().default("admin"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+export const rooms = pgTable("rooms", {
+  id: serial("id").primaryKey(),
+  name: varchar("name", { length: 50 }).notNull().unique(),
+  slug: varchar("slug", { length: 50 }).notNull().unique(),
+  description: text("description").notNull(),
+  shortDescription: text("short_description").notNull(),
+  maxGuests: integer("max_guests").notNull().default(2),
+  amenities: text("amenities").array().notNull().default([]),
+  images: text("images").array().notNull().default([]),
+  isActive: boolean("is_active").notNull().default(true),
+});
+
+export const pricing = pgTable("pricing", {
+  id: serial("id").primaryKey(),
+  roomId: integer("room_id").notNull().references(() => rooms.id),
+  season: varchar("season", { length: 20 }).notNull(), // 'high' or 'low'
+  pricePerNight: decimal("price_per_night", { precision: 8, scale: 2 }).notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+});
+
+export const quotes = pgTable("quotes", {
+  id: serial("id").primaryKey(),
+  firstName: varchar("first_name", { length: 100 }).notNull(),
+  lastName: varchar("last_name", { length: 100 }).notNull(),
+  email: varchar("email", { length: 255 }).notNull(),
+  phone: varchar("phone", { length: 20 }),
+  checkIn: timestamp("check_in").notNull(),
+  checkOut: timestamp("check_out").notNull(),
+  guests: integer("guests").notNull(),
+  preferredRoom: varchar("preferred_room", { length: 50 }),
+  specialRequests: text("special_requests"),
+  additionalServices: text("additional_services").array().default([]),
+  status: varchar("status", { length: 20 }).notNull().default("pending"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+// Relations
+export const roomsRelations = relations(rooms, ({ many }) => ({
+  pricing: many(pricing),
+}));
+
+export const pricingRelations = relations(pricing, ({ one }) => ({
+  room: one(rooms, {
+    fields: [pricing.roomId],
+    references: [rooms.id],
+  }),
+}));
+
+// Schemas for validation
+export const insertUserSchema = createInsertSchema(users).omit({
+  id: true,
+  createdAt: true,
+});
+
+export const insertRoomSchema = createInsertSchema(rooms).omit({
+  id: true,
+});
+
+export const insertPricingSchema = createInsertSchema(pricing).omit({
+  id: true,
+  updatedAt: true,
+});
+
+export const insertQuoteSchema = createInsertSchema(quotes).omit({
+  id: true,
+  createdAt: true,
+  status: true,
+});
+
+export const updatePricingSchema = z.object({
+  pricePerNight: z.string().transform((val) => parseFloat(val)),
+});
+
+// Types
+export type User = typeof users.$inferSelect;
+export type InsertUser = z.infer<typeof insertUserSchema>;
+
+export type Room = typeof rooms.$inferSelect;
+export type InsertRoom = z.infer<typeof insertRoomSchema>;
+
+export type Pricing = typeof pricing.$inferSelect;
+export type InsertPricing = z.infer<typeof insertPricingSchema>;
+
+export type Quote = typeof quotes.$inferSelect;
+export type InsertQuote = z.infer<typeof insertQuoteSchema>;

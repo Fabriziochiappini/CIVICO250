@@ -1,0 +1,344 @@
+import { useState } from "react";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useForm } from "react-hook-form";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { useToast } from "@/hooks/use-toast";
+import { apiRequest } from "@/lib/queryClient";
+import { usePricing, useUpdatePricing } from "@/hooks/use-pricing";
+
+interface LoginFormData {
+  username: string;
+  password: string;
+}
+
+interface Quote {
+  id: number;
+  firstName: string;
+  lastName: string;
+  email: string;
+  phone?: string;
+  checkIn: string;
+  checkOut: string;
+  guests: number;
+  preferredRoom?: string;
+  specialRequests?: string;
+  additionalServices: string[];
+  status: string;
+  createdAt: string;
+}
+
+export default function Admin() {
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [editingPrices, setEditingPrices] = useState<Record<string, string>>({});
+  const { toast } = useToast();
+  const queryClient = useQueryClient();
+
+  const { register, handleSubmit, formState: { errors } } = useForm<LoginFormData>();
+
+  const { data: pricing, isLoading: pricingLoading } = usePricing();
+  const { data: quotes, isLoading: quotesLoading } = useQuery<Quote[]>({
+    queryKey: ["/api/quotes"],
+    enabled: isLoggedIn,
+  });
+
+  const updatePricingMutation = useUpdatePricing();
+
+  const loginMutation = useMutation({
+    mutationFn: async (data: LoginFormData) => {
+      const response = await apiRequest("POST", "/api/auth/login", data);
+      return response.json();
+    },
+    onSuccess: () => {
+      setIsLoggedIn(true);
+      toast({
+        title: "Login effettuato",
+        description: "Benvenuto nel pannello amministratore",
+      });
+    },
+    onError: () => {
+      toast({
+        title: "Errore di login",
+        description: "Credenziali non valide",
+        variant: "destructive",
+      });
+    },
+  });
+
+  const initializeMutation = useMutation({
+    mutationFn: async () => {
+      const response = await apiRequest("POST", "/api/init", {});
+      return response.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/rooms"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/pricing"] });
+      toast({
+        title: "Inizializzazione completata",
+        description: "Dati di base caricati con successo",
+      });
+    },
+  });
+
+  const onLogin = (data: LoginFormData) => {
+    loginMutation.mutate(data);
+  };
+
+  const handlePriceUpdate = (roomId: number, season: string, currentPrice: string) => {
+    const key = `${roomId}-${season}`;
+    const newPrice = editingPrices[key] || currentPrice;
+    
+    updatePricingMutation.mutate({
+      roomId,
+      season,
+      pricePerNight: parseFloat(newPrice),
+    }, {
+      onSuccess: () => {
+        setEditingPrices(prev => {
+          const updated = { ...prev };
+          delete updated[key];
+          return updated;
+        });
+        toast({
+          title: "Prezzo aggiornato",
+          description: "Il prezzo è stato aggiornato con successo",
+        });
+      },
+    });
+  };
+
+  const handlePriceChange = (roomId: number, season: string, value: string) => {
+    const key = `${roomId}-${season}`;
+    setEditingPrices(prev => ({
+      ...prev,
+      [key]: value,
+    }));
+  };
+
+  const formatDate = (dateString: string) => {
+    return new Date(dateString).toLocaleDateString('it-IT');
+  };
+
+  const formatDateTime = (dateString: string) => {
+    return new Date(dateString).toLocaleString('it-IT');
+  };
+
+  if (!isLoggedIn) {
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <Card className="w-full max-w-md">
+          <CardHeader>
+            <CardTitle>Accesso Amministratore</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <form onSubmit={handleSubmit(onLogin)} className="space-y-4">
+              <div>
+                <Label htmlFor="username">Username</Label>
+                <Input
+                  id="username"
+                  {...register("username", { required: "Username richiesto" })}
+                  className={errors.username ? "border-destructive" : ""}
+                />
+                {errors.username && (
+                  <p className="text-sm text-destructive mt-1">{errors.username.message}</p>
+                )}
+              </div>
+              
+              <div>
+                <Label htmlFor="password">Password</Label>
+                <Input
+                  id="password"
+                  type="password"
+                  {...register("password", { required: "Password richiesta" })}
+                  className={errors.password ? "border-destructive" : ""}
+                />
+                {errors.password && (
+                  <p className="text-sm text-destructive mt-1">{errors.password.message}</p>
+                )}
+              </div>
+              
+              <Button 
+                type="submit" 
+                className="w-full" 
+                disabled={loginMutation.isPending}
+              >
+                {loginMutation.isPending ? "Accesso in corso..." : "Accedi"}
+              </Button>
+            </form>
+
+            <div className="mt-6 pt-6 border-t">
+              <Button 
+                variant="outline" 
+                className="w-full"
+                onClick={() => initializeMutation.mutate()}
+                disabled={initializeMutation.isPending}
+              >
+                {initializeMutation.isPending ? "Inizializzazione..." : "Inizializza Dati"}
+              </Button>
+              <p className="text-xs text-muted-foreground mt-2 text-center">
+                Clicca per creare l'admin e i dati di base
+              </p>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-background">
+      <div className="max-w-7xl mx-auto container-padding py-8">
+        <div className="flex justify-between items-center mb-8">
+          <h1 className="text-3xl font-bold">Pannello Amministratore</h1>
+          <Button variant="outline" onClick={() => setIsLoggedIn(false)}>
+            Logout
+          </Button>
+        </div>
+
+        <Tabs defaultValue="pricing" className="space-y-6">
+          <TabsList>
+            <TabsTrigger value="pricing">Gestione Prezzi</TabsTrigger>
+            <TabsTrigger value="quotes">Richieste Preventivo</TabsTrigger>
+          </TabsList>
+
+          <TabsContent value="pricing" className="space-y-6">
+            <Card>
+              <CardHeader>
+                <CardTitle>Gestione Prezzi</CardTitle>
+              </CardHeader>
+              <CardContent>
+                {pricingLoading ? (
+                  <div>Caricamento prezzi...</div>
+                ) : (
+                  <div className="space-y-6">
+                    {pricing?.reduce((acc, item) => {
+                      const roomName = item.room.name;
+                      if (!acc[roomName]) {
+                        acc[roomName] = [];
+                      }
+                      acc[roomName].push(item);
+                      return acc;
+                    }, {} as Record<string, typeof pricing>)
+                    && Object.entries(
+                      pricing.reduce((acc, item) => {
+                        const roomName = item.room.name;
+                        if (!acc[roomName]) {
+                          acc[roomName] = [];
+                        }
+                        acc[roomName].push(item);
+                        return acc;
+                      }, {} as Record<string, typeof pricing>)
+                    ).map(([roomName, roomPricing]) => (
+                      <div key={roomName} className="border rounded-lg p-4">
+                        <h3 className="text-lg font-semibold mb-4">Camera {roomName}</h3>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                          {roomPricing.map((price) => {
+                            const key = `${price.roomId}-${price.season}`;
+                            const isEditing = key in editingPrices;
+                            const currentValue = isEditing 
+                              ? editingPrices[key] 
+                              : price.pricePerNight;
+
+                            return (
+                              <div key={key} className="flex items-center space-x-2">
+                                <Label className="w-24">
+                                  {price.season === 'high' ? 'Alta' : 'Bassa'}:
+                                </Label>
+                                <Input
+                                  type="number"
+                                  value={currentValue}
+                                  onChange={(e) => handlePriceChange(price.roomId, price.season, e.target.value)}
+                                  className="w-20"
+                                />
+                                <span>€/notte</span>
+                                <Button
+                                  size="sm"
+                                  onClick={() => handlePriceUpdate(price.roomId, price.season, price.pricePerNight)}
+                                  disabled={updatePricingMutation.isPending || !isEditing}
+                                >
+                                  Aggiorna
+                                </Button>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </CardContent>
+            </Card>
+          </TabsContent>
+
+          <TabsContent value="quotes" className="space-y-6">
+            <Card>
+              <CardHeader>
+                <CardTitle>Richieste Preventivo</CardTitle>
+              </CardHeader>
+              <CardContent>
+                {quotesLoading ? (
+                  <div>Caricamento richieste...</div>
+                ) : quotes && quotes.length > 0 ? (
+                  <div className="space-y-4">
+                    {quotes.map((quote) => (
+                      <div key={quote.id} className="border rounded-lg p-4">
+                        <div className="grid md:grid-cols-2 gap-4">
+                          <div>
+                            <h4 className="font-semibold">
+                              {quote.firstName} {quote.lastName}
+                            </h4>
+                            <p className="text-sm text-muted-foreground">{quote.email}</p>
+                            {quote.phone && (
+                              <p className="text-sm text-muted-foreground">{quote.phone}</p>
+                            )}
+                          </div>
+                          <div>
+                            <p className="text-sm">
+                              <strong>Periodo:</strong> {formatDate(quote.checkIn)} - {formatDate(quote.checkOut)}
+                            </p>
+                            <p className="text-sm">
+                              <strong>Ospiti:</strong> {quote.guests}
+                            </p>
+                            {quote.preferredRoom && (
+                              <p className="text-sm">
+                                <strong>Camera preferita:</strong> {quote.preferredRoom}
+                              </p>
+                            )}
+                            <p className="text-sm">
+                              <strong>Richiesta il:</strong> {formatDateTime(quote.createdAt)}
+                            </p>
+                          </div>
+                        </div>
+                        
+                        {quote.specialRequests && (
+                          <div className="mt-4">
+                            <strong className="text-sm">Richieste speciali:</strong>
+                            <p className="text-sm text-muted-foreground">{quote.specialRequests}</p>
+                          </div>
+                        )}
+                        
+                        {quote.additionalServices.length > 0 && (
+                          <div className="mt-4">
+                            <strong className="text-sm">Servizi aggiuntivi:</strong>
+                            <p className="text-sm text-muted-foreground">
+                              {quote.additionalServices.join(", ")}
+                            </p>
+                          </div>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <p className="text-muted-foreground">Nessuna richiesta di preventivo ancora ricevuta.</p>
+                )}
+              </CardContent>
+            </Card>
+          </TabsContent>
+        </Tabs>
+      </div>
+    </div>
+  );
+}

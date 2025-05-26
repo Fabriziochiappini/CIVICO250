@@ -1,0 +1,182 @@
+import type { Express } from "express";
+import { createServer, type Server } from "http";
+import { storage } from "./storage";
+import { insertQuoteSchema, updatePricingSchema } from "@shared/schema";
+import bcrypt from "bcrypt";
+
+export async function registerRoutes(app: Express): Promise<Server> {
+  // Get all rooms
+  app.get("/api/rooms", async (req, res) => {
+    try {
+      const rooms = await storage.getAllRooms();
+      res.json(rooms);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch rooms" });
+    }
+  });
+
+  // Get room by slug
+  app.get("/api/rooms/:slug", async (req, res) => {
+    try {
+      const room = await storage.getRoomBySlug(req.params.slug);
+      if (!room) {
+        return res.status(404).json({ message: "Room not found" });
+      }
+      res.json(room);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch room" });
+    }
+  });
+
+  // Get all pricing
+  app.get("/api/pricing", async (req, res) => {
+    try {
+      const pricing = await storage.getAllPricing();
+      res.json(pricing);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch pricing" });
+    }
+  });
+
+  // Update pricing (admin only)
+  app.patch("/api/pricing/:roomId/:season", async (req, res) => {
+    try {
+      const { roomId, season } = req.params;
+      const validated = updatePricingSchema.parse(req.body);
+      
+      const updatedPricing = await storage.updatePricing(
+        parseInt(roomId), 
+        season, 
+        validated.pricePerNight.toString()
+      );
+      
+      res.json(updatedPricing);
+    } catch (error) {
+      res.status(400).json({ message: "Failed to update pricing" });
+    }
+  });
+
+  // Create quote request
+  app.post("/api/quotes", async (req, res) => {
+    try {
+      const validated = insertQuoteSchema.parse(req.body);
+      const quote = await storage.createQuote(validated);
+      res.status(201).json(quote);
+    } catch (error) {
+      res.status(400).json({ message: "Failed to create quote request" });
+    }
+  });
+
+  // Get all quotes (admin only)
+  app.get("/api/quotes", async (req, res) => {
+    try {
+      const quotes = await storage.getAllQuotes();
+      res.json(quotes);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch quotes" });
+    }
+  });
+
+  // Admin login
+  app.post("/api/auth/login", async (req, res) => {
+    try {
+      const { username, password } = req.body;
+      
+      if (!username || !password) {
+        return res.status(400).json({ message: "Username and password required" });
+      }
+
+      const user = await storage.getUserByUsername(username);
+      if (!user) {
+        return res.status(401).json({ message: "Invalid credentials" });
+      }
+
+      const isValid = await bcrypt.compare(password, user.password);
+      if (!isValid) {
+        return res.status(401).json({ message: "Invalid credentials" });
+      }
+
+      res.json({ 
+        message: "Login successful", 
+        user: { id: user.id, username: user.username, role: user.role }
+      });
+    } catch (error) {
+      res.status(500).json({ message: "Login failed" });
+    }
+  });
+
+  // Initialize default data if needed
+  app.post("/api/init", async (req, res) => {
+    try {
+      // Check if admin user exists
+      const existingAdmin = await storage.getUserByUsername("admin");
+      if (!existingAdmin) {
+        const hashedPassword = await bcrypt.hash("casaadriatica2024", 10);
+        await storage.createUser({
+          username: "admin",
+          password: hashedPassword,
+          role: "admin"
+        });
+      }
+
+      // Check if rooms exist
+      const existingRooms = await storage.getAllRooms();
+      if (existingRooms.length === 0) {
+        // Create default rooms
+        const defaultRooms = [
+          {
+            name: "Maria",
+            slug: "maria",
+            description: "Elegante camera matrimoniale con vista mare, arredata in stile moderno con tonalità calde e accoglienti. Perfetta per una fuga romantica.",
+            shortDescription: "Elegante camera matrimoniale con vista mare",
+            maxGuests: 2,
+            amenities: ["Bagno privato", "Vista mare", "A/C", "WiFi", "TV", "Minibar"],
+            images: ["https://images.unsplash.com/photo-1611892440504-42a792e24d32?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"]
+          },
+          {
+            name: "Noemi",
+            slug: "noemi",
+            description: "Accogliente camera doppia con atmosfera romantica, perfetta per coppie in cerca di intimità e comfort moderni.",
+            shortDescription: "Accogliente camera doppia romantica",
+            maxGuests: 2,
+            amenities: ["Letto matrimoniale", "Minibar", "TV satellitare", "A/C", "WiFi"],
+            images: ["https://images.unsplash.com/photo-1566665797739-1674de7a421a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"]
+          },
+          {
+            name: "Elisa",
+            slug: "elisa",
+            description: "Luminosa camera familiare con spazio extra, ideale per famiglie o gruppi di amici in viaggio insieme.",
+            shortDescription: "Luminosa camera familiare spaziosa",
+            maxGuests: 3,
+            amenities: ["3 posti letto", "Spazio lavoro", "Balcone", "A/C", "WiFi", "TV"],
+            images: ["https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"]
+          },
+          {
+            name: "Monika",
+            slug: "monika",
+            description: "Suite deluxe con vista mare parziale, arredata con gusto raffinato e dotata di tutti i comfort premium.",
+            shortDescription: "Suite deluxe con vista mare parziale",
+            maxGuests: 3,
+            amenities: ["Vista mare", "Jacuzzi", "Suite", "Minibar premium", "A/C", "WiFi", "TV"],
+            images: ["https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"]
+          }
+        ];
+
+        for (const room of defaultRooms) {
+          const createdRoom = await storage.createRoom(room);
+          
+          // Create default pricing
+          await storage.updatePricing(createdRoom.id, "high", room.name === "Maria" ? "85" : room.name === "Noemi" ? "80" : room.name === "Elisa" ? "95" : "120");
+          await storage.updatePricing(createdRoom.id, "low", room.name === "Maria" ? "65" : room.name === "Noemi" ? "60" : room.name === "Elisa" ? "75" : "95");
+        }
+      }
+
+      res.json({ message: "Initialization complete" });
+    } catch (error) {
+      res.status(500).json({ message: "Initialization failed" });
+    }
+  });
+
+  const httpServer = createServer(app);
+  return httpServer;
+}
