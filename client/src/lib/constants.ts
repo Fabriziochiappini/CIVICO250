@@ -1,5 +1,5 @@
 export const CONTACT_INFO = {
-  name: "B&B Casa Adriatica",
+  name: "B&B Civico 250",
   address: "Via Adriatica 24",
   city: "Pescara",
   postalCode: "65121",

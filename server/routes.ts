@@ -52,7 +52,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       res.json(updatedPricing);
     } catch (error) {
-      res.status(400).json({ message: "Failed to update pricing" });
+      console.error("Pricing update error:", error);
+      res.status(400).json({ message: "Failed to update pricing", error: error.message });
     }
   });
 
