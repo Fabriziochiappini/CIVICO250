@@ -32,13 +32,13 @@ export function Navbar() {
           <div className="hidden md:flex items-center space-x-8">
             {navItems.map((item) => (
               <Link key={item.path} href={item.path}>
-                <a className={`transition-colors duration-200 ${
+                <span className={`transition-colors duration-200 cursor-pointer ${
                   isActive(item.path) 
                     ? "text-primary font-medium" 
                     : "text-foreground hover:text-primary"
                 }`}>
                   {item.label}
-                </a>
+                </span>
               </Link>
             ))}
             <Link href="/preventivo">
@@ -64,8 +64,8 @@ export function Navbar() {
             <div className="px-4 py-2 space-y-2">
               {navItems.map((item) => (
                 <Link key={item.path} href={item.path}>
-                  <a 
-                    className={`block py-2 transition-colors ${
+                  <span 
+                    className={`block py-2 transition-colors cursor-pointer ${
                       isActive(item.path) 
                         ? "text-primary font-medium" 
                         : "text-foreground hover:text-primary"
@@ -73,7 +73,7 @@ export function Navbar() {
                     onClick={() => setIsMobileMenuOpen(false)}
                   >
                     {item.label}
-                  </a>
+                  </span>
                 </Link>
               ))}
               <Link href="/preventivo">
