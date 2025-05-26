@@ -231,7 +231,7 @@ export default function Quote() {
                       <SelectValue placeholder="Nessuna preferenza" />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="">Nessuna preferenza</SelectItem>
+                      <SelectItem value="none">Nessuna preferenza</SelectItem>
                       {rooms?.map((room) => (
                         <SelectItem key={room.id} value={room.slug}>
                           Camera {room.name}
