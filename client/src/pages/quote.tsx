@@ -52,12 +52,19 @@ export default function Quote() {
 
   const createQuoteMutation = useMutation({
     mutationFn: async (data: QuoteFormData) => {
-      const response = await apiRequest("POST", "/api/quotes", {
-        ...data,
+      const payload = {
+        firstName: data.firstName,
+        lastName: data.lastName,
+        email: data.email,
+        phone: data.phone || null,
         checkIn: new Date(data.checkIn).toISOString(),
         checkOut: new Date(data.checkOut).toISOString(),
+        guests: data.guests,
+        preferredRoom: data.preferredRoom === "none" ? null : data.preferredRoom,
+        specialRequests: data.specialRequests || null,
         additionalServices: selectedServices,
-      });
+      };
+      const response = await apiRequest("POST", "/api/quotes", payload);
       return response.json();
     },
     onSuccess: () => {
