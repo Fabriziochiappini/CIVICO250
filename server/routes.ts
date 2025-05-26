@@ -64,7 +64,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const quote = await storage.createQuote(validated);
       res.status(201).json(quote);
     } catch (error) {
-      res.status(400).json({ message: "Failed to create quote request" });
+      console.error("Quote creation error:", error);
+      res.status(400).json({ message: "Failed to create quote request", error: error.message });
     }
   });
 
