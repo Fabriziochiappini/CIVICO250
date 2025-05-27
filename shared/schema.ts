@@ -78,6 +78,9 @@ export const insertQuoteSchema = createInsertSchema(quotes).omit({
   id: true,
   createdAt: true,
   status: true,
+}).extend({
+  checkIn: z.string().transform((val) => new Date(val)),
+  checkOut: z.string().transform((val) => new Date(val)),
 });
 
 export const updatePricingSchema = z.object({
