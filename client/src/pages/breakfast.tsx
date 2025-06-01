@@ -55,8 +55,8 @@ export default function Breakfast() {
             Galleria fotografica della colazione
           </h2>
           
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-            {/* Prima riga - 3 foto */}
+          <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4">
+            {/* Prima riga - 4 foto */}
             <div className="aspect-square">
               <img 
                 src={breakfast1} 
@@ -78,16 +78,16 @@ export default function Breakfast() {
                 className="w-full h-full object-cover rounded-lg shadow-sm hover:shadow-md transition-shadow"
               />
             </div>
-
-            {/* Seconda riga - foto più grande + 2 normali */}
-            <div className="md:col-span-2 aspect-video">
+            <div className="aspect-square">
               <img 
                 src={breakfast4} 
                 alt="Tavolo colazione preparato" 
                 className="w-full h-full object-cover rounded-lg shadow-sm hover:shadow-md transition-shadow"
               />
             </div>
-            <div className="aspect-square">
+
+            {/* Seconda riga - foto più grande + 2 normali */}
+            <div className="md:col-span-2 lg:col-span-2 aspect-video">
               <img 
                 src={breakfast5} 
                 alt="Dolci freschi" 
@@ -101,8 +101,6 @@ export default function Breakfast() {
                 className="w-full h-full object-cover rounded-lg shadow-sm hover:shadow-md transition-shadow"
               />
             </div>
-
-            {/* Terza riga - layout misto */}
             <div className="aspect-square">
               <img 
                 src={breakfast7} 
@@ -110,6 +108,8 @@ export default function Breakfast() {
                 className="w-full h-full object-cover rounded-lg shadow-sm hover:shadow-md transition-shadow"
               />
             </div>
+
+            {/* Terza riga - 4 foto normali */}
             <div className="aspect-square">
               <img 
                 src={breakfast8} 
@@ -131,16 +131,16 @@ export default function Breakfast() {
                 className="w-full h-full object-cover rounded-lg shadow-sm hover:shadow-md transition-shadow"
               />
             </div>
-
-            {/* Quarta riga - ultimi 2 */}
-            <div className="md:col-span-2 aspect-video">
+            <div className="aspect-square">
               <img 
                 src={breakfast11} 
                 alt="Sala colazione" 
                 className="w-full h-full object-cover rounded-lg shadow-sm hover:shadow-md transition-shadow"
               />
             </div>
-            <div className="aspect-square">
+
+            {/* Ultima foto centrata */}
+            <div className="md:col-start-2 lg:col-start-2 lg:col-span-2 aspect-video">
               <img 
                 src={breakfast12} 
                 alt="Dettagli colazione" 
