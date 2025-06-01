@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import breakfast1 from "@assets/WhatsApp Image 2025-05-30 at 19.52.33.jpeg";
 import breakfast2 from "@assets/WhatsApp Image 2025-05-30 at 19.52.34 (2).jpeg";
@@ -13,7 +14,16 @@ import breakfast10 from "@assets/WhatsApp Image 2025-05-30 at 19.52.33 (2).jpeg"
 import breakfast11 from "@assets/WhatsApp Image 2025-05-30 at 19.52.35.jpeg";
 import breakfast12 from "@assets/WhatsApp Image 2025-05-30 at 19.52.34 (5).jpeg";
 
-const images = [
+interface BreakfastImage {
+  id: number;
+  filename: string;
+  originalName: string;
+  description?: string;
+  isActive: boolean;
+  uploadedAt: string;
+}
+
+const staticImages = [
   { src: breakfast1, alt: "Colazione B&B Civico 250" },
   { src: breakfast2, alt: "Prodotti freschi colazione" },
   { src: breakfast3, alt: "Buffet colazione" },
@@ -32,6 +42,20 @@ export default function Breakfast() {
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
 
+  // Fetch uploaded images from database
+  const { data: uploadedImages } = useQuery<BreakfastImage[]>({
+    queryKey: ["/api/breakfast-images"],
+  });
+
+  // Combine static images with uploaded images
+  const allImages = [
+    ...staticImages,
+    ...(uploadedImages?.map(img => ({
+      src: `/uploads/breakfast/${img.filename}`,
+      alt: img.description || img.originalName
+    })) || [])
+  ];
+
   const openLightbox = (index: number) => {
     setCurrentImageIndex(index);
     setLightboxOpen(true);
@@ -42,11 +66,11 @@ export default function Breakfast() {
   };
 
   const nextImage = () => {
-    setCurrentImageIndex((prev) => (prev + 1) % images.length);
+    setCurrentImageIndex((prev) => (prev + 1) % allImages.length);
   };
 
   const prevImage = () => {
-    setCurrentImageIndex((prev) => (prev - 1 + images.length) % images.length);
+    setCurrentImageIndex((prev) => (prev - 1 + allImages.length) % allImages.length);
   };
   return (
     <div className="min-h-screen bg-gradient-to-br from-orange-50 to-yellow-50">

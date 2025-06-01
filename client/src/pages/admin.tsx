@@ -297,6 +297,7 @@ export default function Admin() {
           <TabsList>
             <TabsTrigger value="pricing">Gestione Prezzi</TabsTrigger>
             <TabsTrigger value="quotes">Richieste Preventivo</TabsTrigger>
+            <TabsTrigger value="breakfast">Foto Colazione</TabsTrigger>
           </TabsList>
 
           <TabsContent value="pricing" className="space-y-6">
@@ -429,6 +430,110 @@ export default function Admin() {
                 ) : (
                   <p className="text-muted-foreground">Nessuna richiesta di preventivo ancora ricevuta.</p>
                 )}
+              </CardContent>
+            </Card>
+          </TabsContent>
+
+          <TabsContent value="breakfast" className="space-y-6">
+            <Card>
+              <CardHeader>
+                <CardTitle>Gestione Foto Colazione</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-6">
+                {/* Upload Section */}
+                <div className="border-2 border-dashed border-border rounded-lg p-6">
+                  <div className="space-y-4">
+                    <div className="flex items-center gap-4">
+                      <Upload className="h-8 w-8 text-muted-foreground" />
+                      <div>
+                        <h3 className="font-semibold">Carica nuova foto</h3>
+                        <p className="text-sm text-muted-foreground">
+                          Seleziona un'immagine per la galleria della colazione
+                        </p>
+                      </div>
+                    </div>
+                    
+                    <div className="space-y-4">
+                      <div>
+                        <Label htmlFor="image-file">Seleziona foto</Label>
+                        <Input
+                          id="image-file"
+                          type="file"
+                          accept="image/*"
+                          onChange={handleFileSelect}
+                          className="mt-1"
+                        />
+                      </div>
+                      
+                      <div>
+                        <Label htmlFor="image-description">Descrizione (opzionale)</Label>
+                        <Input
+                          id="image-description"
+                          value={imageDescription}
+                          onChange={(e) => setImageDescription(e.target.value)}
+                          placeholder="Descrizione della foto..."
+                          className="mt-1"
+                        />
+                      </div>
+                      
+                      <Button 
+                        onClick={handleUploadImage}
+                        disabled={!selectedFile || uploadImageMutation.isPending}
+                        className="w-full"
+                      >
+                        {uploadImageMutation.isPending ? "Caricamento..." : "Carica Foto"}
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Images Grid */}
+                <div>
+                  <h3 className="font-semibold mb-4">Foto Caricate ({breakfastImages?.length || 0})</h3>
+                  {imagesLoading ? (
+                    <div className="text-center py-8">
+                      <p>Caricamento foto...</p>
+                    </div>
+                  ) : breakfastImages && breakfastImages.length > 0 ? (
+                    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                      {breakfastImages.map((image) => (
+                        <div key={image.id} className="relative group">
+                          <div className="aspect-square bg-muted rounded-lg overflow-hidden">
+                            <img
+                              src={`/uploads/breakfast/${image.filename}`}
+                              alt={image.description || image.originalName}
+                              className="w-full h-full object-cover"
+                            />
+                          </div>
+                          <div className="absolute inset-0 bg-black/0 group-hover:bg-black/50 transition-colors rounded-lg">
+                            <Button
+                              variant="destructive"
+                              size="sm"
+                              className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity"
+                              onClick={() => deleteImageMutation.mutate(image.id)}
+                              disabled={deleteImageMutation.isPending}
+                            >
+                              <Trash2 className="h-4 w-4" />
+                            </Button>
+                          </div>
+                          {image.description && (
+                            <p className="mt-2 text-xs text-muted-foreground truncate">
+                              {image.description}
+                            </p>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <div className="text-center py-8 border-2 border-dashed border-border rounded-lg">
+                      <ImageIcon className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
+                      <p className="text-muted-foreground">Nessuna foto caricata ancora</p>
+                      <p className="text-sm text-muted-foreground">
+                        Le foto caricate appariranno automaticamente nella galleria della colazione
+                      </p>
+                    </div>
+                  )}
+                </div>
               </CardContent>
             </Card>
           </TabsContent>
