@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import { ChevronDown } from "lucide-react";
-import heroImage from "@assets/552828518.jpg";
+import heroImage from "@assets/WhatsApp Image 2025-05-30 at 19.12.05.jpeg";
 
 export function HeroSection() {
   return (
