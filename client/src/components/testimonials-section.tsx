@@ -7,12 +7,12 @@ import { it } from "date-fns/locale";
 import type { Review } from "@shared/schema";
 
 export function TestimonialsSection() {
-  const { data: reviews = [], isLoading } = useQuery({
+  const { data: reviews = [], isLoading } = useQuery<Review[]>({
     queryKey: ["/api/reviews"],
     queryFn: async () => {
       const response = await fetch("/api/reviews");
       if (!response.ok) throw new Error("Failed to fetch reviews");
-      return response.json() as Review[];
+      return response.json();
     },
   });
 

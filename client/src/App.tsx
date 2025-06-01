@@ -18,6 +18,7 @@ import Quote from "@/pages/quote";
 import Admin from "@/pages/admin";
 import Privacy from "@/pages/privacy";
 import Breakfast from "@/pages/breakfast";
+import Recensione from "@/pages/recensione";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -33,6 +34,7 @@ function Router() {
       <Route path="/admin" component={Admin} />
       <Route path="/privacy" component={Privacy} />
       <Route path="/colazione" component={Breakfast} />
+      <Route path="/recensione" component={Recensione} />
       <Route component={NotFound} />
     </Switch>
   );

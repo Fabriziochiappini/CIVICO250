@@ -3,6 +3,7 @@ import { IntroSection } from "@/components/intro-section";
 import { ServicesSection } from "@/components/services-section";
 import { RoomsGrid } from "@/components/rooms-grid";
 import { BreakfastSection } from "@/components/breakfast-section";
+import { TestimonialsSection } from "@/components/testimonials-section";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import { Award, Heart } from "lucide-react";
@@ -34,6 +35,8 @@ export default function Home() {
       </section>
 
       <BreakfastSection />
+      
+      <TestimonialsSection />
 
       {/* About Preview Section */}
       <section className="section-padding bg-white">
