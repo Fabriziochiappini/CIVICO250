@@ -9,6 +9,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
 import { usePricing, useUpdatePricing } from "@/hooks/use-pricing";
+import { Upload, Trash2, Image as ImageIcon } from "lucide-react";
 
 interface LoginFormData {
   username: string;
@@ -31,9 +32,20 @@ interface Quote {
   createdAt: string;
 }
 
+interface BreakfastImage {
+  id: number;
+  filename: string;
+  originalName: string;
+  description?: string;
+  isActive: boolean;
+  uploadedAt: string;
+}
+
 export default function Admin() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [editingPrices, setEditingPrices] = useState<Record<string, string>>({});
+  const [selectedFile, setSelectedFile] = useState<File | null>(null);
+  const [imageDescription, setImageDescription] = useState("");
   const { toast } = useToast();
   const queryClient = useQueryClient();
 
@@ -45,7 +57,68 @@ export default function Admin() {
     enabled: isLoggedIn,
   });
 
+  const { data: breakfastImages, isLoading: imagesLoading } = useQuery<BreakfastImage[]>({
+    queryKey: ["/api/breakfast-images"],
+    enabled: isLoggedIn,
+  });
+
   const updatePricingMutation = useUpdatePricing();
+
+  const uploadImageMutation = useMutation({
+    mutationFn: async (data: { file: File; description: string }) => {
+      const formData = new FormData();
+      formData.append('image', data.file);
+      formData.append('description', data.description);
+      
+      const response = await fetch("/api/breakfast-images", {
+        method: "POST",
+        body: formData,
+      });
+      
+      if (!response.ok) {
+        throw new Error('Upload failed');
+      }
+      
+      return response.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/breakfast-images"] });
+      setSelectedFile(null);
+      setImageDescription("");
+      toast({
+        title: "Successo",
+        description: "Foto caricata con successo!",
+      });
+    },
+    onError: () => {
+      toast({
+        title: "Errore",
+        description: "Errore durante il caricamento della foto",
+        variant: "destructive",
+      });
+    },
+  });
+
+  const deleteImageMutation = useMutation({
+    mutationFn: async (imageId: number) => {
+      const response = await apiRequest("DELETE", `/api/breakfast-images/${imageId}`);
+      return response;
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/breakfast-images"] });
+      toast({
+        title: "Successo",
+        description: "Foto eliminata con successo!",
+      });
+    },
+    onError: () => {
+      toast({
+        title: "Errore",
+        description: "Errore durante l'eliminazione della foto",
+        variant: "destructive",
+      });
+    },
+  });
 
   const loginMutation = useMutation({
     mutationFn: async (data: LoginFormData) => {
@@ -124,6 +197,28 @@ export default function Admin() {
 
   const formatDateTime = (dateString: string) => {
     return new Date(dateString).toLocaleString('it-IT');
+  };
+
+  const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (e.target.files && e.target.files[0]) {
+      setSelectedFile(e.target.files[0]);
+    }
+  };
+
+  const handleUploadImage = () => {
+    if (!selectedFile) {
+      toast({
+        title: "Errore",
+        description: "Seleziona prima una foto",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    uploadImageMutation.mutate({
+      file: selectedFile,
+      description: imageDescription,
+    });
   };
 
   if (!isLoggedIn) {
