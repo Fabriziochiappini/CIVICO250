@@ -1,3 +1,5 @@
+import { useState } from "react";
+import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import breakfast1 from "@assets/WhatsApp Image 2025-05-30 at 19.52.33.jpeg";
 import breakfast2 from "@assets/WhatsApp Image 2025-05-30 at 19.52.34 (2).jpeg";
 import breakfast3 from "@assets/WhatsApp Image 2025-05-30 at 19.52.05.jpeg";
@@ -11,7 +13,41 @@ import breakfast10 from "@assets/WhatsApp Image 2025-05-30 at 19.52.33 (2).jpeg"
 import breakfast11 from "@assets/WhatsApp Image 2025-05-30 at 19.52.35.jpeg";
 import breakfast12 from "@assets/WhatsApp Image 2025-05-30 at 19.52.34 (5).jpeg";
 
+const images = [
+  { src: breakfast1, alt: "Colazione B&B Civico 250" },
+  { src: breakfast2, alt: "Prodotti freschi colazione" },
+  { src: breakfast3, alt: "Buffet colazione" },
+  { src: breakfast4, alt: "Tavolo colazione preparato" },
+  { src: breakfast5, alt: "Dolci freschi" },
+  { src: breakfast6, alt: "Caffè e cornetti" },
+  { src: breakfast7, alt: "Frutta fresca" },
+  { src: breakfast8, alt: "Marmellate fatte in casa" },
+  { src: breakfast9, alt: "Pane e prodotti da forno" },
+  { src: breakfast10, alt: "Succhi e bevande" },
+  { src: breakfast11, alt: "Sala colazione" },
+  { src: breakfast12, alt: "Dettagli colazione" }
+];
+
 export default function Breakfast() {
+  const [lightboxOpen, setLightboxOpen] = useState(false);
+  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+
+  const openLightbox = (index: number) => {
+    setCurrentImageIndex(index);
+    setLightboxOpen(true);
+  };
+
+  const closeLightbox = () => {
+    setLightboxOpen(false);
+  };
+
+  const nextImage = () => {
+    setCurrentImageIndex((prev) => (prev + 1) % images.length);
+  };
+
+  const prevImage = () => {
+    setCurrentImageIndex((prev) => (prev - 1 + images.length) % images.length);
+  };
   return (
     <div className="min-h-screen bg-gradient-to-br from-orange-50 to-yellow-50">
       {/* Hero Section */}
@@ -56,98 +92,72 @@ export default function Breakfast() {
           </h2>
           
           <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4">
-            {/* Prima riga - 4 foto */}
-            <div className="aspect-square">
-              <img 
-                src={breakfast1} 
-                alt="Colazione B&B Civico 250" 
-                className="w-full h-full object-cover rounded-lg shadow-sm hover:shadow-md transition-shadow"
-              />
-            </div>
-            <div className="aspect-square">
-              <img 
-                src={breakfast2} 
-                alt="Prodotti freschi colazione" 
-                className="w-full h-full object-cover rounded-lg shadow-sm hover:shadow-md transition-shadow"
-              />
-            </div>
-            <div className="aspect-square">
-              <img 
-                src={breakfast3} 
-                alt="Buffet colazione" 
-                className="w-full h-full object-cover rounded-lg shadow-sm hover:shadow-md transition-shadow"
-              />
-            </div>
-            <div className="aspect-square">
-              <img 
-                src={breakfast4} 
-                alt="Tavolo colazione preparato" 
-                className="w-full h-full object-cover rounded-lg shadow-sm hover:shadow-md transition-shadow"
-              />
-            </div>
-
-            {/* Seconda riga - foto più grande + 2 normali */}
-            <div className="md:col-span-2 lg:col-span-2 aspect-video">
-              <img 
-                src={breakfast5} 
-                alt="Dolci freschi" 
-                className="w-full h-full object-cover rounded-lg shadow-sm hover:shadow-md transition-shadow"
-              />
-            </div>
-            <div className="aspect-square">
-              <img 
-                src={breakfast6} 
-                alt="Caffè e cornetti" 
-                className="w-full h-full object-cover rounded-lg shadow-sm hover:shadow-md transition-shadow"
-              />
-            </div>
-            <div className="aspect-square">
-              <img 
-                src={breakfast7} 
-                alt="Frutta fresca" 
-                className="w-full h-full object-cover rounded-lg shadow-sm hover:shadow-md transition-shadow"
-              />
-            </div>
-
-            {/* Terza riga - 4 foto normali */}
-            <div className="aspect-square">
-              <img 
-                src={breakfast8} 
-                alt="Marmellate fatte in casa" 
-                className="w-full h-full object-cover rounded-lg shadow-sm hover:shadow-md transition-shadow"
-              />
-            </div>
-            <div className="aspect-square">
-              <img 
-                src={breakfast9} 
-                alt="Pane e prodotti da forno" 
-                className="w-full h-full object-cover rounded-lg shadow-sm hover:shadow-md transition-shadow"
-              />
-            </div>
-            <div className="aspect-square">
-              <img 
-                src={breakfast10} 
-                alt="Succhi e bevande" 
-                className="w-full h-full object-cover rounded-lg shadow-sm hover:shadow-md transition-shadow"
-              />
-            </div>
-            <div className="aspect-square">
-              <img 
-                src={breakfast11} 
-                alt="Sala colazione" 
-                className="w-full h-full object-cover rounded-lg shadow-sm hover:shadow-md transition-shadow"
-              />
-            </div>
-
-            {/* Ultima foto centrata */}
-            <div className="md:col-start-2 lg:col-start-2 lg:col-span-2 aspect-video">
-              <img 
-                src={breakfast12} 
-                alt="Dettagli colazione" 
-                className="w-full h-full object-cover rounded-lg shadow-sm hover:shadow-md transition-shadow"
-              />
-            </div>
+            {images.map((image, index) => {
+              const isWide = index === 4 || index === 11; // foto più larghe
+              return (
+                <div 
+                  key={index}
+                  className={`${
+                    isWide 
+                      ? index === 4 
+                        ? "md:col-span-2 lg:col-span-2 aspect-video" 
+                        : "md:col-start-2 lg:col-start-2 lg:col-span-2 aspect-video"
+                      : "aspect-square"
+                  } cursor-pointer group`}
+                  onClick={() => openLightbox(index)}
+                >
+                  <img 
+                    src={image.src} 
+                    alt={image.alt} 
+                    className="w-full h-full object-cover rounded-lg shadow-sm group-hover:shadow-lg transition-all duration-300 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-all duration-300 rounded-lg flex items-center justify-center">
+                    <div className="text-white opacity-0 group-hover:opacity-100 transition-opacity text-sm font-medium">
+                      Clicca per ingrandire
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
           </div>
+
+          {/* Lightbox */}
+          {lightboxOpen && (
+            <div className="fixed inset-0 bg-black/90 z-50 flex items-center justify-center p-4">
+              <div className="relative max-w-4xl max-h-full">
+                <button
+                  onClick={closeLightbox}
+                  className="absolute top-4 right-4 z-10 bg-black/50 text-white p-2 rounded-full hover:bg-black/70 transition-colors"
+                >
+                  <X size={24} />
+                </button>
+                
+                <button
+                  onClick={prevImage}
+                  className="absolute left-4 top-1/2 -translate-y-1/2 z-10 bg-black/50 text-white p-2 rounded-full hover:bg-black/70 transition-colors"
+                >
+                  <ChevronLeft size={24} />
+                </button>
+                
+                <button
+                  onClick={nextImage}
+                  className="absolute right-4 top-1/2 -translate-y-1/2 z-10 bg-black/50 text-white p-2 rounded-full hover:bg-black/70 transition-colors"
+                >
+                  <ChevronRight size={24} />
+                </button>
+                
+                <img
+                  src={images[currentImageIndex].src}
+                  alt={images[currentImageIndex].alt}
+                  className="max-w-full max-h-full object-contain rounded-lg"
+                />
+                
+                <div className="absolute bottom-4 left-1/2 -translate-x-1/2 bg-black/50 text-white px-4 py-2 rounded-full">
+                  {currentImageIndex + 1} / {images.length}
+                </div>
+              </div>
+            </div>
+          )}
         </div>
       </section>
 
