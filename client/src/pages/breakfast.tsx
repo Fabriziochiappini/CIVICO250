@@ -116,7 +116,7 @@ export default function Breakfast() {
           </h2>
           
           <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4">
-            {images.map((image, index) => {
+            {allImages.map((image, index) => {
               const isWide = index === 4 || index === 11; // foto più larghe
               return (
                 <div 
@@ -171,13 +171,13 @@ export default function Breakfast() {
                 </button>
                 
                 <img
-                  src={images[currentImageIndex].src}
-                  alt={images[currentImageIndex].alt}
+                  src={allImages[currentImageIndex].src}
+                  alt={allImages[currentImageIndex].alt}
                   className="max-w-full max-h-full object-contain rounded-lg"
                 />
                 
                 <div className="absolute bottom-4 left-1/2 -translate-x-1/2 bg-black/50 text-white px-4 py-2 rounded-full">
-                  {currentImageIndex + 1} / {images.length}
+                  {currentImageIndex + 1} / {allImages.length}
                 </div>
               </div>
             </div>
