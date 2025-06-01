@@ -46,14 +46,23 @@ export function BreakfastSection() {
           </div>
           
           <div className="bg-white rounded-lg p-8 shadow-sm">
-            <div className="aspect-square bg-gradient-to-br from-orange-100 to-yellow-100 rounded-lg flex items-center justify-center">
-              <div className="text-center">
-                <div className="text-6xl mb-4">🥐</div>
-                <p className="text-gray-600 italic">
-                  Le foto della colazione<br />
-                  saranno aggiunte presto
-                </p>
-              </div>
+            <div className="aspect-square bg-black rounded-lg overflow-hidden">
+              <video 
+                controls 
+                className="w-full h-full object-cover"
+                poster=""
+              >
+                <source src="/attached_assets/WhatsApp Video 2025-05-30 at 19.52.33.mp4" type="video/mp4" />
+                Il tuo browser non supporta la riproduzione video.
+              </video>
+            </div>
+            <div className="text-center mt-4">
+              <a 
+                href="/colazione" 
+                className="inline-flex items-center px-6 py-3 bg-orange-500 text-white rounded-lg hover:bg-orange-600 transition-colors"
+              >
+                Scopri di più sulla colazione
+              </a>
             </div>
           </div>
         </div>
