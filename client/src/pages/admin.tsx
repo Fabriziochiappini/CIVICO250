@@ -9,7 +9,10 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
 import { usePricing, useUpdatePricing } from "@/hooks/use-pricing";
-import { Upload, Trash2, Image as ImageIcon } from "lucide-react";
+import { Upload, Trash2, Image as ImageIcon, Star, Check, X } from "lucide-react";
+import { format } from "date-fns";
+import { it } from "date-fns/locale";
+import type { Review } from "@shared/schema";
 
 interface LoginFormData {
   username: string;
@@ -298,6 +301,7 @@ export default function Admin() {
             <TabsTrigger value="pricing">Gestione Prezzi</TabsTrigger>
             <TabsTrigger value="quotes">Richieste Preventivo</TabsTrigger>
             <TabsTrigger value="breakfast">Foto Colazione</TabsTrigger>
+            <TabsTrigger value="reviews">Recensioni</TabsTrigger>
           </TabsList>
 
           <TabsContent value="pricing" className="space-y-6">
@@ -537,8 +541,225 @@ export default function Admin() {
               </CardContent>
             </Card>
           </TabsContent>
+
+          <TabsContent value="reviews" className="space-y-6">
+            <Card>
+              <CardHeader>
+                <CardTitle>Gestione Recensioni</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <ReviewsManagement />
+              </CardContent>
+            </Card>
+          </TabsContent>
         </Tabs>
       </div>
+    </div>
+  );
+}
+
+function ReviewsManagement() {
+  const { toast } = useToast();
+  const queryClient = useQueryClient();
+
+  const { data: reviews = [], isLoading } = useQuery<Review[]>({
+    queryKey: ["/api/reviews/all"],
+    queryFn: async () => {
+      const response = await fetch("/api/reviews/all");
+      if (!response.ok) throw new Error("Failed to fetch reviews");
+      return response.json();
+    },
+  });
+
+  const approveMutation = useMutation({
+    mutationFn: async (id: number) => {
+      const response = await fetch(`/api/reviews/${id}/approve`, {
+        method: "PATCH",
+      });
+      if (!response.ok) throw new Error("Failed to approve review");
+      return response.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/reviews/all"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/reviews"] });
+      toast({
+        title: "Recensione approvata",
+        description: "La recensione è ora visibile pubblicamente",
+      });
+    },
+    onError: () => {
+      toast({
+        title: "Errore",
+        description: "Errore nell'approvazione della recensione",
+        variant: "destructive",
+      });
+    },
+  });
+
+  const deleteMutation = useMutation({
+    mutationFn: async (id: number) => {
+      const response = await fetch(`/api/reviews/${id}`, {
+        method: "DELETE",
+      });
+      if (!response.ok) throw new Error("Failed to delete review");
+      return response.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/reviews/all"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/reviews"] });
+      toast({
+        title: "Recensione eliminata",
+        description: "La recensione è stata rimossa",
+      });
+    },
+    onError: () => {
+      toast({
+        title: "Errore",
+        description: "Errore nell'eliminazione della recensione",
+        variant: "destructive",
+      });
+    },
+  });
+
+  if (isLoading) {
+    return <div>Caricamento recensioni...</div>;
+  }
+
+  if (!reviews.length) {
+    return (
+      <div className="text-center py-8 border-2 border-dashed border-border rounded-lg">
+        <Star className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
+        <p className="text-muted-foreground mb-2">Nessuna recensione ancora</p>
+        <p className="text-sm text-muted-foreground">
+          Le recensioni degli ospiti appariranno qui per la moderazione
+        </p>
+        <p className="text-sm text-muted-foreground mt-4">
+          Link per lasciare recensione: <span className="font-mono text-primary">tuosito.com/recensione</span>
+        </p>
+      </div>
+    );
+  }
+
+  const pendingReviews = reviews.filter(review => !review.isApproved);
+  const approvedReviews = reviews.filter(review => review.isApproved);
+
+  return (
+    <div className="space-y-6">
+      {pendingReviews.length > 0 && (
+        <div>
+          <h3 className="text-lg font-semibold mb-4 flex items-center">
+            <span className="bg-yellow-100 text-yellow-800 text-xs font-medium px-2.5 py-0.5 rounded-full mr-2">
+              {pendingReviews.length}
+            </span>
+            In attesa di approvazione
+          </h3>
+          <div className="space-y-4">
+            {pendingReviews.map((review) => (
+              <Card key={review.id} className="border-yellow-200">
+                <CardContent className="p-4">
+                  <div className="flex justify-between items-start mb-3">
+                    <div>
+                      <h4 className="font-semibold">{review.title}</h4>
+                      <div className="flex items-center space-x-2 text-sm text-muted-foreground">
+                        <span>{review.guestName}</span>
+                        <span>•</span>
+                        <span>{review.email}</span>
+                        <span>•</span>
+                        <span>{format(new Date(review.createdAt), "dd MMM yyyy", { locale: it })}</span>
+                      </div>
+                    </div>
+                    <div className="flex items-center space-x-1">
+                      {[1, 2, 3, 4, 5].map((star) => (
+                        <Star
+                          key={star}
+                          className={`w-4 h-4 ${
+                            star <= review.rating
+                              ? "fill-yellow-400 text-yellow-400"
+                              : "text-gray-200"
+                          }`}
+                        />
+                      ))}
+                    </div>
+                  </div>
+                  <p className="text-sm text-muted-foreground mb-4">"{review.comment}"</p>
+                  <div className="flex justify-end space-x-2">
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      onClick={() => deleteMutation.mutate(review.id)}
+                      disabled={deleteMutation.isPending}
+                    >
+                      <X className="w-4 h-4 mr-1" />
+                      Rifiuta
+                    </Button>
+                    <Button
+                      size="sm"
+                      onClick={() => approveMutation.mutate(review.id)}
+                      disabled={approveMutation.isPending}
+                    >
+                      <Check className="w-4 h-4 mr-1" />
+                      Approva
+                    </Button>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {approvedReviews.length > 0 && (
+        <div>
+          <h3 className="text-lg font-semibold mb-4 flex items-center">
+            <span className="bg-green-100 text-green-800 text-xs font-medium px-2.5 py-0.5 rounded-full mr-2">
+              {approvedReviews.length}
+            </span>
+            Pubblicate
+          </h3>
+          <div className="space-y-4">
+            {approvedReviews.map((review) => (
+              <Card key={review.id} className="border-green-200">
+                <CardContent className="p-4">
+                  <div className="flex justify-between items-start mb-3">
+                    <div>
+                      <h4 className="font-semibold">{review.title}</h4>
+                      <div className="flex items-center space-x-2 text-sm text-muted-foreground">
+                        <span>{review.guestName}</span>
+                        <span>•</span>
+                        <span>{format(new Date(review.createdAt), "dd MMM yyyy", { locale: it })}</span>
+                      </div>
+                    </div>
+                    <div className="flex items-center space-x-1">
+                      {[1, 2, 3, 4, 5].map((star) => (
+                        <Star
+                          key={star}
+                          className={`w-4 h-4 ${
+                            star <= review.rating
+                              ? "fill-yellow-400 text-yellow-400"
+                              : "text-gray-200"
+                          }`}
+                        />
+                      ))}
+                    </div>
+                  </div>
+                  <p className="text-sm text-muted-foreground mb-4">"{review.comment}"</p>
+                  <div className="flex justify-end">
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      onClick={() => deleteMutation.mutate(review.id)}
+                      disabled={deleteMutation.isPending}
+                    >
+                      <Trash2 className="w-4 h-4 mr-1" />
+                      Elimina
+                    </Button>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   );
 }
