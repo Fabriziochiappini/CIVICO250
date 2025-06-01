@@ -14,7 +14,7 @@ export function HeroSection() {
             alt="Camera B&B Pescara" 
             className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-black/20"></div>
+          <div className="absolute inset-0 bg-black/40"></div>
         </div>
         
         <div className="relative z-10 flex items-center justify-center h-full text-center text-white px-4 max-w-4xl mx-auto">
