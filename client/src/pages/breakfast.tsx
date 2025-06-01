@@ -1,3 +1,16 @@
+import breakfast1 from "@assets/WhatsApp Image 2025-05-30 at 19.52.33.jpeg";
+import breakfast2 from "@assets/WhatsApp Image 2025-05-30 at 19.52.34 (2).jpeg";
+import breakfast3 from "@assets/WhatsApp Image 2025-05-30 at 19.52.05.jpeg";
+import breakfast4 from "@assets/WhatsApp Image 2025-05-30 at 19.52.34.jpeg";
+import breakfast5 from "@assets/WhatsApp Image 2025-05-30 at 19.52.34 (1).jpeg";
+import breakfast6 from "@assets/WhatsApp Image 2025-05-30 at 19.52.33 (1).jpeg";
+import breakfast7 from "@assets/WhatsApp Image 2025-05-30 at 19.52.34 (3).jpeg";
+import breakfast8 from "@assets/WhatsApp Image 2025-05-30 at 19.52.06.jpeg";
+import breakfast9 from "@assets/WhatsApp Image 2025-05-30 at 19.52.34 (4).jpeg";
+import breakfast10 from "@assets/WhatsApp Image 2025-05-30 at 19.52.33 (2).jpeg";
+import breakfast11 from "@assets/WhatsApp Image 2025-05-30 at 19.52.35.jpeg";
+import breakfast12 from "@assets/WhatsApp Image 2025-05-30 at 19.52.34 (5).jpeg";
+
 export default function Breakfast() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-orange-50 to-yellow-50">
@@ -42,21 +55,98 @@ export default function Breakfast() {
             Galleria fotografica della colazione
           </h2>
           
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {Array.from({ length: 10 }, (_, i) => (
-              <div 
-                key={i} 
-                className="aspect-square bg-gradient-to-br from-orange-100 to-yellow-100 rounded-lg flex items-center justify-center"
-              >
-                <div className="text-center">
-                  <div className="text-4xl mb-2">📷</div>
-                  <p className="text-gray-600 text-sm">
-                    Foto {i + 1}<br />
-                    in arrivo
-                  </p>
-                </div>
-              </div>
-            ))}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+            {/* Prima riga - 3 foto */}
+            <div className="aspect-square">
+              <img 
+                src={breakfast1} 
+                alt="Colazione B&B Civico 250" 
+                className="w-full h-full object-cover rounded-lg shadow-sm hover:shadow-md transition-shadow"
+              />
+            </div>
+            <div className="aspect-square">
+              <img 
+                src={breakfast2} 
+                alt="Prodotti freschi colazione" 
+                className="w-full h-full object-cover rounded-lg shadow-sm hover:shadow-md transition-shadow"
+              />
+            </div>
+            <div className="aspect-square">
+              <img 
+                src={breakfast3} 
+                alt="Buffet colazione" 
+                className="w-full h-full object-cover rounded-lg shadow-sm hover:shadow-md transition-shadow"
+              />
+            </div>
+
+            {/* Seconda riga - foto più grande + 2 normali */}
+            <div className="md:col-span-2 aspect-video">
+              <img 
+                src={breakfast4} 
+                alt="Tavolo colazione preparato" 
+                className="w-full h-full object-cover rounded-lg shadow-sm hover:shadow-md transition-shadow"
+              />
+            </div>
+            <div className="aspect-square">
+              <img 
+                src={breakfast5} 
+                alt="Dolci freschi" 
+                className="w-full h-full object-cover rounded-lg shadow-sm hover:shadow-md transition-shadow"
+              />
+            </div>
+            <div className="aspect-square">
+              <img 
+                src={breakfast6} 
+                alt="Caffè e cornetti" 
+                className="w-full h-full object-cover rounded-lg shadow-sm hover:shadow-md transition-shadow"
+              />
+            </div>
+
+            {/* Terza riga - layout misto */}
+            <div className="aspect-square">
+              <img 
+                src={breakfast7} 
+                alt="Frutta fresca" 
+                className="w-full h-full object-cover rounded-lg shadow-sm hover:shadow-md transition-shadow"
+              />
+            </div>
+            <div className="aspect-square">
+              <img 
+                src={breakfast8} 
+                alt="Marmellate fatte in casa" 
+                className="w-full h-full object-cover rounded-lg shadow-sm hover:shadow-md transition-shadow"
+              />
+            </div>
+            <div className="aspect-square">
+              <img 
+                src={breakfast9} 
+                alt="Pane e prodotti da forno" 
+                className="w-full h-full object-cover rounded-lg shadow-sm hover:shadow-md transition-shadow"
+              />
+            </div>
+            <div className="aspect-square">
+              <img 
+                src={breakfast10} 
+                alt="Succhi e bevande" 
+                className="w-full h-full object-cover rounded-lg shadow-sm hover:shadow-md transition-shadow"
+              />
+            </div>
+
+            {/* Quarta riga - ultimi 2 */}
+            <div className="md:col-span-2 aspect-video">
+              <img 
+                src={breakfast11} 
+                alt="Sala colazione" 
+                className="w-full h-full object-cover rounded-lg shadow-sm hover:shadow-md transition-shadow"
+              />
+            </div>
+            <div className="aspect-square">
+              <img 
+                src={breakfast12} 
+                alt="Dettagli colazione" 
+                className="w-full h-full object-cover rounded-lg shadow-sm hover:shadow-md transition-shadow"
+              />
+            </div>
           </div>
         </div>
       </section>
