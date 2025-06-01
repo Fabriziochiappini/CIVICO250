@@ -31,20 +31,20 @@ export function PricingCards() {
         <CardContent>
           <div className="space-y-4 mb-8">
             <div className="flex justify-between items-center">
-              <span>Camera Maria</span>
-              <span className="font-bold">{formatPrice("maria", "high")}</span>
+              <span>Camera Uno</span>
+              <span className="font-bold">{formatPrice("uno", "high")}</span>
             </div>
             <div className="flex justify-between items-center">
-              <span>Camera Noemi</span>
-              <span className="font-bold">{formatPrice("noemi", "high")}</span>
+              <span>Camera Due</span>
+              <span className="font-bold">{formatPrice("due", "high")}</span>
             </div>
             <div className="flex justify-between items-center">
-              <span>Camera Elisa</span>
-              <span className="font-bold">{formatPrice("elisa", "high")}</span>
+              <span>Camera Tre</span>
+              <span className="font-bold">{formatPrice("tre", "high")}</span>
             </div>
             <div className="flex justify-between items-center">
-              <span>Camera Monika</span>
-              <span className="font-bold">{formatPrice("monika", "high")}</span>
+              <span>Camera Quattro</span>
+              <span className="font-bold">{formatPrice("quattro", "high")}</span>
             </div>
           </div>
           
@@ -68,20 +68,20 @@ export function PricingCards() {
         <CardContent>
           <div className="space-y-4 mb-8">
             <div className="flex justify-between items-center">
-              <span>Camera Maria</span>
-              <span className="font-bold text-primary">{formatPrice("maria", "low")}</span>
+              <span>Camera Uno</span>
+              <span className="font-bold text-primary">{formatPrice("uno", "low")}</span>
             </div>
             <div className="flex justify-between items-center">
-              <span>Camera Noemi</span>
-              <span className="font-bold text-primary">{formatPrice("noemi", "low")}</span>
+              <span>Camera Due</span>
+              <span className="font-bold text-primary">{formatPrice("due", "low")}</span>
             </div>
             <div className="flex justify-between items-center">
-              <span>Camera Elisa</span>
-              <span className="font-bold text-primary">{formatPrice("elisa", "low")}</span>
+              <span>Camera Tre</span>
+              <span className="font-bold text-primary">{formatPrice("tre", "low")}</span>
             </div>
             <div className="flex justify-between items-center">
-              <span>Camera Monika</span>
-              <span className="font-bold text-primary">{formatPrice("monika", "low")}</span>
+              <span>Camera Quattro</span>
+              <span className="font-bold text-primary">{formatPrice("quattro", "low")}</span>
             </div>
           </div>
           
