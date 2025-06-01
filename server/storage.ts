@@ -1,10 +1,11 @@
 import { 
-  users, rooms, pricing, quotes, breakfastImages,
+  users, rooms, pricing, quotes, breakfastImages, reviews,
   type User, type InsertUser,
   type Room, type InsertRoom,
   type Pricing, type InsertPricing,
   type Quote, type InsertQuote,
-  type BreakfastImage, type InsertBreakfastImage
+  type BreakfastImage, type InsertBreakfastImage,
+  type Review, type InsertReview
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, and } from "drizzle-orm";
@@ -34,6 +35,13 @@ export interface IStorage {
   createBreakfastImage(image: InsertBreakfastImage): Promise<BreakfastImage>;
   deleteBreakfastImage(id: number): Promise<void>;
   updateBreakfastImage(id: number, data: Partial<BreakfastImage>): Promise<BreakfastImage>;
+
+  // Review methods
+  getAllReviews(): Promise<Review[]>;
+  getApprovedReviews(): Promise<Review[]>;
+  createReview(review: InsertReview): Promise<Review>;
+  approveReview(id: number): Promise<Review>;
+  deleteReview(id: number): Promise<void>;
 }
 
 export class DatabaseStorage implements IStorage {

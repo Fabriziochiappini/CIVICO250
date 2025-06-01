@@ -56,6 +56,17 @@ export const breakfastImages = pgTable("breakfast_images", {
   uploadedAt: timestamp("uploaded_at").defaultNow().notNull(),
 });
 
+export const reviews = pgTable("reviews", {
+  id: serial("id").primaryKey(),
+  guestName: text("guest_name").notNull(),
+  email: text("email").notNull(),
+  rating: integer("rating").notNull(), // 1-5 stars
+  title: text("title").notNull(),
+  comment: text("comment").notNull(),
+  isApproved: boolean("is_approved").notNull().default(false),
+  createdAt: timestamp("created_at").notNull().defaultNow(),
+});
+
 // Relations
 export const roomsRelations = relations(rooms, ({ many }) => ({
   pricing: many(pricing),
@@ -97,6 +108,18 @@ export const insertBreakfastImageSchema = createInsertSchema(breakfastImages).om
   uploadedAt: true,
 });
 
+export const insertReviewSchema = createInsertSchema(reviews).omit({
+  id: true,
+  createdAt: true,
+  isApproved: true,
+}).extend({
+  rating: z.number().min(1).max(5),
+  guestName: z.string().min(2, "Il nome deve essere di almeno 2 caratteri"),
+  email: z.string().email("Email non valida"),
+  title: z.string().min(5, "Il titolo deve essere di almeno 5 caratteri"),
+  comment: z.string().min(10, "Il commento deve essere di almeno 10 caratteri"),
+});
+
 export const updatePricingSchema = z.object({
   pricePerNight: z.string().transform((val) => parseFloat(val)),
 });
@@ -116,3 +139,6 @@ export type InsertQuote = z.infer<typeof insertQuoteSchema>;
 
 export type BreakfastImage = typeof breakfastImages.$inferSelect;
 export type InsertBreakfastImage = z.infer<typeof insertBreakfastImageSchema>;
+
+export type Review = typeof reviews.$inferSelect;
+export type InsertReview = z.infer<typeof insertReviewSchema>;
