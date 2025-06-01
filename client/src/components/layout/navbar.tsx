@@ -13,6 +13,7 @@ export function Navbar() {
   const navItems = [
     { path: "/", label: "Home" },
     { path: "/camere", label: "Camere" },
+    { path: "/colazione", label: "Colazione" },
     { path: "/prezzi", label: "Prezzi" },
     { path: "/chi-siamo", label: "Chi Siamo" },
     { path: "/contatti", label: "Contatti" },
