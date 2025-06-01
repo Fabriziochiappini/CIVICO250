@@ -47,6 +47,15 @@ export const quotes = pgTable("quotes", {
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 
+export const breakfastImages = pgTable("breakfast_images", {
+  id: serial("id").primaryKey(),
+  filename: text("filename").notNull(),
+  originalName: text("original_name").notNull(),
+  description: text("description"),
+  isActive: boolean("is_active").default(true),
+  uploadedAt: timestamp("uploaded_at").defaultNow().notNull(),
+});
+
 // Relations
 export const roomsRelations = relations(rooms, ({ many }) => ({
   pricing: many(pricing),
@@ -83,6 +92,11 @@ export const insertQuoteSchema = createInsertSchema(quotes).omit({
   checkOut: z.string().transform((val) => new Date(val)),
 });
 
+export const insertBreakfastImageSchema = createInsertSchema(breakfastImages).omit({
+  id: true,
+  uploadedAt: true,
+});
+
 export const updatePricingSchema = z.object({
   pricePerNight: z.string().transform((val) => parseFloat(val)),
 });
@@ -99,3 +113,6 @@ export type InsertPricing = z.infer<typeof insertPricingSchema>;
 
 export type Quote = typeof quotes.$inferSelect;
 export type InsertQuote = z.infer<typeof insertQuoteSchema>;
+
+export type BreakfastImage = typeof breakfastImages.$inferSelect;
+export type InsertBreakfastImage = z.infer<typeof insertBreakfastImageSchema>;

@@ -1,9 +1,10 @@
 import { 
-  users, rooms, pricing, quotes,
+  users, rooms, pricing, quotes, breakfastImages,
   type User, type InsertUser,
   type Room, type InsertRoom,
   type Pricing, type InsertPricing,
-  type Quote, type InsertQuote
+  type Quote, type InsertQuote,
+  type BreakfastImage, type InsertBreakfastImage
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, and } from "drizzle-orm";
@@ -27,6 +28,12 @@ export interface IStorage {
   // Quote methods
   createQuote(quote: InsertQuote): Promise<Quote>;
   getAllQuotes(): Promise<Quote[]>;
+
+  // Breakfast image methods
+  getAllBreakfastImages(): Promise<BreakfastImage[]>;
+  createBreakfastImage(image: InsertBreakfastImage): Promise<BreakfastImage>;
+  deleteBreakfastImage(id: number): Promise<void>;
+  updateBreakfastImage(id: number, data: Partial<BreakfastImage>): Promise<BreakfastImage>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -119,6 +126,32 @@ export class DatabaseStorage implements IStorage {
 
   async getAllQuotes(): Promise<Quote[]> {
     return await db.select().from(quotes).orderBy(quotes.createdAt);
+  }
+
+  async getAllBreakfastImages(): Promise<BreakfastImage[]> {
+    return await db.select().from(breakfastImages).where(eq(breakfastImages.isActive, true)).orderBy(breakfastImages.uploadedAt);
+  }
+
+  async createBreakfastImage(insertImage: InsertBreakfastImage): Promise<BreakfastImage> {
+    const [image] = await db
+      .insert(breakfastImages)
+      .values(insertImage)
+      .returning();
+    return image;
+  }
+
+  async deleteBreakfastImage(id: number): Promise<void> {
+    await db.update(breakfastImages)
+      .set({ isActive: false })
+      .where(eq(breakfastImages.id, id));
+  }
+
+  async updateBreakfastImage(id: number, data: Partial<BreakfastImage>): Promise<BreakfastImage> {
+    const [image] = await db.update(breakfastImages)
+      .set(data)
+      .where(eq(breakfastImages.id, id))
+      .returning();
+    return image;
   }
 }
 
