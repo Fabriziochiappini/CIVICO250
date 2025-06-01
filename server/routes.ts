@@ -1,10 +1,45 @@
-import type { Express } from "express";
+import express, { type Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertQuoteSchema, updatePricingSchema } from "@shared/schema";
+import { insertQuoteSchema, updatePricingSchema, insertBreakfastImageSchema } from "@shared/schema";
 import bcrypt from "bcrypt";
+import multer from "multer";
+import path from "path";
+import fs from "fs";
+
+// Configure multer for file uploads
+const uploadStorage = multer.diskStorage({
+  destination: (req, file, cb) => {
+    const uploadPath = 'uploads/breakfast';
+    if (!fs.existsSync(uploadPath)) {
+      fs.mkdirSync(uploadPath, { recursive: true });
+    }
+    cb(null, uploadPath);
+  },
+  filename: (req, file, cb) => {
+    const uniqueSuffix = Date.now() + '-' + Math.round(Math.random() * 1E9);
+    cb(null, 'breakfast-' + uniqueSuffix + path.extname(file.originalname));
+  }
+});
+
+const upload = multer({
+  storage: uploadStorage,
+  limits: {
+    fileSize: 5 * 1024 * 1024, // 5MB limit
+  },
+  fileFilter: (req, file, cb) => {
+    if (file.mimetype.startsWith('image/')) {
+      cb(null, true);
+    } else {
+      cb(new Error('Only image files are allowed'));
+    }
+  }
+});
 
 export async function registerRoutes(app: Express): Promise<Server> {
+  // Serve uploaded images
+  app.use('/uploads', express.static('uploads'));
+
   // Get all rooms
   app.get("/api/rooms", async (req, res) => {
     try {
@@ -104,6 +139,69 @@ export async function registerRoutes(app: Express): Promise<Server> {
       });
     } catch (error) {
       res.status(500).json({ message: "Login failed" });
+    }
+  });
+
+  // Get all breakfast images
+  app.get("/api/breakfast-images", async (req, res) => {
+    try {
+      const images = await storage.getAllBreakfastImages();
+      res.json(images);
+    } catch (error) {
+      console.error("Error fetching breakfast images:", error);
+      res.status(500).json({ message: "Failed to fetch breakfast images" });
+    }
+  });
+
+  // Upload breakfast image
+  app.post("/api/breakfast-images", upload.single('image'), async (req, res) => {
+    try {
+      if (!req.file) {
+        return res.status(400).json({ message: "No image file provided" });
+      }
+
+      const imageData = {
+        filename: req.file.filename,
+        originalName: req.file.originalname,
+        description: req.body.description || "",
+      };
+
+      const result = insertBreakfastImageSchema.safeParse(imageData);
+      if (!result.success) {
+        // Remove uploaded file if validation fails
+        fs.unlinkSync(req.file.path);
+        return res.status(400).json({ message: "Invalid image data" });
+      }
+
+      const image = await storage.createBreakfastImage(result.data);
+      res.status(201).json(image);
+    } catch (error) {
+      console.error("Error uploading breakfast image:", error);
+      // Clean up uploaded file on error
+      if (req.file) {
+        try {
+          fs.unlinkSync(req.file.path);
+        } catch (unlinkError) {
+          console.error("Error cleaning up file:", unlinkError);
+        }
+      }
+      res.status(500).json({ message: "Failed to upload image" });
+    }
+  });
+
+  // Delete breakfast image
+  app.delete("/api/breakfast-images/:id", async (req, res) => {
+    try {
+      const id = parseInt(req.params.id);
+      if (isNaN(id)) {
+        return res.status(400).json({ message: "Invalid image ID" });
+      }
+
+      await storage.deleteBreakfastImage(id);
+      res.json({ message: "Image deleted successfully" });
+    } catch (error) {
+      console.error("Error deleting breakfast image:", error);
+      res.status(500).json({ message: "Failed to delete image" });
     }
   });
 
