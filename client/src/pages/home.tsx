@@ -1,6 +1,8 @@
 import { HeroSection } from "@/components/hero-section";
+import { IntroSection } from "@/components/intro-section";
 import { ServicesSection } from "@/components/services-section";
 import { RoomsGrid } from "@/components/rooms-grid";
+import { BreakfastSection } from "@/components/breakfast-section";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import { Award, Heart } from "lucide-react";
@@ -9,7 +11,7 @@ export default function Home() {
   return (
     <div>
       <HeroSection />
-      <ServicesSection />
+      <IntroSection />
       
       {/* Rooms Preview Section */}
       <section className="section-padding bg-muted">
@@ -31,12 +33,14 @@ export default function Home() {
         </div>
       </section>
 
+      <BreakfastSection />
+
       {/* About Preview Section */}
       <section className="section-padding bg-white">
         <div className="max-w-7xl mx-auto container-padding">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
-              <h2 className="text-4xl font-bold text-foreground mb-6">Perché scegliere Casa Adriatica</h2>
+              <h2 className="text-4xl font-bold text-foreground mb-6">Perché scegliere Civico 250</h2>
               <p className="text-lg text-muted-foreground mb-6">
                 Il nostro Bed & Breakfast nasce dalla passione per l'ospitalità e dall'amore per la nostra bellissima Pescara. 
                 Situato in una posizione strategica in Via Adriatica, offriamo ai nostri ospiti l'opportunità di vivere 
