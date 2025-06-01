@@ -103,15 +103,15 @@ export default function Breakfast() {
                         ? "md:col-span-2 lg:col-span-2 aspect-video" 
                         : "md:col-start-2 lg:col-start-2 lg:col-span-2 aspect-video"
                       : "aspect-square"
-                  } cursor-pointer group`}
+                  } cursor-pointer group relative overflow-hidden rounded-lg`}
                   onClick={() => openLightbox(index)}
                 >
                   <img 
                     src={image.src} 
                     alt={image.alt} 
-                    className="w-full h-full object-cover rounded-lg shadow-sm group-hover:shadow-lg transition-all duration-300 group-hover:scale-105"
+                    className="w-full h-full object-cover shadow-sm group-hover:shadow-lg transition-all duration-300 group-hover:scale-105"
                   />
-                  <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-all duration-300 rounded-lg flex items-center justify-center">
+                  <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-all duration-300 flex items-center justify-center">
                     <div className="text-white opacity-0 group-hover:opacity-100 transition-opacity text-sm font-medium">
                       Clicca per ingrandire
                     </div>
