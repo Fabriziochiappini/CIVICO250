@@ -5,7 +5,7 @@ export const CONTACT_INFO = {
   postalCode: "65121",
   country: "Italia",
   phone: "+39 325 784 5965",
-  email: "info@casaadriatica.it",
+  email: "info@civico250.it",
   coordinates: {
     lat: 42.4568,
     lng: 14.2158
