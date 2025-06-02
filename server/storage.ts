@@ -1,12 +1,13 @@
 import { 
-  users, rooms, pricing, quotes, breakfastImages, reviews, siteSettings,
+  users, rooms, pricing, quotes, breakfastImages, reviews, siteSettings, superAdminSettings,
   type User, type InsertUser,
   type Room, type InsertRoom,
   type Pricing, type InsertPricing,
   type Quote, type InsertQuote,
   type BreakfastImage, type InsertBreakfastImage,
   type Review, type InsertReview,
-  type SiteSetting, type InsertSiteSetting
+  type SiteSetting, type InsertSiteSetting,
+  type SuperAdminSetting, type InsertSuperAdminSetting
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, and, desc } from "drizzle-orm";
@@ -48,6 +49,10 @@ export interface IStorage {
   // Site settings methods
   getSiteSetting(key: string): Promise<string | null>;
   updateSiteSetting(key: string, value: string): Promise<SiteSetting>;
+
+  // Super admin settings methods
+  getSuperAdminSettings(): Promise<SuperAdminSetting | null>;
+  updateSuperAdminSettings(settings: Partial<SuperAdminSetting>): Promise<SuperAdminSetting>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -221,6 +226,30 @@ export class DatabaseStorage implements IStorage {
       })
       .returning();
     return setting;
+  }
+
+  async getSuperAdminSettings(): Promise<SuperAdminSetting | null> {
+    const [settings] = await db.select().from(superAdminSettings).limit(1);
+    return settings || null;
+  }
+
+  async updateSuperAdminSettings(settings: Partial<SuperAdminSetting>): Promise<SuperAdminSetting> {
+    const existingSettings = await this.getSuperAdminSettings();
+    
+    if (existingSettings) {
+      const [updated] = await db
+        .update(superAdminSettings)
+        .set({ ...settings, updatedAt: new Date() })
+        .where(eq(superAdminSettings.id, existingSettings.id))
+        .returning();
+      return updated;
+    } else {
+      const [created] = await db
+        .insert(superAdminSettings)
+        .values({ ...settings, updatedAt: new Date() })
+        .returning();
+      return created;
+    }
   }
 }
 
