@@ -43,6 +43,106 @@ const requireAuth = (req: any, res: any, next: any) => {
 };
 
 export async function registerRoutes(app: Express): Promise<Server> {
+  // Middleware to check if site is offline
+  app.use(async (req, res, next) => {
+    // Skip offline check for super admin routes and static assets
+    if (req.path.startsWith('/api/super-admin') || 
+        req.path.startsWith('/uploads') || 
+        req.path.startsWith('/attached_assets') ||
+        req.path.includes('.') || 
+        req.path.startsWith('/api/auth')) {
+      return next();
+    }
+
+    try {
+      const settings = await storage.getSuperAdminSettings();
+      if (settings?.siteOffline) {
+        return res.status(503).send(`
+          <!DOCTYPE html>
+          <html lang="it">
+          <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>Sito in Manutenzione - Civico 250</title>
+            <style>
+              body { 
+                font-family: Arial, sans-serif; 
+                background: linear-gradient(135deg, #1e293b, #334155);
+                color: white; 
+                margin: 0; 
+                padding: 0; 
+                display: flex; 
+                justify-content: center; 
+                align-items: center; 
+                min-height: 100vh;
+                text-align: center;
+              }
+              .container { 
+                max-width: 600px; 
+                padding: 2rem;
+                background: rgba(255,255,255,0.1);
+                border-radius: 20px;
+                backdrop-filter: blur(10px);
+              }
+              h1 { 
+                font-size: 2.5rem; 
+                margin-bottom: 1rem; 
+                color: #ef4444;
+              }
+              p { 
+                font-size: 1.2rem; 
+                line-height: 1.6; 
+                margin-bottom: 2rem;
+                opacity: 0.9;
+              }
+              .contact { 
+                background: rgba(255,255,255,0.1); 
+                padding: 1.5rem; 
+                border-radius: 10px; 
+                margin-top: 2rem;
+              }
+              .contact h3 {
+                margin-top: 0;
+                color: #fbbf24;
+              }
+              .logo {
+                width: 80px;
+                height: 80px;
+                background: #ef4444;
+                border-radius: 50%;
+                margin: 0 auto 2rem;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 2rem;
+                font-weight: bold;
+              }
+            </style>
+          </head>
+          <body>
+            <div class="container">
+              <div class="logo">250</div>
+              <h1>🔧 Sito in Manutenzione</h1>
+              <p>Il nostro sito è temporaneamente offline per aggiornamenti e miglioramenti.</p>
+              <p>Ci scusiamo per l'inconveniente e torneremo presto online!</p>
+              <div class="contact">
+                <h3>📞 Contattaci direttamente</h3>
+                <p><strong>B&B Civico 250</strong><br>
+                Via Tiburtina Valeria, 65128 Pescara<br>
+                Tel: <a href="tel:3257845965" style="color: #60a5fa;">325 784 5965</a></p>
+              </div>
+            </div>
+          </body>
+          </html>
+        `);
+      }
+    } catch (error) {
+      console.error('Error checking site offline status:', error);
+    }
+
+    next();
+  });
+
   // Serve uploaded images
   app.use('/uploads', express.static('uploads'));
   
