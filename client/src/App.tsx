@@ -16,6 +16,7 @@ import Contact from "@/pages/contact";
 import Pricing from "@/pages/pricing";
 import Quote from "@/pages/quote";
 import Admin from "@/pages/admin";
+import SuperAdmin from "@/pages/super-admin";
 import Privacy from "@/pages/privacy";
 import Breakfast from "@/pages/breakfast";
 import Recensione from "@/pages/recensione";
@@ -32,6 +33,7 @@ function Router() {
       <Route path="/prezzi" component={Pricing} />
       <Route path="/preventivo" component={Quote} />
       <Route path="/admin" component={Admin} />
+      <Route path="/super-admin" component={SuperAdmin} />
       <Route path="/privacy" component={Privacy} />
       <Route path="/colazione" component={Breakfast} />
       <Route path="/recensione" component={Recensione} />

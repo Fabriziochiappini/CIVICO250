@@ -1,4 +1,4 @@
-import express, { type Express } from "express";
+import express, { type Express, type Request, type Response, type NextFunction } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { insertQuoteSchema, updatePricingSchema, insertBreakfastImageSchema, insertReviewSchema } from "@shared/schema";
@@ -362,6 +362,36 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Error updating setting:", error);
       res.status(500).json({ message: "Failed to update setting" });
+    }
+  });
+
+  // Super Admin routes (accesso speciale con password segreta)
+  const requireSuperAdmin = (req: Request, res: Response, next: NextFunction) => {
+    const { superAdminKey } = req.body;
+    if (superAdminKey !== "SUPER_ADMIN_2024_CIVICO250") {
+      return res.status(403).json({ message: "Super Admin access denied" });
+    }
+    next();
+  };
+
+  app.get("/api/super-admin/settings", async (req, res) => {
+    try {
+      const settings = await storage.getSuperAdminSettings();
+      res.json(settings);
+    } catch (error) {
+      console.error("Error fetching super admin settings:", error);
+      res.status(500).json({ message: "Failed to fetch super admin settings" });
+    }
+  });
+
+  app.put("/api/super-admin/settings", requireSuperAdmin, async (req, res) => {
+    try {
+      const { superAdminKey, ...settings } = req.body;
+      const updatedSettings = await storage.updateSuperAdminSettings(settings);
+      res.json(updatedSettings);
+    } catch (error) {
+      console.error("Error updating super admin settings:", error);
+      res.status(500).json({ message: "Failed to update super admin settings" });
     }
   });
 
