@@ -46,6 +46,15 @@ export default function SuperAdmin() {
   });
 
   const handleAuthentication = async () => {
+    if (superAdminKey !== "SUPER_ADMIN_2024_CIVICO250") {
+      toast({
+        title: "Errore di accesso",
+        description: "Chiave Super Admin non valida",
+        variant: "destructive",
+      });
+      return;
+    }
+
     try {
       const response = await fetch("/api/super-admin/settings");
       if (response.ok) {
@@ -58,7 +67,7 @@ export default function SuperAdmin() {
     } catch (error) {
       toast({
         title: "Errore di accesso",
-        description: "Chiave Super Admin non valida",
+        description: "Errore di connessione",
         variant: "destructive",
       });
     }
