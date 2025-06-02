@@ -39,6 +39,9 @@ const upload = multer({
 export async function registerRoutes(app: Express): Promise<Server> {
   // Serve uploaded images
   app.use('/uploads', express.static('uploads'));
+  
+  // Serve attached assets (room photos)
+  app.use('/attached_assets', express.static('attached_assets'));
 
   // Get all rooms
   app.get("/api/rooms", async (req, res) => {
