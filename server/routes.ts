@@ -36,6 +36,15 @@ const upload = multer({
   }
 });
 
+// Simple auth middleware for admin routes
+const requireAuth = (req: any, res: any, next: any) => {
+  if (req.session?.user?.role === 'admin') {
+    next();
+  } else {
+    res.status(401).json({ message: 'Authentication required' });
+  }
+};
+
 export async function registerRoutes(app: Express): Promise<Server> {
   // Serve uploaded images
   app.use('/uploads', express.static('uploads'));
@@ -63,6 +72,23 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json(room);
     } catch (error) {
       res.status(500).json({ message: "Failed to fetch room" });
+    }
+  });
+
+  // Update room images (admin only)
+  app.put("/api/rooms/:id/images", requireAuth, async (req, res) => {
+    try {
+      const roomId = parseInt(req.params.id);
+      const { images } = req.body;
+      
+      if (!Array.isArray(images)) {
+        return res.status(400).json({ message: "Images must be an array" });
+      }
+      
+      const room = await storage.updateRoomImages(roomId, images);
+      res.json(room);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to update room images" });
     }
   });
 

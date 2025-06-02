@@ -65,7 +65,32 @@ export default function Admin() {
     enabled: isLoggedIn,
   });
 
+  const { data: rooms, isLoading: roomsLoading } = useQuery({
+    queryKey: ["/api/rooms"],
+    enabled: isLoggedIn,
+  });
+
   const updatePricingMutation = useUpdatePricing();
+
+  const updateRoomImagesMutation = useMutation({
+    mutationFn: async ({ roomId, images }: { roomId: number; images: string[] }) => {
+      return apiRequest("PUT", `/api/rooms/${roomId}/images`, { images });
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/rooms"] });
+      toast({
+        title: "Successo",
+        description: "Galleria aggiornata con successo!",
+      });
+    },
+    onError: () => {
+      toast({
+        title: "Errore",
+        description: "Errore durante l'aggiornamento della galleria",
+        variant: "destructive",
+      });
+    },
+  });
 
   const uploadImageMutation = useMutation({
     mutationFn: async (data: { file: File; description: string }) => {
@@ -299,6 +324,7 @@ export default function Admin() {
         <Tabs defaultValue="pricing" className="space-y-6">
           <TabsList>
             <TabsTrigger value="pricing">Gestione Prezzi</TabsTrigger>
+            <TabsTrigger value="galleries">Gallerie Camere</TabsTrigger>
             <TabsTrigger value="quotes">Richieste Preventivo</TabsTrigger>
             <TabsTrigger value="breakfast">Foto Colazione</TabsTrigger>
             <TabsTrigger value="reviews">Recensioni</TabsTrigger>
@@ -371,6 +397,14 @@ export default function Admin() {
                 )}
               </CardContent>
             </Card>
+          </TabsContent>
+
+          <TabsContent value="galleries" className="space-y-6">
+            <GalleryManagement 
+              rooms={rooms} 
+              isLoading={roomsLoading}
+              onUpdateImages={(roomId, images) => updateRoomImagesMutation.mutate({ roomId, images })}
+            />
           </TabsContent>
 
           <TabsContent value="quotes" className="space-y-6">
