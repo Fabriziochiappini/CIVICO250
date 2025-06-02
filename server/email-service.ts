@@ -105,7 +105,7 @@ export async function sendQuoteNotificationEmail(quoteData: QuoteEmailData): Pro
     `;
 
     await mailService.send({
-      to: 'seofibra@gmail.com', // Email del proprietario
+      to: 'info.frosinone@tua-car.it', // Email del proprietario
       from: 'info.frosinone@tua-car.it', // Email verificata su SendGrid
       subject: `🏨 Nuova Richiesta Preventivo - ${quoteData.firstName} ${quoteData.lastName}`,
       text: textContent,
