@@ -92,6 +92,38 @@ export default function Admin() {
     },
   });
 
+  const uploadRoomImageMutation = useMutation({
+    mutationFn: async ({ roomId, file }: { roomId: number; file: File }) => {
+      const formData = new FormData();
+      formData.append('image', file);
+      
+      const response = await fetch(`/api/rooms/${roomId}/upload`, {
+        method: 'POST',
+        body: formData,
+      });
+      
+      if (!response.ok) {
+        throw new Error('Upload failed');
+      }
+      
+      return response.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/rooms"] });
+      toast({
+        title: "Successo",
+        description: "Foto caricata con successo!",
+      });
+    },
+    onError: () => {
+      toast({
+        title: "Errore",
+        description: "Errore durante il caricamento della foto",
+        variant: "destructive",
+      });
+    },
+  });
+
   const uploadImageMutation = useMutation({
     mutationFn: async (data: { file: File; description: string }) => {
       const formData = new FormData();
@@ -404,6 +436,7 @@ export default function Admin() {
               rooms={rooms} 
               isLoading={roomsLoading}
               onUpdateImages={(roomId, images) => updateRoomImagesMutation.mutate({ roomId, images })}
+              onUploadImage={(roomId, file) => uploadRoomImageMutation.mutate({ roomId, file })}
             />
           </TabsContent>
 
@@ -798,13 +831,15 @@ function ReviewsManagement() {
   );
 }
 
-function GalleryManagement({ rooms, isLoading, onUpdateImages }: {
+function GalleryManagement({ rooms, isLoading, onUpdateImages, onUploadImage }: {
   rooms: any[];
   isLoading: boolean;
   onUpdateImages: (roomId: number, images: string[]) => void;
+  onUploadImage: (roomId: number, file: File) => void;
 }) {
   const [editingRoom, setEditingRoom] = useState<number | null>(null);
   const [tempImages, setTempImages] = useState<string[]>([]);
+  const [uploadingRoom, setUploadingRoom] = useState<number | null>(null);
 
   const startEditing = (room: any) => {
     setEditingRoom(room.id);
@@ -844,6 +879,15 @@ function GalleryManagement({ rooms, isLoading, onUpdateImages }: {
     setTempImages(newImages);
   };
 
+  const handleFileUpload = (roomId: number, event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (file) {
+      onUploadImage(roomId, file);
+      // Reset input
+      event.target.value = '';
+    }
+  };
+
   if (isLoading) {
     return <div>Caricamento camere...</div>;
   }
@@ -855,14 +899,33 @@ function GalleryManagement({ rooms, isLoading, onUpdateImages }: {
           <CardHeader>
             <div className="flex justify-between items-center">
               <CardTitle>Camera {room.name}</CardTitle>
-              {editingRoom === room.id ? (
-                <div className="flex gap-2">
-                  <Button size="sm" onClick={saveChanges}>Salva</Button>
-                  <Button size="sm" variant="outline" onClick={cancelEditing}>Annulla</Button>
-                </div>
-              ) : (
-                <Button size="sm" onClick={() => startEditing(room)}>Modifica</Button>
-              )}
+              <div className="flex gap-2">
+                {editingRoom === room.id ? (
+                  <>
+                    <Button size="sm" onClick={saveChanges}>Salva</Button>
+                    <Button size="sm" variant="outline" onClick={cancelEditing}>Annulla</Button>
+                  </>
+                ) : (
+                  <>
+                    <div className="relative">
+                      <input
+                        type="file"
+                        accept="image/*"
+                        onChange={(e) => handleFileUpload(room.id, e)}
+                        className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+                        id={`upload-${room.id}`}
+                      />
+                      <Button size="sm" variant="outline" asChild>
+                        <label htmlFor={`upload-${room.id}`} className="cursor-pointer">
+                          <Upload className="h-4 w-4 mr-1" />
+                          Carica Foto
+                        </label>
+                      </Button>
+                    </div>
+                    <Button size="sm" onClick={() => startEditing(room)}>Modifica</Button>
+                  </>
+                )}
+              </div>
             </div>
           </CardHeader>
           <CardContent>
