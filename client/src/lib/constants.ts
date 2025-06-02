@@ -1,8 +1,8 @@
 export const CONTACT_INFO = {
   name: "B&B Civico 250",
-  address: "Via Adriatica 24",
+  address: "250 Via Tiburtina Valeria",
   city: "Pescara",
-  postalCode: "65121",
+  postalCode: "65128",
   country: "Italia",
   phone: "+39 325 784 5965",
   email: "info@civico250.it",
@@ -14,30 +14,40 @@ export const CONTACT_INFO = {
 
 export const BUSINESS_HOURS = {
   reception: "8:00 - 22:00",
-  checkin: "15:00 - 20:00",
-  checkout: "8:00 - 11:00"
+  checkin: "15:00 - 23:30",
+  checkout: "06:00 - 10:00"
 } as const;
 
 export const SERVICES = [
   {
     icon: "wifi",
     title: "WiFi Gratuito",
-    description: "Connessione internet veloce in tutte le camere"
+    description: "Connessione internet veloce disponibile in tutta la struttura"
   },
   {
     icon: "coffee",
-    title: "Colazione Inclusa",
-    description: "Colazione italiana tradizionale ogni mattina"
+    title: "Colazione a Buffet",
+    description: "Colazione italiana, senza glutine e a buffet ogni mattina"
   },
   {
-    icon: "shuttle-van",
+    icon: "car",
+    title: "Parcheggio Gratuito",
+    description: "Parcheggio pubblico gratuito disponibile in loco"
+  },
+  {
+    icon: "plane",
     title: "Navetta Aeroportuale",
-    description: "Servizio transfer da/per l'aeroporto"
+    description: "Servizio navetta per l'aeroporto a pagamento"
+  },
+  {
+    icon: "tv",
+    title: "Netflix Incluso",
+    description: "TV a schermo piatto con servizio streaming Netflix"
   },
   {
     icon: "umbrella-beach",
     title: "Vicino al Mare",
-    description: "A soli 5 minuti a piedi dalla spiaggia"
+    description: "Spiaggia di Pescara a soli 3,3 km dalla struttura"
   }
 ] as const;
 

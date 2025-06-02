@@ -146,9 +146,9 @@ export default function Contact() {
                   Aeroporto di Pescara "Liberi"
                 </p>
                 <ul className="space-y-2 text-sm">
-                  <li>• Distanza: 5 km dal B&B</li>
-                  <li>• Tempo: 15 minuti in auto</li>
-                  <li>• Navetta disponibile su richiesta</li>
+                  <li>• Distanza: 3,5 km dal B&B</li>
+                  <li>• Tempo: 10 minuti in auto</li>
+                  <li>• Navetta disponibile a pagamento</li>
                   <li>• Taxi sempre disponibili</li>
                 </ul>
               </CardContent>
@@ -160,10 +160,10 @@ export default function Contact() {
               </CardHeader>
               <CardContent>
                 <p className="text-center text-muted-foreground mb-4">
-                  Stazione Pescara Centrale
+                  Stazione Pescara San Marco
                 </p>
                 <ul className="space-y-2 text-sm">
-                  <li>• Distanza: 800 metri dal B&B</li>
+                  <li>• Distanza: 750 metri dal B&B</li>
                   <li>• Tempo: 8 minuti a piedi</li>
                   <li>• Collegamenti diretti con Roma</li>
                   <li>• Collegamenti con Milano e Bologna</li>
