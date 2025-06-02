@@ -20,25 +20,24 @@ export default function About() {
         <div className="max-w-7xl mx-auto container-padding">
           <div className="grid lg:grid-cols-2 gap-12 items-center mb-16">
             <div>
-              <h2 className="text-3xl font-bold text-foreground mb-6">La Nostra Storia</h2>
+              <h2 className="text-3xl font-bold text-foreground mb-6">Civico 250 - La Nostra Storia</h2>
               <p className="text-lg text-muted-foreground mb-6">
-                Casa Adriatica nasce dalla passione di una famiglia per l'ospitalità e dall'amore per la nostra bella Pescara. 
-                Situato in Via Adriatica 24, il nostro B&B rappresenta il perfetto equilibrio tra tradizione italiana e comfort moderno.
+                Il nostro B&B a conduzione familiare nasce dalla passione di Catia per l'ospitalità e dall'amore per Pescara. 
+                Situato in una palazzina privata in Via Tiburtina Valeria 250, il nostro B&B è stato ideato e curato nei minimi particolari.
               </p>
               <p className="text-lg text-muted-foreground mb-6">
-                Ogni camera è stata progettata con cura per offrire un'esperienza unica, combinando design elegante 
-                e atmosfera familiare. La nostra posizione privilegiata vi permetterà di godere sia della vivacità 
-                del centro città che della tranquillità del mare.
+                Struttura ultra moderna e facilmente raggiungibile, con 4 camere spaziose e pulite, tutte con bagno privato, 
+                TV a schermo piatto con servizio streaming Netflix incluso e connessione WiFi gratuita. La colazione può essere servita anche in terrazza.
               </p>
               <p className="text-lg text-muted-foreground mb-8">
-                Dal 2009 accogliamo ospiti da tutto il mondo, offrendo loro non solo un posto dove dormire, 
-                ma una casa lontano da casa, dove ogni dettaglio è pensato per il vostro benessere.
+                La nostra posizione strategica ci permette di essere vicini all'aeroporto, alle principali stazioni ferroviarie 
+                e all'ospedale civile. Nelle immediate vicinanze si trovano farmacia, autonoleggio, noleggio bici e monopattini.
               </p>
               
               <div className="flex items-center space-x-6">
                 <div className="flex items-center">
                   <Award className="text-secondary mr-2" size={24} />
-                  <span className="font-medium">Certificato di Eccellenza</span>
+                  <span className="font-medium">Punteggio 9.6/10</span>
                 </div>
                 <div className="flex items-center">
                   <Heart className="text-red-500 mr-2" size={24} />
@@ -70,34 +69,34 @@ export default function About() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-16">
             <div className="text-center">
               <div className="bg-primary/10 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-4">
-                <Users className="text-primary" size={32} />
+                <Award className="text-primary" size={32} />
               </div>
-              <div className="text-3xl font-bold text-primary mb-2">2500+</div>
-              <div className="text-sm text-muted-foreground">Ospiti accolti</div>
+              <div className="text-3xl font-bold text-primary mb-2">9.6</div>
+              <div className="text-sm text-muted-foreground">Valutazione media</div>
             </div>
             
             <div className="text-center">
               <div className="bg-secondary/20 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-4">
-                <Clock className="text-secondary" size={32} />
+                <Users className="text-secondary" size={32} />
               </div>
-              <div className="text-3xl font-bold text-secondary mb-2">15</div>
-              <div className="text-sm text-muted-foreground">Anni di esperienza</div>
+              <div className="text-3xl font-bold text-secondary mb-2">123</div>
+              <div className="text-sm text-muted-foreground">Recensioni</div>
             </div>
             
             <div className="text-center">
               <div className="bg-accent/20 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-4">
-                <Award className="text-accent" size={32} />
+                <Heart className="text-accent" size={32} />
               </div>
-              <div className="text-3xl font-bold text-accent mb-2">98%</div>
-              <div className="text-sm text-muted-foreground">Soddisfazione clienti</div>
+              <div className="text-3xl font-bold text-accent mb-2">4</div>
+              <div className="text-sm text-muted-foreground">Camere con bagno privato</div>
             </div>
             
             <div className="text-center">
               <div className="bg-primary/10 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-4">
-                <Heart className="text-red-500" size={32} />
+                <Clock className="text-red-500" size={32} />
               </div>
-              <div className="text-3xl font-bold text-red-500 mb-2">4</div>
-              <div className="text-sm text-muted-foreground">Camere uniche</div>
+              <div className="text-3xl font-bold text-red-500 mb-2">750m</div>
+              <div className="text-sm text-muted-foreground">Dalla stazione</div>
             </div>
           </div>
 
