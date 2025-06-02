@@ -44,6 +44,16 @@ interface BreakfastImage {
   uploadedAt: string;
 }
 
+interface BookingLinks {
+  id: number;
+  bookingUrl?: string;
+  airbnbUrl?: string;
+  showBookingButton: boolean;
+  showAirbnbButton: boolean;
+  showQuoteButton: boolean;
+  updatedAt: string;
+}
+
 export default function Admin() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [editingPrices, setEditingPrices] = useState<Record<string, string>>({});

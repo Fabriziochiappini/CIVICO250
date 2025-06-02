@@ -54,6 +54,10 @@ export interface IStorage {
   // Super admin settings methods
   getSuperAdminSettings(): Promise<SuperAdminSetting | null>;
   updateSuperAdminSettings(settings: Partial<SuperAdminSetting>): Promise<SuperAdminSetting>;
+
+  // Booking links methods
+  getBookingLinks(): Promise<BookingLinks | null>;
+  updateBookingLinks(links: Partial<BookingLinks>): Promise<BookingLinks>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -248,6 +252,30 @@ export class DatabaseStorage implements IStorage {
       const [created] = await db
         .insert(superAdminSettings)
         .values({ ...settings, updatedAt: new Date() })
+        .returning();
+      return created;
+    }
+  }
+
+  async getBookingLinks(): Promise<BookingLinks | null> {
+    const [bookingLink] = await db.select().from(bookingLinks).limit(1);
+    return bookingLink || null;
+  }
+
+  async updateBookingLinks(links: Partial<BookingLinks>): Promise<BookingLinks> {
+    const existingLinks = await this.getBookingLinks();
+    
+    if (existingLinks) {
+      const [updated] = await db
+        .update(bookingLinks)
+        .set({ ...links, updatedAt: new Date() })
+        .where(eq(bookingLinks.id, existingLinks.id))
+        .returning();
+      return updated;
+    } else {
+      const [created] = await db
+        .insert(bookingLinks)
+        .values({ ...links, updatedAt: new Date() })
         .returning();
       return created;
     }
