@@ -645,6 +645,46 @@ export default function Admin() {
               </CardContent>
             </Card>
           </TabsContent>
+
+          <TabsContent value="settings" className="space-y-6">
+            <Card>
+              <CardHeader>
+                <CardTitle>Impostazioni Sito</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between p-4 border rounded-lg">
+                    <div>
+                      <Label htmlFor="show-reviews" className="text-base font-medium">
+                        Mostra sezione recensioni in homepage
+                      </Label>
+                      <p className="text-sm text-muted-foreground mt-1">
+                        Attiva o disattiva la visualizzazione dell'intera sezione recensioni nella homepage
+                      </p>
+                    </div>
+                    <div className="flex items-center space-x-2">
+                      <input
+                        type="checkbox"
+                        id="show-reviews"
+                        checked={showReviewsSetting?.value === 'true'}
+                        onChange={(e) => {
+                          updateSettingMutation.mutate({
+                            key: 'show_reviews_section',
+                            value: e.target.checked ? 'true' : 'false'
+                          });
+                        }}
+                        className="h-4 w-4"
+                        disabled={updateSettingMutation.isPending}
+                      />
+                      <Label htmlFor="show-reviews" className="font-medium">
+                        {showReviewsSetting?.value === 'true' ? 'Attivo' : 'Disattivo'}
+                      </Label>
+                    </div>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </TabsContent>
         </Tabs>
       </div>
     </div>

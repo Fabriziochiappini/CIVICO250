@@ -7,8 +7,15 @@ import { TestimonialsSection } from "@/components/testimonials-section";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import { Award, Heart } from "lucide-react";
+import { useQuery } from "@tanstack/react-query";
 
 export default function Home() {
+  const { data: showReviewsSetting } = useQuery({
+    queryKey: ["/api/settings/show_reviews_section"],
+  });
+
+  const showReviews = showReviewsSetting?.value === 'true';
+
   return (
     <div>
       <HeroSection />
@@ -36,7 +43,7 @@ export default function Home() {
 
       <BreakfastSection />
       
-      <TestimonialsSection />
+      {showReviews && <TestimonialsSection />}
 
       {/* About Preview Section */}
       <section className="section-padding bg-white">
