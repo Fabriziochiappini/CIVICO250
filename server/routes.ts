@@ -1,7 +1,7 @@
 import express, { type Express, type Request, type Response, type NextFunction } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertQuoteSchema, updatePricingSchema, insertBreakfastImageSchema, insertReviewSchema, insertBookingLinksSchema } from "@shared/schema";
+import { insertQuoteSchema, updatePricingSchema, insertBreakfastImageSchema, insertReviewSchema } from "@shared/schema";
 import bcrypt from "bcrypt";
 import multer from "multer";
 import path from "path";
@@ -500,31 +500,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Booking Links routes
-  app.get("/api/booking-links", async (req, res) => {
-    try {
-      const links = await storage.getBookingLinks();
-      res.json(links);
-    } catch (error) {
-      console.error("Error fetching booking links:", error);
-      res.status(500).json({ message: "Failed to fetch booking links" });
-    }
-  });
 
-  app.put("/api/booking-links", requireAuth, async (req, res) => {
-    try {
-      const result = insertBookingLinksSchema.safeParse(req.body);
-      if (!result.success) {
-        return res.status(400).json({ message: "Invalid booking links data" });
-      }
-      
-      const updatedLinks = await storage.updateBookingLinks(result.data);
-      res.json(updatedLinks);
-    } catch (error) {
-      console.error("Error updating booking links:", error);
-      res.status(500).json({ message: "Failed to update booking links" });
-    }
-  });
 
   // Initialize default data if needed
   app.post("/api/init", async (req, res) => {

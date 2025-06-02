@@ -1,5 +1,5 @@
 import { 
-  users, rooms, pricing, quotes, breakfastImages, reviews, siteSettings, superAdminSettings, bookingLinks,
+  users, rooms, pricing, quotes, breakfastImages, reviews, siteSettings, superAdminSettings,
   type User, type InsertUser,
   type Room, type InsertRoom,
   type Pricing, type InsertPricing,
@@ -7,8 +7,7 @@ import {
   type BreakfastImage, type InsertBreakfastImage,
   type Review, type InsertReview,
   type SiteSetting, type InsertSiteSetting,
-  type SuperAdminSetting, type InsertSuperAdminSetting,
-  type BookingLinks, type InsertBookingLinks
+  type SuperAdminSetting, type InsertSuperAdminSetting
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, and, desc } from "drizzle-orm";
@@ -54,10 +53,6 @@ export interface IStorage {
   // Super admin settings methods
   getSuperAdminSettings(): Promise<SuperAdminSetting | null>;
   updateSuperAdminSettings(settings: Partial<SuperAdminSetting>): Promise<SuperAdminSetting>;
-
-  // Booking links methods
-  getBookingLinks(): Promise<BookingLinks | null>;
-  updateBookingLinks(links: Partial<BookingLinks>): Promise<BookingLinks>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -257,29 +252,7 @@ export class DatabaseStorage implements IStorage {
     }
   }
 
-  async getBookingLinks(): Promise<BookingLinks | null> {
-    const [bookingLink] = await db.select().from(bookingLinks).limit(1);
-    return bookingLink || null;
-  }
 
-  async updateBookingLinks(links: Partial<BookingLinks>): Promise<BookingLinks> {
-    const existingLinks = await this.getBookingLinks();
-    
-    if (existingLinks) {
-      const [updated] = await db
-        .update(bookingLinks)
-        .set({ ...links, updatedAt: new Date() })
-        .where(eq(bookingLinks.id, existingLinks.id))
-        .returning();
-      return updated;
-    } else {
-      const [created] = await db
-        .insert(bookingLinks)
-        .values({ ...links, updatedAt: new Date() })
-        .returning();
-      return created;
-    }
-  }
 }
 
 export const storage = new DatabaseStorage();
