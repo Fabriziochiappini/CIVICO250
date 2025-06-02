@@ -105,8 +105,8 @@ export async function sendQuoteNotificationEmail(quoteData: QuoteEmailData): Pro
     `;
 
     await mailService.send({
-      to: 'fabrizio.chiavarino@gmail.com', // Email del proprietario
-      from: 'fabrizio.chiavarino@gmail.com', // Email verificata su SendGrid
+      to: 'seofibra@gmail.com', // Email del proprietario
+      from: 'seofibra@gmail.com', // Email verificata su SendGrid
       subject: `🏨 Nuova Richiesta Preventivo - ${quoteData.firstName} ${quoteData.lastName}`,
       text: textContent,
       html: htmlContent,
@@ -170,7 +170,7 @@ export async function sendQuoteConfirmationEmail(quoteData: QuoteEmailData): Pro
 
     await mailService.send({
       to: quoteData.email,
-      from: 'fabrizio.chiavarino@gmail.com',
+      from: 'seofibra@gmail.com',
       subject: '✅ Conferma Richiesta Preventivo - Civico 250 Pescara',
       html: htmlContent,
     });
