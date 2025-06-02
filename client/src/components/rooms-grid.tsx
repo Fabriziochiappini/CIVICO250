@@ -4,6 +4,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import { ArrowRight } from "lucide-react";
+import { ImageGallery } from "@/components/image-gallery";
 
 interface Room {
   id: number;
@@ -48,7 +49,7 @@ export function RoomsGrid() {
             <img 
               src={room.images[0]} 
               alt={`Camera ${room.name}`}
-              className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-200"
+              className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-200 filter saturate-110 brightness-105"
             />
           </div>
           <CardContent className="p-6">

@@ -6,6 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Link } from "wouter";
 import { ArrowLeft, Users, MapPin, Train, Plane, Car } from "lucide-react";
 import { usePricingMap } from "@/hooks/use-pricing";
+import { ImageGallery } from "@/components/image-gallery";
 
 interface Room {
   id: number;
@@ -78,25 +79,9 @@ export default function RoomDetails() {
       {/* Room Details */}
       <div className="max-w-7xl mx-auto container-padding pb-20">
         <div className="grid lg:grid-cols-2 gap-12">
-          {/* Images */}
-          <div className="space-y-4">
-            <img
-              src={room.images[0]}
-              alt={`Camera ${room.name}`}
-              className="w-full h-96 object-cover rounded-xl shadow-lg"
-            />
-            {room.images.length > 1 && (
-              <div className="grid grid-cols-2 gap-4">
-                {room.images.slice(1, 3).map((image, index) => (
-                  <img
-                    key={index}
-                    src={image}
-                    alt={`Camera ${room.name} - ${index + 2}`}
-                    className="w-full h-48 object-cover rounded-lg"
-                  />
-                ))}
-              </div>
-            )}
+          {/* Images Gallery */}
+          <div>
+            <ImageGallery images={room.images} />
           </div>
 
           {/* Room Info */}
