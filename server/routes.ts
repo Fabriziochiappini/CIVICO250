@@ -343,6 +343,28 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Site settings API
+  app.get("/api/settings/:key", async (req, res) => {
+    try {
+      const value = await storage.getSiteSetting(req.params.key);
+      res.json({ key: req.params.key, value });
+    } catch (error) {
+      console.error("Error fetching setting:", error);
+      res.status(500).json({ message: "Failed to fetch setting" });
+    }
+  });
+
+  app.put("/api/settings/:key", requireAuth, async (req, res) => {
+    try {
+      const { value } = req.body;
+      const setting = await storage.updateSiteSetting(req.params.key, value);
+      res.json(setting);
+    } catch (error) {
+      console.error("Error updating setting:", error);
+      res.status(500).json({ message: "Failed to update setting" });
+    }
+  });
+
   // Initialize default data if needed
   app.post("/api/init", async (req, res) => {
     try {

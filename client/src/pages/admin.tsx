@@ -124,6 +124,31 @@ export default function Admin() {
     },
   });
 
+  const { data: showReviewsSetting } = useQuery({
+    queryKey: ["/api/settings/show_reviews_section"],
+    enabled: isLoggedIn,
+  });
+
+  const updateSettingMutation = useMutation({
+    mutationFn: async ({ key, value }: { key: string; value: string }) => {
+      return apiRequest("PUT", `/api/settings/${key}`, { value });
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/settings/show_reviews_section"] });
+      toast({
+        title: "Successo",
+        description: "Impostazione aggiornata con successo!",
+      });
+    },
+    onError: () => {
+      toast({
+        title: "Errore",
+        description: "Errore durante l'aggiornamento dell'impostazione",
+        variant: "destructive",
+      });
+    },
+  });
+
   const uploadImageMutation = useMutation({
     mutationFn: async (data: { file: File; description: string }) => {
       const formData = new FormData();
@@ -360,6 +385,7 @@ export default function Admin() {
             <TabsTrigger value="quotes">Richieste Preventivo</TabsTrigger>
             <TabsTrigger value="breakfast">Foto Colazione</TabsTrigger>
             <TabsTrigger value="reviews">Recensioni</TabsTrigger>
+            <TabsTrigger value="settings">Impostazioni</TabsTrigger>
           </TabsList>
 
           <TabsContent value="pricing" className="space-y-6">

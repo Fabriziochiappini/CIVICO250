@@ -44,6 +44,10 @@ export interface IStorage {
   createReview(review: InsertReview): Promise<Review>;
   approveReview(id: number): Promise<Review>;
   deleteReview(id: number): Promise<void>;
+
+  // Site settings methods
+  getSiteSetting(key: string): Promise<string | null>;
+  updateSiteSetting(key: string, value: string): Promise<SiteSetting>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -200,6 +204,23 @@ export class DatabaseStorage implements IStorage {
 
   async deleteReview(id: number): Promise<void> {
     await db.delete(reviews).where(eq(reviews.id, id));
+  }
+
+  async getSiteSetting(key: string): Promise<string | null> {
+    const [setting] = await db.select().from(siteSettings).where(eq(siteSettings.key, key));
+    return setting?.value || null;
+  }
+
+  async updateSiteSetting(key: string, value: string): Promise<SiteSetting> {
+    const [setting] = await db
+      .insert(siteSettings)
+      .values({ key, value })
+      .onConflictDoUpdate({
+        target: siteSettings.key,
+        set: { value, updatedAt: new Date() }
+      })
+      .returning();
+    return setting;
   }
 }
 
