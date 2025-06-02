@@ -23,6 +23,7 @@ export interface IStorage {
   getRoomBySlug(slug: string): Promise<Room | undefined>;
   createRoom(room: InsertRoom): Promise<Room>;
   updateRoomImages(roomId: number, images: string[]): Promise<Room>;
+  updateRoomBookingLinks(roomId: number, bookingUrl?: string, airbnbUrl?: string): Promise<Room>;
 
   // Pricing methods
   getAllPricing(): Promise<(Pricing & { room: Room })[]>;
@@ -95,6 +96,15 @@ export class DatabaseStorage implements IStorage {
     const [room] = await db
       .update(rooms)
       .set({ images })
+      .where(eq(rooms.id, roomId))
+      .returning();
+    return room;
+  }
+
+  async updateRoomBookingLinks(roomId: number, bookingUrl?: string, airbnbUrl?: string): Promise<Room> {
+    const [room] = await db
+      .update(rooms)
+      .set({ bookingUrl, airbnbUrl })
       .where(eq(rooms.id, roomId))
       .returning();
     return room;

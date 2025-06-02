@@ -194,6 +194,20 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Update room booking links (admin only)
+  app.put("/api/rooms/:id/booking-links", requireAuth, async (req, res) => {
+    try {
+      const roomId = parseInt(req.params.id);
+      const { bookingUrl, airbnbUrl } = req.body;
+      
+      const room = await storage.updateRoomBookingLinks(roomId, bookingUrl, airbnbUrl);
+      res.json(room);
+    } catch (error) {
+      console.error("Error updating room booking links:", error);
+      res.status(500).json({ message: "Failed to update room booking links" });
+    }
+  });
+
   // Upload room image
   app.post("/api/rooms/:id/upload", requireAuth, upload.single('image'), async (req, res) => {
     try {

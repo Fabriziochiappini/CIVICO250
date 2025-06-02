@@ -421,7 +421,6 @@ export default function Admin() {
             <TabsTrigger value="quotes">Richieste Preventivo</TabsTrigger>
             <TabsTrigger value="breakfast">Foto Colazione</TabsTrigger>
             <TabsTrigger value="reviews">Recensioni</TabsTrigger>
-            <TabsTrigger value="booking">Link Prenotazione</TabsTrigger>
             <TabsTrigger value="settings">Impostazioni</TabsTrigger>
           </TabsList>
 
