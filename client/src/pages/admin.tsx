@@ -9,7 +9,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
 import { usePricing, useUpdatePricing } from "@/hooks/use-pricing";
-import { Upload, Trash2, Image as ImageIcon, Star, Check, X } from "lucide-react";
+import { Upload, Trash2, Image as ImageIcon, Star, Check, X, ChevronUp, ChevronDown } from "lucide-react";
 import { format } from "date-fns";
 import { it } from "date-fns/locale";
 import type { Review } from "@shared/schema";
@@ -794,6 +794,161 @@ function ReviewsManagement() {
           </div>
         </div>
       )}
+    </div>
+  );
+}
+
+function GalleryManagement({ rooms, isLoading, onUpdateImages }: {
+  rooms: any[];
+  isLoading: boolean;
+  onUpdateImages: (roomId: number, images: string[]) => void;
+}) {
+  const [editingRoom, setEditingRoom] = useState<number | null>(null);
+  const [tempImages, setTempImages] = useState<string[]>([]);
+
+  const startEditing = (room: any) => {
+    setEditingRoom(room.id);
+    setTempImages([...room.images]);
+  };
+
+  const cancelEditing = () => {
+    setEditingRoom(null);
+    setTempImages([]);
+  };
+
+  const saveChanges = () => {
+    if (editingRoom) {
+      onUpdateImages(editingRoom, tempImages);
+      setEditingRoom(null);
+      setTempImages([]);
+    }
+  };
+
+  const moveImage = (fromIndex: number, toIndex: number) => {
+    const newImages = [...tempImages];
+    const [movedImage] = newImages.splice(fromIndex, 1);
+    newImages.splice(toIndex, 0, movedImage);
+    setTempImages(newImages);
+  };
+
+  const removeImage = (index: number) => {
+    const newImages = tempImages.filter((_, i) => i !== index);
+    setTempImages(newImages);
+  };
+
+  const setCoverImage = (index: number) => {
+    if (index === 0) return; // Already cover
+    const newImages = [...tempImages];
+    const [coverImage] = newImages.splice(index, 1);
+    newImages.unshift(coverImage);
+    setTempImages(newImages);
+  };
+
+  if (isLoading) {
+    return <div>Caricamento camere...</div>;
+  }
+
+  return (
+    <div className="space-y-6">
+      {rooms?.map((room) => (
+        <Card key={room.id}>
+          <CardHeader>
+            <div className="flex justify-between items-center">
+              <CardTitle>Camera {room.name}</CardTitle>
+              {editingRoom === room.id ? (
+                <div className="flex gap-2">
+                  <Button size="sm" onClick={saveChanges}>Salva</Button>
+                  <Button size="sm" variant="outline" onClick={cancelEditing}>Annulla</Button>
+                </div>
+              ) : (
+                <Button size="sm" onClick={() => startEditing(room)}>Modifica</Button>
+              )}
+            </div>
+          </CardHeader>
+          <CardContent>
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+              {(editingRoom === room.id ? tempImages : room.images)?.map((image: string, index: number) => (
+                <div key={index} className="relative group">
+                  <img 
+                    src={image} 
+                    alt={`Camera ${room.name} - Foto ${index + 1}`}
+                    className="w-full h-32 object-cover rounded-lg"
+                  />
+                  
+                  {index === 0 && (
+                    <div className="absolute top-2 left-2">
+                      <span className="bg-yellow-500 text-white px-2 py-1 rounded text-xs font-medium">
+                        Copertina
+                      </span>
+                    </div>
+                  )}
+                  
+                  {editingRoom === room.id && (
+                    <div className="absolute inset-0 bg-black bg-opacity-50 opacity-0 group-hover:opacity-100 transition-opacity rounded-lg">
+                      <div className="absolute top-2 right-2 flex flex-col gap-1">
+                        {index > 0 && (
+                          <Button
+                            size="sm"
+                            variant="secondary"
+                            className="h-8 w-8 p-0"
+                            onClick={() => moveImage(index, index - 1)}
+                          >
+                            <ChevronUp className="h-4 w-4" />
+                          </Button>
+                        )}
+                        {index < tempImages.length - 1 && (
+                          <Button
+                            size="sm"
+                            variant="secondary"
+                            className="h-8 w-8 p-0"
+                            onClick={() => moveImage(index, index + 1)}
+                          >
+                            <ChevronDown className="h-4 w-4" />
+                          </Button>
+                        )}
+                      </div>
+                      
+                      <div className="absolute bottom-2 left-2 right-2 flex gap-1">
+                        {index > 0 && (
+                          <Button
+                            size="sm"
+                            variant="secondary"
+                            className="flex-1"
+                            onClick={() => setCoverImage(index)}
+                          >
+                            <Star className="h-4 w-4 mr-1" />
+                            Copertina
+                          </Button>
+                        )}
+                        <Button
+                          size="sm"
+                          variant="destructive"
+                          className="h-8 w-8 p-0"
+                          onClick={() => removeImage(index)}
+                        >
+                          <X className="h-4 w-4" />
+                        </Button>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+            
+            {editingRoom === room.id && (
+              <div className="mt-4 p-4 bg-muted rounded-lg">
+                <h4 className="font-medium mb-2">Istruzioni:</h4>
+                <ul className="text-sm text-muted-foreground space-y-1">
+                  <li>• La prima foto è sempre quella di copertina</li>
+                  <li>• Usa le frecce per riordinare le foto</li>
+                  <li>• Clicca "Copertina" per impostare una foto come principale</li>
+                  <li>• Usa la X per rimuovere foto indesiderate</li>
+                </ul>
+              </div>
+            )}
+          </CardContent>
+        </Card>
+      ))}
     </div>
   );
 }
