@@ -1,6 +1,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { MapPin, Phone, Mail, Clock } from "lucide-react";
 import { CONTACT_INFO, BUSINESS_HOURS } from "@/lib/constants";
+import { BookingButtons } from "@/components/booking-buttons";
 
 export default function Contact() {
   return (
@@ -187,6 +188,22 @@ export default function Contact() {
                 </ul>
               </CardContent>
             </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* Booking Section */}
+      <section className="section-padding bg-white">
+        <div className="max-w-4xl mx-auto container-padding">
+          <div className="text-center mb-8">
+            <h2 className="text-3xl font-bold text-foreground mb-4">Prenota il tuo soggiorno</h2>
+            <p className="text-xl text-muted-foreground">
+              Scegli il modo che preferisci per prenotare la tua camera
+            </p>
+          </div>
+          
+          <div className="bg-muted p-8 rounded-lg">
+            <BookingButtons className="justify-center" variant="stacked" />
           </div>
         </div>
       </section>

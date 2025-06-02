@@ -7,6 +7,7 @@ import { Link } from "wouter";
 import { ArrowLeft, Users, MapPin, Train, Plane, Car } from "lucide-react";
 import { usePricingMap } from "@/hooks/use-pricing";
 import { ImageGallery } from "@/components/image-gallery";
+import { BookingButtons } from "@/components/booking-buttons";
 
 interface Room {
   id: number;
@@ -224,6 +225,22 @@ export default function RoomDetails() {
               </ul>
             </CardContent>
           </Card>
+        </div>
+      </div>
+
+      {/* Booking Section */}
+      <div className="section-padding bg-muted">
+        <div className="max-w-4xl mx-auto container-padding">
+          <div className="text-center mb-8">
+            <h2 className="text-3xl font-bold text-foreground mb-4">Prenota questa camera</h2>
+            <p className="text-xl text-muted-foreground">
+              Scegli il modo che preferisci per prenotare
+            </p>
+          </div>
+          
+          <div className="bg-white p-8 rounded-lg shadow-lg">
+            <BookingButtons className="justify-center" variant="stacked" />
+          </div>
         </div>
       </div>
     </div>
