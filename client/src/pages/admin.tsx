@@ -159,18 +159,13 @@ export default function Admin() {
     },
   });
 
-  // Booking links query and mutation
-  const { data: bookingLinks } = useQuery<BookingLinks>({
-    queryKey: ["/api/booking-links"],
-    enabled: isLoggedIn,
-  });
-
-  const updateBookingLinksMutation = useMutation({
-    mutationFn: async (data: Partial<BookingLinks>) => {
-      return apiRequest("PUT", "/api/booking-links", data);
+  // Room booking links mutation
+  const updateRoomBookingLinksMutation = useMutation({
+    mutationFn: async ({ roomId, bookingUrl, airbnbUrl }: { roomId: number; bookingUrl?: string; airbnbUrl?: string }) => {
+      return apiRequest("PUT", `/api/rooms/${roomId}/booking-links`, { bookingUrl, airbnbUrl });
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["/api/booking-links"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/rooms"] });
       toast({
         title: "Successo",
         description: "Link di prenotazione aggiornati con successo!",
@@ -499,6 +494,9 @@ export default function Admin() {
               isLoading={roomsLoading}
               onUpdateImages={(roomId, images) => updateRoomImagesMutation.mutate({ roomId, images })}
               onUploadImage={(roomId, file) => uploadRoomImageMutation.mutate({ roomId, file })}
+              onUpdateBookingLinks={(roomId, bookingUrl, airbnbUrl) => 
+                updateRoomBookingLinksMutation.mutate({ roomId, bookingUrl, airbnbUrl })
+              }
             />
           </TabsContent>
 
@@ -722,107 +720,7 @@ export default function Admin() {
             </Card>
           </TabsContent>
 
-          <TabsContent value="booking" className="space-y-6">
-            <Card>
-              <CardHeader>
-                <CardTitle>Gestione Link di Prenotazione</CardTitle>
-                <p className="text-muted-foreground">
-                  Configura i link per Booking.com, Airbnb e il modulo di richiesta preventivo
-                </p>
-              </CardHeader>
-              <CardContent className="space-y-6">
-                <div className="grid gap-4">
-                  <div className="space-y-2">
-                    <Label htmlFor="booking-url">Link Booking.com</Label>
-                    <Input
-                      id="booking-url"
-                      placeholder="https://www.booking.com/hotel/it/..."
-                      value={bookingLinks?.bookingUrl || ''}
-                      onChange={(e) => {
-                        updateBookingLinksMutation.mutate({
-                          bookingUrl: e.target.value
-                        });
-                      }}
-                      disabled={updateBookingLinksMutation.isPending}
-                    />
-                  </div>
 
-                  <div className="space-y-2">
-                    <Label htmlFor="airbnb-url">Link Airbnb</Label>
-                    <Input
-                      id="airbnb-url"
-                      placeholder="https://www.airbnb.it/rooms/..."
-                      value={bookingLinks?.airbnbUrl || ''}
-                      onChange={(e) => {
-                        updateBookingLinksMutation.mutate({
-                          airbnbUrl: e.target.value
-                        });
-                      }}
-                      disabled={updateBookingLinksMutation.isPending}
-                    />
-                  </div>
-
-                  <div className="space-y-4">
-                    <h3 className="text-lg font-semibold">Visibilità Pulsanti</h3>
-                    
-                    <div className="flex items-center justify-between p-4 border rounded-lg">
-                      <div>
-                        <Label className="font-medium">Pulsante Booking.com</Label>
-                        <p className="text-sm text-muted-foreground">Mostra il pulsante per prenotare su Booking.com</p>
-                      </div>
-                      <input
-                        type="checkbox"
-                        checked={bookingLinks?.showBookingButton || false}
-                        onChange={(e) => {
-                          updateBookingLinksMutation.mutate({
-                            showBookingButton: e.target.checked
-                          });
-                        }}
-                        disabled={updateBookingLinksMutation.isPending}
-                        className="h-4 w-4"
-                      />
-                    </div>
-
-                    <div className="flex items-center justify-between p-4 border rounded-lg">
-                      <div>
-                        <Label className="font-medium">Pulsante Airbnb</Label>
-                        <p className="text-sm text-muted-foreground">Mostra il pulsante per prenotare su Airbnb</p>
-                      </div>
-                      <input
-                        type="checkbox"
-                        checked={bookingLinks?.showAirbnbButton || false}
-                        onChange={(e) => {
-                          updateBookingLinksMutation.mutate({
-                            showAirbnbButton: e.target.checked
-                          });
-                        }}
-                        disabled={updateBookingLinksMutation.isPending}
-                        className="h-4 w-4"
-                      />
-                    </div>
-
-                    <div className="flex items-center justify-between p-4 border rounded-lg">
-                      <div>
-                        <Label className="font-medium">Pulsante Richiedi Preventivo</Label>
-                        <p className="text-sm text-muted-foreground">Mostra il pulsante per richiedere un preventivo diretto</p>
-                      </div>
-                      <input
-                        type="checkbox"
-                        checked={bookingLinks?.showQuoteButton || false}
-                        onChange={(e) => {
-                          updateBookingLinksMutation.mutate({
-                            showQuoteButton: e.target.checked
-                          });
-                        }}
-                        disabled={updateBookingLinksMutation.isPending}
-                        className="h-4 w-4"
-                      />
-                    </div>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          </TabsContent>
         </Tabs>
       </div>
     </div>
@@ -1035,19 +933,25 @@ function ReviewsManagement() {
   );
 }
 
-function GalleryManagement({ rooms, isLoading, onUpdateImages, onUploadImage }: {
+function GalleryManagement({ rooms, isLoading, onUpdateImages, onUploadImage, onUpdateBookingLinks }: {
   rooms: any[];
   isLoading: boolean;
   onUpdateImages: (roomId: number, images: string[]) => void;
   onUploadImage: (roomId: number, file: File) => void;
+  onUpdateBookingLinks: (roomId: number, bookingUrl?: string, airbnbUrl?: string) => void;
 }) {
   const [editingRoom, setEditingRoom] = useState<number | null>(null);
   const [tempImages, setTempImages] = useState<string[]>([]);
   const [uploadingRoom, setUploadingRoom] = useState<number | null>(null);
+  const [bookingUrls, setBookingUrls] = useState<Record<number, string>>({});
+  const [airbnbUrls, setAirbnbUrls] = useState<Record<number, string>>({});
 
   const startEditing = (room: any) => {
     setEditingRoom(room.id);
     setTempImages([...room.images]);
+    // Initialize booking URLs from current room data
+    setBookingUrls(prev => ({ ...prev, [room.id]: room.bookingUrl || '' }));
+    setAirbnbUrls(prev => ({ ...prev, [room.id]: room.airbnbUrl || '' }));
   };
 
   const cancelEditing = () => {
@@ -1203,14 +1107,57 @@ function GalleryManagement({ rooms, isLoading, onUpdateImages, onUploadImage }: 
             </div>
             
             {editingRoom === room.id && (
-              <div className="mt-4 p-4 bg-muted rounded-lg">
-                <h4 className="font-medium mb-2">Istruzioni:</h4>
-                <ul className="text-sm text-muted-foreground space-y-1">
-                  <li>• La prima foto è sempre quella di copertina</li>
-                  <li>• Usa le frecce per riordinare le foto</li>
-                  <li>• Clicca "Copertina" per impostare una foto come principale</li>
-                  <li>• Usa la X per rimuovere foto indesiderate</li>
-                </ul>
+              <div className="mt-4 space-y-4">
+                <div className="p-4 bg-muted rounded-lg">
+                  <h4 className="font-medium mb-2">Istruzioni:</h4>
+                  <ul className="text-sm text-muted-foreground space-y-1">
+                    <li>• La prima foto è sempre quella di copertina</li>
+                    <li>• Usa le frecce per riordinare le foto</li>
+                    <li>• Clicca "Copertina" per impostare una foto come principale</li>
+                    <li>• Usa la X per rimuovere foto indesiderate</li>
+                  </ul>
+                </div>
+                
+                <div className="p-4 bg-muted rounded-lg">
+                  <h4 className="font-medium mb-4">Link di Prenotazione</h4>
+                  <div className="space-y-3">
+                    <div>
+                      <Label htmlFor={`booking-${room.id}`} className="text-sm font-medium">
+                        Link Booking.com
+                      </Label>
+                      <Input
+                        id={`booking-${room.id}`}
+                        placeholder="https://www.booking.com/hotel/it/..."
+                        value={bookingUrls[room.id] || ''}
+                        onChange={(e) => setBookingUrls(prev => ({ ...prev, [room.id]: e.target.value }))}
+                        className="mt-1"
+                      />
+                    </div>
+                    
+                    <div>
+                      <Label htmlFor={`airbnb-${room.id}`} className="text-sm font-medium">
+                        Link Airbnb
+                      </Label>
+                      <Input
+                        id={`airbnb-${room.id}`}
+                        placeholder="https://www.airbnb.it/rooms/..."
+                        value={airbnbUrls[room.id] || ''}
+                        onChange={(e) => setAirbnbUrls(prev => ({ ...prev, [room.id]: e.target.value }))}
+                        className="mt-1"
+                      />
+                    </div>
+                    
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      onClick={() => {
+                        onUpdateBookingLinks(room.id, bookingUrls[room.id], airbnbUrls[room.id]);
+                      }}
+                    >
+                      Salva Link
+                    </Button>
+                  </div>
+                </div>
               </div>
             )}
           </CardContent>
