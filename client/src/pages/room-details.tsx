@@ -17,6 +17,8 @@ interface Room {
   maxGuests: number;
   amenities: string[];
   images: string[];
+  bookingUrl?: string;
+  airbnbUrl?: string;
 }
 
 export default function RoomDetails() {
@@ -239,7 +241,7 @@ export default function RoomDetails() {
           </div>
           
           <div className="bg-white p-8 rounded-lg shadow-lg">
-            <BookingButtons className="justify-center" variant="stacked" />
+            <BookingButtons room={room} className="justify-center" variant="stacked" />
           </div>
         </div>
       </div>
