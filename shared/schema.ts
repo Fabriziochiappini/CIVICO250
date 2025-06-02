@@ -67,6 +67,13 @@ export const reviews = pgTable("reviews", {
   createdAt: timestamp("created_at").notNull().defaultNow(),
 });
 
+export const siteSettings = pgTable("site_settings", {
+  id: serial("id").primaryKey(),
+  key: text("key").notNull().unique(),
+  value: text("value").notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+});
+
 // Relations
 export const roomsRelations = relations(rooms, ({ many }) => ({
   pricing: many(pricing),
@@ -120,6 +127,11 @@ export const insertReviewSchema = createInsertSchema(reviews).omit({
   comment: z.string().min(10, "Il commento deve essere di almeno 10 caratteri"),
 });
 
+export const insertSiteSettingSchema = createInsertSchema(siteSettings).omit({
+  id: true,
+  updatedAt: true,
+});
+
 export const updatePricingSchema = z.object({
   pricePerNight: z.string().transform((val) => parseFloat(val)),
 });
@@ -142,3 +154,6 @@ export type InsertBreakfastImage = z.infer<typeof insertBreakfastImageSchema>;
 
 export type Review = typeof reviews.$inferSelect;
 export type InsertReview = z.infer<typeof insertReviewSchema>;
+
+export type SiteSetting = typeof siteSettings.$inferSelect;
+export type InsertSiteSetting = z.infer<typeof insertSiteSettingSchema>;

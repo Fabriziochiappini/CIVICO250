@@ -1,11 +1,12 @@
 import { 
-  users, rooms, pricing, quotes, breakfastImages, reviews,
+  users, rooms, pricing, quotes, breakfastImages, reviews, siteSettings,
   type User, type InsertUser,
   type Room, type InsertRoom,
   type Pricing, type InsertPricing,
   type Quote, type InsertQuote,
   type BreakfastImage, type InsertBreakfastImage,
-  type Review, type InsertReview
+  type Review, type InsertReview,
+  type SiteSetting, type InsertSiteSetting
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, and, desc } from "drizzle-orm";
