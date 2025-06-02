@@ -64,7 +64,7 @@ export class DatabaseStorage implements IStorage {
   }
 
   async getAllRooms(): Promise<Room[]> {
-    return await db.select().from(rooms).where(eq(rooms.isActive, true)).orderBy(rooms.name);
+    return await db.select().from(rooms).where(eq(rooms.isActive, true)).orderBy(rooms.id);
   }
 
   async getRoomBySlug(slug: string): Promise<Room | undefined> {
