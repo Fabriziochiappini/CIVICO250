@@ -12,8 +12,8 @@ interface QuoteEmailData {
   lastName: string;
   email: string;
   phone?: string;
-  checkIn: string;
-  checkOut: string;
+  checkIn: string | Date;
+  checkOut: string | Date;
   guests: number;
   preferredRoom?: string;
   specialRequests?: string;
@@ -106,7 +106,7 @@ export async function sendQuoteNotificationEmail(quoteData: QuoteEmailData): Pro
 
     await mailService.send({
       to: 'fabrizio.chiavarino@gmail.com', // Email del proprietario
-      from: 'noreply@civico250.com', // Deve essere un dominio verificato su SendGrid
+      from: 'fabrizio.chiavarino@gmail.com', // Email verificata su SendGrid
       subject: `🏨 Nuova Richiesta Preventivo - ${quoteData.firstName} ${quoteData.lastName}`,
       text: textContent,
       html: htmlContent,
@@ -170,7 +170,7 @@ export async function sendQuoteConfirmationEmail(quoteData: QuoteEmailData): Pro
 
     await mailService.send({
       to: quoteData.email,
-      from: 'noreply@civico250.com',
+      from: 'fabrizio.chiavarino@gmail.com',
       subject: '✅ Conferma Richiesta Preventivo - Civico 250 Pescara',
       html: htmlContent,
     });

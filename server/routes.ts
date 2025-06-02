@@ -290,12 +290,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
         lastName: validated.lastName,
         email: validated.email,
         phone: validated.phone || undefined,
-        checkIn: validated.checkIn,
-        checkOut: validated.checkOut,
+        checkIn: validated.checkIn.toString(),
+        checkOut: validated.checkOut.toString(),
         guests: validated.guests,
         preferredRoom: validated.preferredRoom || undefined,
         specialRequests: validated.specialRequests || undefined,
-        additionalServices: validated.additionalServices
+        additionalServices: validated.additionalServices || []
       };
 
       // Invia email in background (non bloccare la risposta se fallisce)
