@@ -2,6 +2,7 @@ import express, { type Express, type Request, type Response, type NextFunction }
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { insertQuoteSchema, updatePricingSchema, insertBreakfastImageSchema, insertReviewSchema } from "@shared/schema";
+import { sendQuoteNotificationEmail, sendQuoteConfirmationEmail } from "./email-service";
 import bcrypt from "bcrypt";
 import multer from "multer";
 import path from "path";
@@ -282,6 +283,31 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const validated = insertQuoteSchema.parse(req.body);
       const quote = await storage.createQuote(validated);
+      
+      // Invia email di notifica al proprietario e conferma al cliente
+      const emailData = {
+        firstName: validated.firstName,
+        lastName: validated.lastName,
+        email: validated.email,
+        phone: validated.phone || undefined,
+        checkIn: validated.checkIn,
+        checkOut: validated.checkOut,
+        guests: validated.guests,
+        preferredRoom: validated.preferredRoom || undefined,
+        specialRequests: validated.specialRequests || undefined,
+        additionalServices: validated.additionalServices
+      };
+
+      // Invia email in background (non bloccare la risposta se fallisce)
+      Promise.all([
+        sendQuoteNotificationEmail(emailData),
+        sendQuoteConfirmationEmail(emailData)
+      ]).then(([notificationSent, confirmationSent]) => {
+        console.log(`Email notification sent: ${notificationSent}, confirmation sent: ${confirmationSent}`);
+      }).catch((error) => {
+        console.error("Error sending emails:", error);
+      });
+
       res.status(201).json(quote);
     } catch (error) {
       console.error("Quote creation error:", error);
