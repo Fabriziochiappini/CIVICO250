@@ -25,15 +25,18 @@ import Recensione from "@/pages/recensione";
 import NotFound from "@/pages/not-found";
 
 function Router() {
-  const [location] = useLocation();
+  return (
+    <Switch>
+      <Route path="/super-admin" component={SuperAdmin} />
+      <Route path="*" component={MainRouter} />
+    </Switch>
+  );
+}
+
+function MainRouter() {
   const { isOffline } = useOfflineStatus();
 
-  // Allow access to Super Admin even when site is offline
-  if (location === '/super-admin') {
-    return <SuperAdmin />;
-  }
-
-  // Show maintenance page if site is offline
+  // Show maintenance page if site is offline (but not for Super Admin)
   if (isOffline) {
     return <MaintenancePage />;
   }

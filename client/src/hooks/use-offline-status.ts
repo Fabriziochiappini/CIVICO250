@@ -15,6 +15,7 @@ export function useOfflineStatus() {
   const { data: settings } = useQuery<SuperAdminSettings>({
     queryKey: ["/api/super-admin/settings"],
     refetchInterval: 30000, // Check every 30 seconds
+    retry: false, // Don't retry if fails
   });
 
   return {

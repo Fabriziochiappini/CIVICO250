@@ -45,13 +45,17 @@ const requireAuth = (req: any, res: any, next: any) => {
 export async function registerRoutes(app: Express): Promise<Server> {
   // Middleware to check if site is offline
   app.use(async (req, res, next) => {
-    // Skip offline check for super admin routes and static assets
+    // Skip offline check for super admin routes, static assets, and API calls
     if (req.path.startsWith('/api/super-admin') || 
         req.path.startsWith('/uploads') || 
         req.path.startsWith('/attached_assets') ||
         req.path === '/super-admin' ||
+        req.path.startsWith('/api') ||
+        req.path.startsWith('/@') ||
+        req.path.startsWith('/node_modules') ||
         req.path.includes('.') || 
-        req.path.startsWith('/api/auth')) {
+        req.method === 'GET' && req.headers.accept?.includes('text/css') ||
+        req.method === 'GET' && req.headers.accept?.includes('application/javascript')) {
       return next();
     }
 
