@@ -17,6 +17,10 @@ export function BookingButtons({
   className = "", 
   variant = "default" 
 }: BookingButtonsProps) {
+  if (!room) {
+    return null;
+  }
+
   const buttons = [];
 
   // Booking.com button
@@ -62,7 +66,13 @@ export function BookingButtons({
   }
 
   if (buttons.length === 0) {
-    return null;
+    return (
+      <div className={`text-center p-4 bg-muted rounded-lg ${className}`}>
+        <p className="text-muted-foreground">
+          I link di prenotazione per questa camera saranno disponibili a breve.
+        </p>
+      </div>
+    );
   }
 
   const containerClasses = {
