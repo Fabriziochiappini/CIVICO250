@@ -7,6 +7,7 @@ import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { CookieBanner } from "@/components/cookie-banner";
 import { MaintenancePage } from "@/components/maintenance-page";
+import { BannerDisplay } from "@/components/banner-display";
 import { useOfflineStatus } from "@/hooks/use-offline-status";
 
 // Pages
@@ -64,11 +65,13 @@ function App() {
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <div className="min-h-screen flex flex-col">
+          <BannerDisplay position="mobile-top" />
           <Navbar />
           <main className="flex-1">
             <Router />
           </main>
           <Footer />
+          <BannerDisplay position="mobile-bottom" />
         </div>
         <Toaster />
         <CookieBanner />
