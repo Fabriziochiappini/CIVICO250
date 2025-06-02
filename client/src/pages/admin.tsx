@@ -159,6 +159,32 @@ export default function Admin() {
     },
   });
 
+  // Booking links query and mutation
+  const { data: bookingLinks } = useQuery<BookingLinks>({
+    queryKey: ["/api/booking-links"],
+    enabled: isLoggedIn,
+  });
+
+  const updateBookingLinksMutation = useMutation({
+    mutationFn: async (data: Partial<BookingLinks>) => {
+      return apiRequest("PUT", "/api/booking-links", data);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/booking-links"] });
+      toast({
+        title: "Successo",
+        description: "Link di prenotazione aggiornati con successo!",
+      });
+    },
+    onError: () => {
+      toast({
+        title: "Errore",
+        description: "Errore durante l'aggiornamento dei link",
+        variant: "destructive",
+      });
+    },
+  });
+
   const uploadImageMutation = useMutation({
     mutationFn: async (data: { file: File; description: string }) => {
       const formData = new FormData();
@@ -395,6 +421,7 @@ export default function Admin() {
             <TabsTrigger value="quotes">Richieste Preventivo</TabsTrigger>
             <TabsTrigger value="breakfast">Foto Colazione</TabsTrigger>
             <TabsTrigger value="reviews">Recensioni</TabsTrigger>
+            <TabsTrigger value="booking">Link Prenotazione</TabsTrigger>
             <TabsTrigger value="settings">Impostazioni</TabsTrigger>
           </TabsList>
 
@@ -689,6 +716,108 @@ export default function Admin() {
                       <Label htmlFor="show-reviews" className="font-medium">
                         {showReviewsSetting?.value === 'true' ? 'Attivo' : 'Disattivo'}
                       </Label>
+                    </div>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </TabsContent>
+
+          <TabsContent value="booking" className="space-y-6">
+            <Card>
+              <CardHeader>
+                <CardTitle>Gestione Link di Prenotazione</CardTitle>
+                <p className="text-muted-foreground">
+                  Configura i link per Booking.com, Airbnb e il modulo di richiesta preventivo
+                </p>
+              </CardHeader>
+              <CardContent className="space-y-6">
+                <div className="grid gap-4">
+                  <div className="space-y-2">
+                    <Label htmlFor="booking-url">Link Booking.com</Label>
+                    <Input
+                      id="booking-url"
+                      placeholder="https://www.booking.com/hotel/it/..."
+                      value={bookingLinks?.bookingUrl || ''}
+                      onChange={(e) => {
+                        updateBookingLinksMutation.mutate({
+                          bookingUrl: e.target.value
+                        });
+                      }}
+                      disabled={updateBookingLinksMutation.isPending}
+                    />
+                  </div>
+
+                  <div className="space-y-2">
+                    <Label htmlFor="airbnb-url">Link Airbnb</Label>
+                    <Input
+                      id="airbnb-url"
+                      placeholder="https://www.airbnb.it/rooms/..."
+                      value={bookingLinks?.airbnbUrl || ''}
+                      onChange={(e) => {
+                        updateBookingLinksMutation.mutate({
+                          airbnbUrl: e.target.value
+                        });
+                      }}
+                      disabled={updateBookingLinksMutation.isPending}
+                    />
+                  </div>
+
+                  <div className="space-y-4">
+                    <h3 className="text-lg font-semibold">Visibilità Pulsanti</h3>
+                    
+                    <div className="flex items-center justify-between p-4 border rounded-lg">
+                      <div>
+                        <Label className="font-medium">Pulsante Booking.com</Label>
+                        <p className="text-sm text-muted-foreground">Mostra il pulsante per prenotare su Booking.com</p>
+                      </div>
+                      <input
+                        type="checkbox"
+                        checked={bookingLinks?.showBookingButton || false}
+                        onChange={(e) => {
+                          updateBookingLinksMutation.mutate({
+                            showBookingButton: e.target.checked
+                          });
+                        }}
+                        disabled={updateBookingLinksMutation.isPending}
+                        className="h-4 w-4"
+                      />
+                    </div>
+
+                    <div className="flex items-center justify-between p-4 border rounded-lg">
+                      <div>
+                        <Label className="font-medium">Pulsante Airbnb</Label>
+                        <p className="text-sm text-muted-foreground">Mostra il pulsante per prenotare su Airbnb</p>
+                      </div>
+                      <input
+                        type="checkbox"
+                        checked={bookingLinks?.showAirbnbButton || false}
+                        onChange={(e) => {
+                          updateBookingLinksMutation.mutate({
+                            showAirbnbButton: e.target.checked
+                          });
+                        }}
+                        disabled={updateBookingLinksMutation.isPending}
+                        className="h-4 w-4"
+                      />
+                    </div>
+
+                    <div className="flex items-center justify-between p-4 border rounded-lg">
+                      <div>
+                        <Label className="font-medium">Pulsante Richiedi Preventivo</Label>
+                        <p className="text-sm text-muted-foreground">Mostra il pulsante per richiedere un preventivo diretto</p>
+                      </div>
+                      <input
+                        type="checkbox"
+                        checked={bookingLinks?.showQuoteButton || false}
+                        onChange={(e) => {
+                          updateBookingLinksMutation.mutate({
+                            showQuoteButton: e.target.checked
+                          });
+                        }}
+                        disabled={updateBookingLinksMutation.isPending}
+                        className="h-4 w-4"
+                      />
                     </div>
                   </div>
                 </div>

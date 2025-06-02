@@ -5,6 +5,7 @@ import { RoomsGrid } from "@/components/rooms-grid";
 import { BreakfastSection } from "@/components/breakfast-section";
 import { TestimonialsSection } from "@/components/testimonials-section";
 import { BannerDisplay } from "@/components/banner-display";
+import { BookingButtons } from "@/components/booking-buttons";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import { Award, Heart } from "lucide-react";
@@ -34,10 +35,16 @@ export default function Home() {
           
           <RoomsGrid />
           
-          <div className="text-center mt-12">
+          <div className="text-center mt-12 space-y-6">
             <Link href="/camere">
               <Button size="lg">Vedi tutte le camere</Button>
             </Link>
+            
+            {/* Pulsanti di prenotazione */}
+            <div className="pt-8 border-t">
+              <h3 className="text-xl font-semibold mb-4">Prenota ora il tuo soggiorno</h3>
+              <BookingButtons className="justify-center" />
+            </div>
           </div>
         </div>
       </section>
