@@ -66,7 +66,7 @@ export default function SuperAdmin() {
 
   const handleUpdateSettings = (field: string, value: any) => {
     updateSettingsMutation.mutate({
-      ...settings,
+      ...(settings || {}),
       [field]: value,
     });
   };
@@ -184,14 +184,14 @@ export default function SuperAdmin() {
                   </div>
                   <div className="flex items-center space-x-4">
                     <span className={`px-3 py-1 rounded-full text-sm font-medium ${
-                      settings?.siteOffline 
+                      (settings as any)?.siteOffline 
                         ? "bg-red-900 text-red-200" 
                         : "bg-green-900 text-green-200"
                     }`}>
-                      {settings?.siteOffline ? "OFFLINE" : "ONLINE"}
+                      {(settings as any)?.siteOffline ? "OFFLINE" : "ONLINE"}
                     </span>
                     <Switch
-                      checked={settings?.siteOffline || false}
+                      checked={(settings as any)?.siteOffline || false}
                       onCheckedChange={(checked) => handleUpdateSettings("siteOffline", checked)}
                       disabled={updateSettingsMutation.isPending}
                     />
@@ -213,7 +213,7 @@ export default function SuperAdmin() {
                 <div className="space-y-4">
                   <Label className="text-white">Codice JavaScript (inserito nell'head)</Label>
                   <Textarea
-                    value={settings?.trackingCode || ""}
+                    value={(settings as any)?.trackingCode || ""}
                     onChange={(e) => handleUpdateSettings("trackingCode", e.target.value)}
                     placeholder="<!-- Inserisci qui il codice di tracciamento -->"
                     className="min-h-32 bg-slate-900 border-slate-600 text-white font-mono"
@@ -241,7 +241,7 @@ export default function SuperAdmin() {
                   <div>
                     <Label className="text-white">Banner Footer (fondo pagina)</Label>
                     <Textarea
-                      value={settings?.bannerFooter || ""}
+                      value={(settings as any)?.bannerFooter || ""}
                       onChange={(e) => handleUpdateSettings("bannerFooter", e.target.value)}
                       placeholder='<a href="https://esempio.com"><img src="banner.jpg" alt="Pubblicità" /></a>'
                       className="mt-2 bg-slate-900 border-slate-600 text-white font-mono"
@@ -252,7 +252,7 @@ export default function SuperAdmin() {
                   <div>
                     <Label className="text-white">Banner Metà Sito</Label>
                     <Textarea
-                      value={settings?.bannerMidSite || ""}
+                      value={(settings as any)?.bannerMidSite || ""}
                       onChange={(e) => handleUpdateSettings("bannerMidSite", e.target.value)}
                       placeholder='<a href="https://esempio.com"><img src="banner.jpg" alt="Pubblicità" /></a>'
                       className="mt-2 bg-slate-900 border-slate-600 text-white font-mono"
@@ -274,7 +274,7 @@ export default function SuperAdmin() {
                   <div>
                     <Label className="text-white">Banner Top (cima pagina)</Label>
                     <Textarea
-                      value={settings?.bannerMobileTop || ""}
+                      value={(settings as any)?.bannerMobileTop || ""}
                       onChange={(e) => handleUpdateSettings("bannerMobileTop", e.target.value)}
                       placeholder='<a href="https://esempio.com"><img src="banner.jpg" alt="Pubblicità" /></a>'
                       className="mt-2 bg-slate-900 border-slate-600 text-white font-mono"
@@ -285,7 +285,7 @@ export default function SuperAdmin() {
                   <div>
                     <Label className="text-white">Banner 2/4 Pagina</Label>
                     <Textarea
-                      value={settings?.bannerMobileMid1 || ""}
+                      value={(settings as any)?.bannerMobileMid1 || ""}
                       onChange={(e) => handleUpdateSettings("bannerMobileMid1", e.target.value)}
                       placeholder='<a href="https://esempio.com"><img src="banner.jpg" alt="Pubblicità" /></a>'
                       className="mt-2 bg-slate-900 border-slate-600 text-white font-mono"
@@ -296,7 +296,7 @@ export default function SuperAdmin() {
                   <div>
                     <Label className="text-white">Banner 3/4 Pagina</Label>
                     <Textarea
-                      value={settings?.bannerMobileMid2 || ""}
+                      value={(settings as any)?.bannerMobileMid2 || ""}
                       onChange={(e) => handleUpdateSettings("bannerMobileMid2", e.target.value)}
                       placeholder='<a href="https://esempio.com"><img src="banner.jpg" alt="Pubblicità" /></a>'
                       className="mt-2 bg-slate-900 border-slate-600 text-white font-mono"
@@ -307,7 +307,7 @@ export default function SuperAdmin() {
                   <div>
                     <Label className="text-white">Banner Bottom (fondo pagina)</Label>
                     <Textarea
-                      value={settings?.bannerMobileBottom || ""}
+                      value={(settings as any)?.bannerMobileBottom || ""}
                       onChange={(e) => handleUpdateSettings("bannerMobileBottom", e.target.value)}
                       placeholder='<a href="https://esempio.com"><img src="banner.jpg" alt="Pubblicità" /></a>'
                       className="mt-2 bg-slate-900 border-slate-600 text-white font-mono"
