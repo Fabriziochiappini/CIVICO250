@@ -1,5 +1,5 @@
 import { 
-  users, rooms, pricing, quotes, breakfastImages, reviews, siteSettings, superAdminSettings,
+  users, rooms, pricing, quotes, breakfastImages, reviews, siteSettings, superAdminSettings, bookingLinks,
   type User, type InsertUser,
   type Room, type InsertRoom,
   type Pricing, type InsertPricing,
@@ -7,7 +7,8 @@ import {
   type BreakfastImage, type InsertBreakfastImage,
   type Review, type InsertReview,
   type SiteSetting, type InsertSiteSetting,
-  type SuperAdminSetting, type InsertSuperAdminSetting
+  type SuperAdminSetting, type InsertSuperAdminSetting,
+  type BookingLinks, type InsertBookingLinks
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, and, desc } from "drizzle-orm";

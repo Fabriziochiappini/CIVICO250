@@ -87,6 +87,16 @@ export const superAdminSettings = pgTable("super_admin_settings", {
   updatedAt: timestamp("updated_at").defaultNow().notNull(),
 });
 
+export const bookingLinks = pgTable("booking_links", {
+  id: serial("id").primaryKey(),
+  bookingUrl: text("booking_url"),
+  airbnbUrl: text("airbnb_url"),
+  showBookingButton: boolean("show_booking_button").default(true).notNull(),
+  showAirbnbButton: boolean("show_airbnb_button").default(true).notNull(),
+  showQuoteButton: boolean("show_quote_button").default(true).notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+});
+
 // Relations
 export const roomsRelations = relations(rooms, ({ many }) => ({
   pricing: many(pricing),
@@ -150,6 +160,11 @@ export const insertSuperAdminSettingSchema = createInsertSchema(superAdminSettin
   updatedAt: true,
 });
 
+export const insertBookingLinksSchema = createInsertSchema(bookingLinks).omit({
+  id: true,
+  updatedAt: true,
+});
+
 export const updatePricingSchema = z.object({
   pricePerNight: z.string().transform((val) => parseFloat(val)),
 });
@@ -178,3 +193,6 @@ export type InsertSiteSetting = z.infer<typeof insertSiteSettingSchema>;
 
 export type SuperAdminSetting = typeof superAdminSettings.$inferSelect;
 export type InsertSuperAdminSetting = z.infer<typeof insertSuperAdminSettingSchema>;
+
+export type BookingLinks = typeof bookingLinks.$inferSelect;
+export type InsertBookingLinks = z.infer<typeof insertBookingLinksSchema>;
