@@ -1,4 +1,4 @@
-import { Switch, Route } from "wouter";
+import { Switch, Route, useLocation } from "wouter";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
@@ -6,6 +6,8 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { CookieBanner } from "@/components/cookie-banner";
+import { MaintenancePage } from "@/components/maintenance-page";
+import { useOfflineStatus } from "@/hooks/use-offline-status";
 
 // Pages
 import Home from "@/pages/home";
@@ -23,6 +25,19 @@ import Recensione from "@/pages/recensione";
 import NotFound from "@/pages/not-found";
 
 function Router() {
+  const [location] = useLocation();
+  const { isOffline } = useOfflineStatus();
+
+  // Allow access to Super Admin even when site is offline
+  if (location === '/super-admin') {
+    return <SuperAdmin />;
+  }
+
+  // Show maintenance page if site is offline
+  if (isOffline) {
+    return <MaintenancePage />;
+  }
+
   return (
     <Switch>
       <Route path="/" component={Home} />
@@ -33,7 +48,6 @@ function Router() {
       <Route path="/prezzi" component={Pricing} />
       <Route path="/preventivo" component={Quote} />
       <Route path="/admin" component={Admin} />
-      <Route path="/super-admin" component={SuperAdmin} />
       <Route path="/privacy" component={Privacy} />
       <Route path="/colazione" component={Breakfast} />
       <Route path="/recensione" component={Recensione} />

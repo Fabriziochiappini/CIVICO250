@@ -49,6 +49,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     if (req.path.startsWith('/api/super-admin') || 
         req.path.startsWith('/uploads') || 
         req.path.startsWith('/attached_assets') ||
+        req.path === '/super-admin' ||
         req.path.includes('.') || 
         req.path.startsWith('/api/auth')) {
       return next();
