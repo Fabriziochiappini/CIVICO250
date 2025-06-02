@@ -4,6 +4,7 @@ import { ServicesSection } from "@/components/services-section";
 import { RoomsGrid } from "@/components/rooms-grid";
 import { BreakfastSection } from "@/components/breakfast-section";
 import { TestimonialsSection } from "@/components/testimonials-section";
+import { BannerDisplay } from "@/components/banner-display";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import { Award, Heart } from "lucide-react";
@@ -42,6 +43,9 @@ export default function Home() {
       </section>
 
       <BreakfastSection />
+      
+      {/* Banner metà sito */}
+      <BannerDisplay position="mid-site" />
       
       {showReviews && <TestimonialsSection />}
 
@@ -148,6 +152,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* Banner footer */}
+      <BannerDisplay position="footer" />
     </div>
   );
 }
