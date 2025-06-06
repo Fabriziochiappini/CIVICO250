@@ -42,8 +42,8 @@ export default function Rooms() {
               <div className="bg-accent/20 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
                 <span className="text-2xl">📺</span>
               </div>
-              <h3 className="font-semibold mb-2">TV satellitare</h3>
-              <p className="text-sm text-muted-foreground">Canali italiani e internazionali</p>
+              <h3 className="font-semibold mb-2">TV con streaming</h3>
+              <p className="text-sm text-muted-foreground">Servizi streaming inclusi</p>
             </div>
             
             <div className="text-center">
