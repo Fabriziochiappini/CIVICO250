@@ -110,14 +110,14 @@ export default function RoomDetails() {
                     {highSeasonPrice && (
                       <div>
                         <div className="text-sm text-muted-foreground mb-1">Alta Stagione</div>
-                        <div className="text-2xl font-bold text-primary">€{highSeasonPrice}</div>
+                        <div className="text-2xl font-bold text-primary">{highSeasonPrice}</div>
                         <div className="text-xs text-muted-foreground">Giugno - Settembre</div>
                       </div>
                     )}
                     {lowSeasonPrice && (
                       <div>
                         <div className="text-sm text-muted-foreground mb-1">Bassa Stagione</div>
-                        <div className="text-2xl font-bold text-secondary">€{lowSeasonPrice}</div>
+                        <div className="text-2xl font-bold text-secondary">{lowSeasonPrice}</div>
                         <div className="text-xs text-muted-foreground">Ottobre - Maggio</div>
                       </div>
                     )}

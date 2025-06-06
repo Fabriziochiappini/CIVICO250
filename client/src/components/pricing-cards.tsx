@@ -14,7 +14,7 @@ export function PricingCards() {
 
   const formatPrice = (roomSlug: string, season: string) => {
     const price = pricingMap[`${roomSlug}-${season}`];
-    return price ? `€${price}/notte` : "€--/notte";
+    return price ? `${price}/notte` : "€--/notte";
   };
 
   return (

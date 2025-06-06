@@ -27,7 +27,7 @@ export function useUpdatePricing() {
     mutationFn: async ({ roomId, season, pricePerNight }: { 
       roomId: number; 
       season: string; 
-      pricePerNight: number; 
+      pricePerNight: string; 
     }) => {
       const response = await apiRequest(
         "PATCH",
@@ -49,7 +49,7 @@ export function usePricingMap() {
   
   return pricing.reduce((acc, item) => {
     const key = `${item.room.slug}-${item.season}`;
-    acc[key] = parseFloat(item.pricePerNight);
+    acc[key] = item.pricePerNight; // Keep as string to preserve range format
     return acc;
-  }, {} as Record<string, number>);
+  }, {} as Record<string, string>);
 }

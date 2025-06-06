@@ -463,12 +463,13 @@ export default function Admin() {
                                   {price.season === 'high' ? 'Alta' : 'Bassa'}:
                                 </Label>
                                 <Input
-                                  type="number"
+                                  type="text"
                                   value={currentValue}
                                   onChange={(e) => handlePriceChange(price.roomId, price.season, e.target.value)}
-                                  className="w-20"
+                                  className="w-32"
+                                  placeholder="70-85€"
                                 />
-                                <span>€/notte</span>
+                                <span>/notte</span>
                                 <Button
                                   size="sm"
                                   onClick={() => handlePriceUpdate(price.roomId, price.season, price.pricePerNight)}
