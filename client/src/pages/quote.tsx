@@ -305,10 +305,10 @@ export default function Quote() {
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
                 <Button variant="outline" asChild>
-                  <a href="tel:+393257845965">📞 Chiama ora</a>
+                  <a href="tel:3716614341">📞 Chiama ora</a>
                 </Button>
                 <Button variant="outline" asChild>
-                  <a href="mailto:info@casaadriatica.it">✉️ Invia email</a>
+                  <a href="mailto:Info@bbcivico250pescara.it">✉️ Invia email</a>
                 </Button>
               </div>
             </CardContent>

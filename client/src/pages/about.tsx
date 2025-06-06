@@ -57,19 +57,24 @@ export default function About() {
             
             <div className="grid grid-cols-2 gap-4">
               <img 
-                src="https://images.unsplash.com/photo-1552832230-c0197dd311b5?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300" 
-                alt="Lungomare di Pescara" 
+                src="/attached_assets/20180418111932883.jpg" 
+                alt="Ponte del Mare Pescara" 
                 className="rounded-lg shadow-lg"
               />
               <img 
-                src="https://images.unsplash.com/photo-1495147466023-ac5c588e2e94?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300" 
-                alt="Colazione italiana" 
+                src="/attached_assets/porto_pescara.jpg" 
+                alt="Porto di Pescara" 
                 className="rounded-lg shadow-lg"
               />
               <img 
-                src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300" 
-                alt="Reception accogliente" 
-                className="rounded-lg shadow-lg col-span-2"
+                src="/attached_assets/nave di cascella.jpg" 
+                alt="Nave di Cascella" 
+                className="rounded-lg shadow-lg"
+              />
+              <img 
+                src="/attached_assets/Arrosticini-abruzzesi-14082024-buttalapasta.it_.jpg" 
+                alt="Arrosticini Abruzzesi" 
+                className="rounded-lg shadow-lg"
               />
             </div>
           </div>

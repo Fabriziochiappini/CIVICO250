@@ -126,7 +126,7 @@ export default function Pricing() {
               <p className="text-muted-foreground mb-4">
                 Servizio transfer da/per l'aeroporto di Pescara
               </p>
-              <div className="text-lg font-semibold text-primary">€15 a tratta</div>
+
             </div>
 
             <div className="border border-border rounded-xl p-6">
@@ -134,7 +134,7 @@ export default function Pricing() {
               <p className="text-muted-foreground mb-4">
                 Biciclette per esplorare la città e il lungomare
               </p>
-              <div className="text-lg font-semibold text-primary">€10 al giorno</div>
+
             </div>
 
             <div className="border border-border rounded-xl p-6">
@@ -142,7 +142,7 @@ export default function Pricing() {
               <p className="text-muted-foreground mb-4">
                 Pranzo preparato per le vostre escursioni
               </p>
-              <div className="text-lg font-semibold text-primary">€12 a persona</div>
+
             </div>
 
             <div className="border border-border rounded-xl p-6">
@@ -150,7 +150,7 @@ export default function Pricing() {
               <p className="text-muted-foreground mb-4">
                 Custodia bagagli prima del check-in o dopo il check-out
               </p>
-              <div className="text-lg font-semibold text-primary">Gratuito</div>
+
             </div>
           </div>
         </div>

@@ -56,10 +56,10 @@ export default function Rooms() {
             
             <div className="text-center">
               <div className="bg-accent/20 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
-                <span className="text-2xl">🔐</span>
+                <span className="text-2xl">📶</span>
               </div>
-              <h3 className="font-semibold mb-2">Cassaforte</h3>
-              <p className="text-sm text-muted-foreground">Per i vostri oggetti di valore</p>
+              <h3 className="font-semibold mb-2">WiFi gratuito</h3>
+              <p className="text-sm text-muted-foreground">Connessione veloce in tutta la struttura</p>
             </div>
           </div>
         </div>
