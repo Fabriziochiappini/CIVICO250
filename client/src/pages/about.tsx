@@ -103,7 +103,7 @@ export default function About() {
           {/* Values */}
           <div className="bg-muted rounded-xl p-8">
             <h3 className="text-2xl font-bold text-foreground mb-8 text-center">I Nostri Valori</h3>
-            <div className="grid md:grid-cols-3 gap-8">
+            <div className="grid md:grid-cols-2 gap-8">
               <div className="text-center">
                 <h4 className="text-xl font-semibold mb-4">Ospitalità Autentica</h4>
                 <p className="text-muted-foreground">
@@ -120,13 +120,7 @@ export default function About() {
                 </p>
               </div>
               
-              <div className="text-center">
-                <h4 className="text-xl font-semibold mb-4">Tradizione Locale</h4>
-                <p className="text-muted-foreground">
-                  Promuoviamo la cultura abruzzese attraverso la nostra cucina, i nostri consigli e 
-                  l'amore per il territorio che chiamiamo casa.
-                </p>
-              </div>
+
             </div>
           </div>
         </div>

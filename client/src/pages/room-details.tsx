@@ -163,31 +163,31 @@ export default function RoomDetails() {
             <CardContent>
               <div className="space-y-4">
                 <div className="flex items-center">
-                  <MapPin size={20} className="mr-3 text-primary" />
+                  <Plane size={20} className="mr-3 text-primary" />
                   <div>
-                    <div className="font-medium">Spiaggia</div>
-                    <div className="text-sm text-muted-foreground">50 metri a piedi</div>
-                  </div>
-                </div>
-                <div className="flex items-center">
-                  <MapPin size={20} className="mr-3 text-primary" />
-                  <div>
-                    <div className="font-medium">Centro città</div>
-                    <div className="text-sm text-muted-foreground">5 minuti a piedi</div>
+                    <div className="font-medium">Aeroporto</div>
+                    <div className="text-sm text-muted-foreground">2 km - 5 minuti</div>
                   </div>
                 </div>
                 <div className="flex items-center">
                   <Train size={20} className="mr-3 text-primary" />
                   <div>
-                    <div className="font-medium">Stazione ferroviaria</div>
-                    <div className="text-sm text-muted-foreground">10 minuti a piedi</div>
+                    <div className="font-medium">Stazione e centro città</div>
+                    <div className="text-sm text-muted-foreground">2 km - 5 minuti in auto</div>
                   </div>
                 </div>
                 <div className="flex items-center">
-                  <Plane size={20} className="mr-3 text-primary" />
+                  <MapPin size={20} className="mr-3 text-primary" />
                   <div>
-                    <div className="font-medium">Aeroporto</div>
-                    <div className="text-sm text-muted-foreground">15 minuti in auto</div>
+                    <div className="font-medium">Spiaggia</div>
+                    <div className="text-sm text-muted-foreground">5 minuti in auto</div>
+                  </div>
+                </div>
+                <div className="flex items-center">
+                  <MapPin size={20} className="mr-3 text-primary" />
+                  <div>
+                    <div className="font-medium">Navetta gratuita</div>
+                    <div className="text-sm text-muted-foreground">aeroporto/terminal bus/stazione</div>
                   </div>
                 </div>
               </div>

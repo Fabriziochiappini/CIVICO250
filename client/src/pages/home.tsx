@@ -130,23 +130,19 @@ export default function Home() {
               <div className="space-y-4">
                 <div className="flex items-center">
                   <span className="font-semibold text-primary mr-3">•</span>
-                  <span><strong>Stazione San Marco:</strong> 750 metri</span>
+                  <span><strong>Aeroporto:</strong> 2 km - 5 minuti</span>
                 </div>
                 <div className="flex items-center">
                   <span className="font-semibold text-primary mr-3">•</span>
-                  <span><strong>Spiaggia di Pescara:</strong> 3,3 km</span>
+                  <span><strong>Stazione e centro città:</strong> 2 km - 5 minuti in auto</span>
                 </div>
                 <div className="flex items-center">
                   <span className="font-semibold text-primary mr-3">•</span>
-                  <span><strong>Aeroporto:</strong> 3,5 km</span>
+                  <span><strong>Spiaggia:</strong> 5 minuti in auto</span>
                 </div>
                 <div className="flex items-center">
                   <span className="font-semibold text-primary mr-3">•</span>
-                  <span><strong>Casa D'Annunzio:</strong> 1,9 km</span>
-                </div>
-                <div className="flex items-center">
-                  <span className="font-semibold text-primary mr-3">•</span>
-                  <span><strong>Centro città:</strong> 2 km</span>
+                  <span><strong>Navetta gratuita:</strong> aeroporto/terminal bus/stazione</span>
                 </div>
               </div>
             </div>

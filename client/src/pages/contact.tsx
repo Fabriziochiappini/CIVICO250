@@ -1,5 +1,5 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { MapPin, Phone, Mail, Clock } from "lucide-react";
+import { MapPin, Phone, Mail, Clock, Plane, Train, Car } from "lucide-react";
 import { CONTACT_INFO, BUSINESS_HOURS } from "@/lib/constants";
 
 export default function Contact() {
@@ -111,7 +111,7 @@ export default function Contact() {
                 </CardHeader>
                 <CardContent className="p-2">
                   <iframe
-                    src={`https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2968.5873!2d${CONTACT_INFO.coordinates.lng}!3d${CONTACT_INFO.coordinates.lat}!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1331876ca5c0e93d%3A0x742dd19294b0c5b!2s${encodeURIComponent(CONTACT_INFO.address)}%2C%20${CONTACT_INFO.postalCode}%20${CONTACT_INFO.city}%20${CONTACT_INFO.country}!5e0!3m2!1sit!2sit!4v1635123456789!5m2!1sit!2sit`}
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2968.5873!2d14.2020336!3d42.4482111!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1331a7ea4094e6a1%3A0x75646ba5c954218e!2sB%26B%20Civico%20250!5e0!3m2!1sit!2sit!4v1635123456789!5m2!1sit!2sit"
                     width="100%"
                     height="500"
                     style={{ border: 0, borderRadius: "0.75rem" }}
@@ -139,51 +139,57 @@ export default function Contact() {
           <div className="grid md:grid-cols-3 gap-8">
             <Card>
               <CardHeader>
-                <CardTitle className="text-center">✈️ In Aereo</CardTitle>
+                <CardTitle className="text-center flex items-center justify-center">
+                  <Plane className="mr-2" /> In Aereo
+                </CardTitle>
               </CardHeader>
               <CardContent>
                 <p className="text-center text-muted-foreground mb-4">
-                  Aeroporto di Pescara "Liberi"
+                  Aeroporto di Pescara
                 </p>
                 <ul className="space-y-2 text-sm">
-                  <li>• Distanza: 3,5 km dal B&B</li>
-                  <li>• Tempo: 10 minuti in auto</li>
-                  <li>• Navetta disponibile a pagamento</li>
-                  <li>• Taxi sempre disponibili</li>
+                  <li>• Distanza: 2 km dal B&B</li>
+                  <li>• Tempo: 5 minuti in bus</li>
+                  <li>• Navetta disponibile</li>
+                  <li>• Taxi sempre disponibili 08535155</li>
                 </ul>
               </CardContent>
             </Card>
 
             <Card>
               <CardHeader>
-                <CardTitle className="text-center">🚂 In Treno</CardTitle>
+                <CardTitle className="text-center flex items-center justify-center">
+                  <Train className="mr-2" /> In Treno
+                </CardTitle>
               </CardHeader>
               <CardContent>
                 <p className="text-center text-muted-foreground mb-4">
-                  Stazione Pescara San Marco
+                  Stazione Pescara Centrale
                 </p>
                 <ul className="space-y-2 text-sm">
-                  <li>• Distanza: 750 metri dal B&B</li>
-                  <li>• Tempo: 8 minuti a piedi</li>
-                  <li>• Collegamenti diretti con Roma</li>
-                  <li>• Collegamenti con Milano e Bologna</li>
+                  <li>• Distanza: 2 km dal B&B</li>
+                  <li>• Tempo: 5 minuti in auto</li>
+                  <li>• In auto: uscita Pescara Ovest</li>
+                  <li>• Collegamenti con tutta Italia</li>
                 </ul>
               </CardContent>
             </Card>
 
             <Card>
               <CardHeader>
-                <CardTitle className="text-center">🚗 In Auto</CardTitle>
+                <CardTitle className="text-center flex items-center justify-center">
+                  <Car className="mr-2" /> In Auto
+                </CardTitle>
               </CardHeader>
               <CardContent>
                 <p className="text-center text-muted-foreground mb-4">
                   Autostrada A14
                 </p>
                 <ul className="space-y-2 text-sm">
-                  <li>• Uscita: Pescara Ovest-Chieti</li>
+                  <li>• Uscita: Pescara Ovest</li>
                   <li>• Tempo: 10 minuti dal casello</li>
-                  <li>• Parcheggio pubblico nelle vicinanze</li>
-                  <li>• ZTL: accesso permesso per carico/scarico</li>
+                  <li>• Parcheggio pubblico gratuito nelle immediate vicinanze</li>
+                  <li>• Facile accesso al B&B</li>
                 </ul>
               </CardContent>
             </Card>
