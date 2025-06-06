@@ -78,33 +78,11 @@ export default function Breakfast() {
       <section className="py-20 bg-white">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-            La nostra fantastica colazione
+            Colazione ricca e genuina
           </h1>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Inizia la giornata con una colazione ricca e genuina, preparata con amore 
-            usando i migliori prodotti locali e ingredienti freschi selezionati.
+            Colazione ricca e genuina usando prodotti di qualità
           </p>
-        </div>
-      </section>
-
-      {/* Video Section */}
-      <section className="py-16">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-white rounded-lg p-8 shadow-sm mb-12">
-            <h2 className="text-2xl font-bold text-gray-900 mb-6 text-center">
-              Scopri la nostra colazione
-            </h2>
-            <div className="aspect-video bg-black rounded-lg overflow-hidden">
-              <video 
-                controls 
-                className="w-full h-full object-cover"
-                poster=""
-              >
-                <source src="/attached_assets/WhatsApp Video 2025-05-30 at 19.52.33.mp4" type="video/mp4" />
-                Il tuo browser non supporta la riproduzione video.
-              </video>
-            </div>
-          </div>
         </div>
       </section>
 
@@ -201,8 +179,7 @@ export default function Breakfast() {
                     </div>
                   </div>
                   <div className="ml-4">
-                    <h3 className="text-lg font-semibold text-gray-900">Prodotti locali freschi</h3>
-                    <p className="text-gray-600">Ingredienti selezionati dal territorio abruzzese ogni mattina</p>
+                    <h3 className="text-lg font-semibold text-gray-900">Prodotti di qualità</h3>
                   </div>
                 </div>
                 
@@ -214,7 +191,6 @@ export default function Breakfast() {
                   </div>
                   <div className="ml-4">
                     <h3 className="text-lg font-semibold text-gray-900">Dolce e salato</h3>
-                    <p className="text-gray-600">Ampia varietà per soddisfare tutti i gusti e le preferenze</p>
                   </div>
                 </div>
                 
@@ -225,8 +201,7 @@ export default function Breakfast() {
                     </div>
                   </div>
                   <div className="ml-4">
-                    <h3 className="text-lg font-semibold text-gray-900">Preparazione artigianale</h3>
-                    <p className="text-gray-600">Ogni elemento è preparato con cura e passione dalla nostra cucina</p>
+                    <h3 className="text-lg font-semibold text-gray-900">Frutta fresca e secca</h3>
                   </div>
                 </div>
               </div>
@@ -240,7 +215,7 @@ export default function Breakfast() {
                 <div className="space-y-4">
                   <div>
                     <h3 className="font-semibold text-gray-900">Orario colazione</h3>
-                    <p className="text-gray-600">Dalle 7:30 alle 10:00</p>
+                    <p className="text-gray-600">Dalle 07:30 alle 09:00</p>
                   </div>
                   
                   <div>
@@ -253,10 +228,7 @@ export default function Breakfast() {
                     <p className="text-gray-600">Opzioni vegetariane e per intolleranze alimentari disponibili su richiesta</p>
                   </div>
                   
-                  <div>
-                    <h3 className="font-semibold text-gray-900">Prenotazione</h3>
-                    <p className="text-gray-600">Inclusa nel soggiorno, non è necessaria prenotazione</p>
-                  </div>
+
                 </div>
               </div>
             </div>
