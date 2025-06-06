@@ -29,7 +29,7 @@ export const pricing = pgTable("pricing", {
   id: serial("id").primaryKey(),
   roomId: integer("room_id").notNull().references(() => rooms.id),
   season: varchar("season", { length: 20 }).notNull(), // 'high' or 'low'
-  pricePerNight: decimal("price_per_night", { precision: 8, scale: 2 }).notNull(),
+  pricePerNight: text("price_per_night").notNull(), // Now supports ranges like "70-85"
   updatedAt: timestamp("updated_at").defaultNow().notNull(),
 });
 
