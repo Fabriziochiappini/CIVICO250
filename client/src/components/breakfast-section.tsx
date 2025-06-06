@@ -1,14 +1,15 @@
+import breakfastImage from "@assets/WhatsApp Image 2025-05-30 at 19.52.05.jpeg";
+
 export function BreakfastSection() {
   return (
     <section className="py-16 bg-gradient-to-br from-orange-50 to-yellow-50">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
           <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-            La nostra fantastica colazione
+            Colazione ricca e genuina
           </h2>
           <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-            Inizia la giornata con una colazione ricca e genuina, preparata con prodotti locali 
-            e ingredienti freschi selezionati per offrirti un'esperienza culinaria autentica.
+            Colazione ricca e genuina usando prodotti di qualità
           </p>
         </div>
         
