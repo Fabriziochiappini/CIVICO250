@@ -105,7 +105,7 @@ export async function sendQuoteNotificationEmail(quoteData: QuoteEmailData): Pro
     `;
 
     await mailService.send({
-      to: 'info.frosinone@tua-car.it', // Email del proprietario
+      to: 'info@bbcivico250pescara.it', // Email del proprietario
       from: 'info.frosinone@tua-car.it', // Email verificata su SendGrid
       subject: `🏨 Nuova Richiesta Preventivo - ${quoteData.firstName} ${quoteData.lastName}`,
       text: textContent,
