@@ -147,7 +147,8 @@ export async function sendQuoteConfirmationEmail(quoteData: QuoteEmailData): Pro
             
             <p>Nel frattempo, puoi contattarci per qualsiasi domanda:</p>
             <ul>
-              <li>📧 Email: fabrizio.chiavarino@gmail.com</li>
+              <li>📧 Email: Info@bbcivico250pescara.it</li>
+              <li>📞 Telefono: 3716614341</li>
               <li>📍 Indirizzo: Via Tiburtina Valeria 250, 65128 Pescara</li>
             </ul>
             
