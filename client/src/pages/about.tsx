@@ -27,7 +27,7 @@ export default function About() {
               </p>
               <p className="text-lg text-muted-foreground mb-6">
                 Struttura ultra moderna e facilmente raggiungibile, con 4 camere spaziose e pulite, tutte con bagno privato, 
-                TV a schermo piatto con servizio streaming Netflix incluso e connessione WiFi gratuita. La colazione può essere servita anche in terrazza.
+                TV a schermo piatto con servizio streaming incluso e connessione WiFi gratuita. La colazione può essere servita anche in terrazza.
               </p>
               <p className="text-lg text-muted-foreground mb-6">
                 La nostra posizione strategica ci permette di essere vicini all'aeroporto, alle principali stazioni ferroviarie 
