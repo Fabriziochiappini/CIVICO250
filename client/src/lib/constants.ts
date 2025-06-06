@@ -4,18 +4,19 @@ export const CONTACT_INFO = {
   city: "Pescara",
   postalCode: "65128",
   country: "Italia",
-  phone: "+39 325 784 5965",
-  email: "info@civico250.it",
+  phone: "3716614341",
+  email: "Info@bbcivico250pescara.it",
   coordinates: {
-    lat: 42.4568,
-    lng: 14.2158
+    lat: 42.4481871,
+    lng: 14.2023971
   }
 } as const;
 
 export const BUSINESS_HOURS = {
-  reception: "8:00 - 22:00",
+  reception: "8:00 - 22:00 su appuntamento",
   checkin: "15:00 - 23:30",
-  checkout: "06:00 - 10:00"
+  checkout: "06:00 - 10:00",
+  breakfast: "07:30 - 09:00"
 } as const;
 
 export const SERVICES = [
@@ -26,34 +27,34 @@ export const SERVICES = [
   },
   {
     icon: "coffee",
-    title: "Colazione a Buffet",
-    description: "Colazione italiana, senza glutine e a buffet ogni mattina"
+    title: "Colazione Ricca e Genuina",
+    description: "Prodotti di qualità, dolce e salato, frutta fresca e secca"
   },
   {
     icon: "car",
     title: "Parcheggio Gratuito",
-    description: "Parcheggio pubblico gratuito disponibile in loco"
+    description: "Parcheggio pubblico gratuito nelle immediate vicinanze"
   },
   {
     icon: "plane",
-    title: "Navetta Aeroportuale",
-    description: "Servizio navetta per l'aeroporto a pagamento"
+    title: "Navetta Gratuita",
+    description: "Navetta gratuita da/per aeroporto/terminal bus/stazione ferroviaria"
   },
   {
     icon: "tv",
     title: "Netflix Incluso",
-    description: "TV a schermo piatto con servizio streaming Netflix"
+    description: "TV a schermo piatto con servizio streaming Netflix in tutte le camere"
   },
   {
     icon: "umbrella-beach",
     title: "Vicino al Mare",
-    description: "Spiaggia di Pescara a soli 3,3 km dalla struttura"
+    description: "Spiaggia raggiungibile in 5 minuti in auto"
   }
 ] as const;
 
 export const ADDITIONAL_SERVICES = [
-  { id: "navetta", label: "Navetta aeroporto" },
-  { id: "colazione-tardiva", label: "Colazione tardiva" },
-  { id: "pranzo-sacco", label: "Pranzo al sacco" },
-  { id: "biciclette", label: "Noleggio bici" }
+  { id: "navetta", label: "Navetta gratuita aeroporto" },
+  { id: "check-in-personalizzato", label: "Check-in personalizzato" },
+  { id: "culla", label: "Culla gratuita (camere 1, 2, 3)" },
+  { id: "taxi", label: "Taxi (sempre disponibili 08535155)" }
 ] as const;
