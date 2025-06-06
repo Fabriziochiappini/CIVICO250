@@ -44,36 +44,36 @@ export function RoomsGrid() {
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
       {rooms?.map((room) => (
-        <Card key={room.id} className="overflow-hidden hover:shadow-xl transition-shadow duration-200 group">
-          <div className="overflow-hidden">
-            <img 
-              src={room.images[0]} 
-              alt={`Camera ${room.name}`}
-              className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-200 filter saturate-110 brightness-105"
-            />
-          </div>
-          <CardContent className="p-6">
-            <h3 className="text-2xl font-bold text-foreground mb-2">Camera {room.name}</h3>
-            <p className="text-muted-foreground mb-4">{room.shortDescription}</p>
-            <div className="flex flex-wrap gap-2 mb-4">
-              {room.amenities.slice(0, 3).map((amenity, index) => (
-                <Badge key={index} variant="secondary">
-                  {amenity}
-                </Badge>
-              ))}
+        <Link key={room.id} href={`/camere/${room.slug}`}>
+          <Card className="overflow-hidden hover:shadow-xl transition-shadow duration-200 group cursor-pointer">
+            <div className="overflow-hidden">
+              <img 
+                src={room.images[0]} 
+                alt={`Camera ${room.name}`}
+                className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-200 filter saturate-110 brightness-105"
+              />
             </div>
-            <div className="flex items-center justify-between">
-              <span className="text-sm text-muted-foreground">
-                Fino a {room.maxGuests} ospiti
-              </span>
-              <Link href={`/camere/${room.slug}`}>
-                <Button variant="ghost" size="sm">
+            <CardContent className="p-6">
+              <h3 className="text-2xl font-bold text-foreground mb-2">Camera {room.name}</h3>
+              <p className="text-muted-foreground mb-4">{room.shortDescription}</p>
+              <div className="flex flex-wrap gap-2 mb-4">
+                {room.amenities.slice(0, 3).map((amenity, index) => (
+                  <Badge key={index} variant="secondary">
+                    {amenity}
+                  </Badge>
+                ))}
+              </div>
+              <div className="flex items-center justify-between">
+                <span className="text-sm text-muted-foreground">
+                  Fino a {room.maxGuests} ospiti
+                </span>
+                <div className="flex items-center text-primary text-sm font-medium">
                   Scopri di più <ArrowRight size={16} className="ml-1" />
-                </Button>
-              </Link>
-            </div>
-          </CardContent>
-        </Card>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        </Link>
       ))}
     </div>
   );
