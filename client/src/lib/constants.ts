@@ -56,5 +56,5 @@ export const ADDITIONAL_SERVICES = [
   { id: "navetta", label: "Navetta gratuita aeroporto" },
   { id: "check-in-personalizzato", label: "Check-in personalizzato" },
   { id: "culla", label: "Culla gratuita (camere 1, 2, 3)" },
-  { id: "taxi", label: "Taxi (sempre disponibili 08535155)" }
+  { id: "taxi", label: "Taxi (sempre disponibili)" }
 ] as const;

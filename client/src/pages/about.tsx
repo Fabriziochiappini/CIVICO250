@@ -29,10 +29,19 @@ export default function About() {
                 Struttura ultra moderna e facilmente raggiungibile, con 4 camere spaziose e pulite, tutte con bagno privato, 
                 TV a schermo piatto con servizio streaming Netflix incluso e connessione WiFi gratuita. La colazione può essere servita anche in terrazza.
               </p>
-              <p className="text-lg text-muted-foreground mb-8">
+              <p className="text-lg text-muted-foreground mb-6">
                 La nostra posizione strategica ci permette di essere vicini all'aeroporto, alle principali stazioni ferroviarie 
                 e all'ospedale civile. Nelle immediate vicinanze si trovano farmacia, autonoleggio, noleggio bici e monopattini.
               </p>
+              
+              <div className="bg-orange-50 border border-orange-200 rounded-lg p-4 mb-8">
+                <p className="text-lg text-gray-700">
+                  <strong>Servizio Taxi:</strong> Per i vostri spostamenti, taxi sempre disponibili al numero{" "}
+                  <a href="tel:08535155" className="text-orange-600 hover:text-orange-800 font-bold underline">
+                    08535155
+                  </a>
+                </p>
+              </div>
               
               <div className="flex items-center space-x-6">
                 <div className="flex items-center">

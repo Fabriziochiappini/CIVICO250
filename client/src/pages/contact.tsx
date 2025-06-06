@@ -151,7 +151,7 @@ export default function Contact() {
                   <li>• Distanza: 2 km dal B&B</li>
                   <li>• Tempo: 5 minuti in bus</li>
                   <li>• Navetta disponibile</li>
-                  <li>• Taxi sempre disponibili 08535155</li>
+                  <li>• Taxi sempre disponibili <a href="tel:08535155" className="text-primary hover:underline font-semibold">08535155</a></li>
                 </ul>
               </CardContent>
             </Card>
