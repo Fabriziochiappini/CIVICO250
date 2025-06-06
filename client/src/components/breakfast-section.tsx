@@ -16,47 +16,35 @@ export function BreakfastSection() {
           <div className="space-y-6">
             <div className="bg-white rounded-lg p-6 shadow-sm">
               <h3 className="text-xl font-semibold text-gray-900 mb-3">
-                Prodotti locali e freschi
+                Prodotti di qualità
               </h3>
-              <p className="text-gray-600">
-                Ogni mattina selezioniamo i migliori prodotti del territorio abruzzese 
-                per garantirti una colazione ricca di sapori autentici.
-              </p>
             </div>
             
             <div className="bg-white rounded-lg p-6 shadow-sm">
               <h3 className="text-xl font-semibold text-gray-900 mb-3">
                 Dolce e salato
               </h3>
-              <p className="text-gray-600">
-                Dalla tradizione italiana al buffet internazionale: cornetti freschi, 
-                marmellate fatte in casa, formaggi locali e molto altro.
-              </p>
             </div>
             
             <div className="bg-white rounded-lg p-6 shadow-sm">
               <h3 className="text-xl font-semibold text-gray-900 mb-3">
-                Servita con amore
+                Frutta fresca e secca
               </h3>
-              <p className="text-gray-600">
-                Ogni colazione è preparata con cura e attenzione per iniziare 
-                al meglio la tua giornata a Pescara.
-              </p>
             </div>
           </div>
           
           <div className="bg-white rounded-lg p-8 shadow-sm">
-            <div className="aspect-square bg-black rounded-lg overflow-hidden">
-              <video 
-                controls 
+            <div className="aspect-square rounded-lg overflow-hidden">
+              <img 
+                src={breakfastImage}
+                alt="Colazione B&B Civico 250"
                 className="w-full h-full object-cover"
-                poster=""
-              >
-                <source src="/attached_assets/WhatsApp Video 2025-05-30 at 19.52.33.mp4" type="video/mp4" />
-                Il tuo browser non supporta la riproduzione video.
-              </video>
+              />
             </div>
             <div className="text-center mt-4">
+              <div className="text-sm text-gray-600 mb-3">
+                Orario: 07:30 - 09:00
+              </div>
               <a 
                 href="/colazione" 
                 className="inline-flex items-center px-6 py-3 bg-orange-500 text-white rounded-lg hover:bg-orange-600 transition-colors"
