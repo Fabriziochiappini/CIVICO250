@@ -89,6 +89,14 @@ export const superAdminSettings = pgTable("super_admin_settings", {
   updatedAt: timestamp("updated_at").defaultNow().notNull(),
 });
 
+export const siteVisits = pgTable("site_visits", {
+  id: serial("id").primaryKey(),
+  ipAddress: text("ip_address").notNull(),
+  userAgent: text("user_agent"),
+  visitedAt: timestamp("visited_at").defaultNow().notNull(),
+  sessionId: text("session_id").notNull(),
+});
+
 
 
 // Relations
@@ -154,6 +162,11 @@ export const insertSuperAdminSettingSchema = createInsertSchema(superAdminSettin
   updatedAt: true,
 });
 
+export const insertSiteVisitSchema = createInsertSchema(siteVisits).omit({
+  id: true,
+  visitedAt: true,
+});
+
 
 
 export const updatePricingSchema = z.object({
@@ -184,5 +197,8 @@ export type InsertSiteSetting = z.infer<typeof insertSiteSettingSchema>;
 
 export type SuperAdminSetting = typeof superAdminSettings.$inferSelect;
 export type InsertSuperAdminSetting = z.infer<typeof insertSuperAdminSettingSchema>;
+
+export type SiteVisit = typeof siteVisits.$inferSelect;
+export type InsertSiteVisit = z.infer<typeof insertSiteVisitSchema>;
 
 

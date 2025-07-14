@@ -540,7 +540,36 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Site Visits Routes
+  app.post("/api/visits", async (req, res) => {
+    try {
+      const clientIp = req.ip || req.connection.remoteAddress || '127.0.0.1';
+      const userAgent = req.headers['user-agent'] || '';
+      const sessionId = req.sessionID || Math.random().toString(36).substring(2, 15);
+      
+      const visit = await storage.recordVisit({
+        ipAddress: clientIp,
+        userAgent,
+        sessionId
+      });
+      
+      res.json({ success: true, visit });
+    } catch (error) {
+      console.error("Error recording visit:", error);
+      res.status(500).json({ error: "Failed to record visit" });
+    }
+  });
 
+  app.get("/api/visits/count", async (req, res) => {
+    try {
+      const totalVisits = await storage.getVisitCount();
+      const uniqueVisits = await storage.getUniqueVisitCount();
+      res.json({ totalVisits, uniqueVisits });
+    } catch (error) {
+      console.error("Error fetching visit count:", error);
+      res.status(500).json({ error: "Failed to fetch visit count" });
+    }
+  });
 
   // Initialize default data if needed
   app.post("/api/init", async (req, res) => {

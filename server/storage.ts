@@ -1,5 +1,5 @@
 import { 
-  users, rooms, pricing, quotes, breakfastImages, reviews, siteSettings, superAdminSettings,
+  users, rooms, pricing, quotes, breakfastImages, reviews, siteSettings, superAdminSettings, siteVisits,
   type User, type InsertUser,
   type Room, type InsertRoom,
   type Pricing, type InsertPricing,
@@ -7,10 +7,11 @@ import {
   type BreakfastImage, type InsertBreakfastImage,
   type Review, type InsertReview,
   type SiteSetting, type InsertSiteSetting,
-  type SuperAdminSetting, type InsertSuperAdminSetting
+  type SuperAdminSetting, type InsertSuperAdminSetting,
+  type SiteVisit, type InsertSiteVisit
 } from "@shared/schema";
 import { db } from "./db";
-import { eq, and, desc } from "drizzle-orm";
+import { eq, and, desc, sql } from "drizzle-orm";
 
 export interface IStorage {
   // User methods
@@ -54,6 +55,11 @@ export interface IStorage {
   // Super admin settings methods
   getSuperAdminSettings(): Promise<SuperAdminSetting | null>;
   updateSuperAdminSettings(settings: Partial<SuperAdminSetting>): Promise<SuperAdminSetting>;
+
+  // Site visits methods
+  recordVisit(visit: InsertSiteVisit): Promise<SiteVisit>;
+  getVisitCount(): Promise<number>;
+  getUniqueVisitCount(): Promise<number>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -262,7 +268,27 @@ export class DatabaseStorage implements IStorage {
     }
   }
 
+  async recordVisit(insertVisit: InsertSiteVisit): Promise<SiteVisit> {
+    const [visit] = await db
+      .insert(siteVisits)
+      .values(insertVisit)
+      .returning();
+    return visit;
+  }
 
+  async getVisitCount(): Promise<number> {
+    const result = await db
+      .select({ count: sql<number>`COUNT(*)` })
+      .from(siteVisits);
+    return result[0]?.count || 0;
+  }
+
+  async getUniqueVisitCount(): Promise<number> {
+    const result = await db
+      .select({ count: sql<number>`COUNT(DISTINCT ${siteVisits.sessionId})` })
+      .from(siteVisits);
+    return result[0]?.count || 0;
+  }
 }
 
 export const storage = new DatabaseStorage();

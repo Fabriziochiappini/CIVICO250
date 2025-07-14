@@ -10,6 +10,7 @@ import { CookieBanner } from "@/components/cookie-banner";
 import { MaintenancePage } from "@/components/maintenance-page";
 import { BannerDisplay } from "@/components/banner-display";
 import { useOfflineStatus } from "@/hooks/use-offline-status";
+import { VisitCounter } from "@/components/visit-counter";
 
 // Pages
 import Home from "@/pages/home";
@@ -82,6 +83,7 @@ function App() {
         </div>
         <Toaster />
         <CookieBanner />
+        <VisitCounter />
       </TooltipProvider>
     </QueryClientProvider>
   );
