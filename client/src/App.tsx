@@ -60,6 +60,7 @@ function MainRouter() {
       <Route path="/chi-siamo" component={About} />
       <Route path="/contatti" component={Contact} />
       <Route path="/prezzi" component={Pricing} />
+      <Route path="/tariffe" component={Pricing} />
       <Route path="/preventivo" component={Quote} />
       <Route path="/colazione" component={Breakfast} />
       <Route path="/recensione" component={Recensione} />
