@@ -1264,6 +1264,36 @@ export const translations = {
       wifi: "Kostenloses WLAN",
       cleaning: "Tägliche Reinigung",
       priceIncludes: "Die Preise beinhalten Steuern, italienisches Frühstück und alle Dienstleistungen",
+      whatsIncluded: {
+        title: "Was ist im Preis inbegriffen",
+        subtitle: "Alle unsere Preise beinhalten Qualitätsdienstleistungen"
+      },
+      includedServices: {
+        italianBreakfast: {
+          title: "Italienisches Frühstück",
+          description: "Reichhaltiges Frühstück mit lokalen Produkten, hausgemachten Süßspeisen und abruzzesischen Spezialitäten"
+        },
+        fastWifi: {
+          title: "Schnelles WLAN",
+          description: "Kostenlose Hochgeschwindigkeits-Internetverbindung in allen Bereichen der Unterkunft"
+        },
+        airConditioning: {
+          title: "Klimaanlage",
+          description: "Individuelle Klimaregelung in jedem Zimmer für maximalen Komfort"
+        },
+        dailyCleaning: {
+          title: "Tägliche Reinigung",
+          description: "Täglicher Reinigungsservice mit Wechsel von Bettwäsche und Handtüchern"
+        },
+        reception24h: {
+          title: "24h-Betreuung",
+          description: "24-Stunden-Verfügbarkeit und telefonische Betreuung für jeden Bedarf"
+        },
+        touristInfo: {
+          title: "Touristische Informationen",
+          description: "Personalisierte Beratung und Unterstützung bei der Entdeckung von Pescara und den Abruzzen"
+        }
+      },
       additionalServices: {
         title: "Zusätzliche Services",
         subtitle: "Maßgeschneiderte Services für Ihren perfekten Aufenthalt",
