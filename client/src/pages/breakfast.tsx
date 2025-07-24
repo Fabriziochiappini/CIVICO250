@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { useLanguage } from "@/contexts/LanguageContext";
 import breakfast1 from "@assets/WhatsApp Image 2025-05-30 at 19.52.33.jpeg";
 import breakfast2 from "@assets/WhatsApp Image 2025-05-30 at 19.52.34 (2).jpeg";
 import breakfast3 from "@assets/WhatsApp Image 2025-05-30 at 19.52.05.jpeg";
@@ -23,29 +24,33 @@ interface BreakfastImage {
   uploadedAt: string;
 }
 
-const staticImages = [
-  { src: breakfast1, alt: "Colazione B&B Civico 250" },
-  { src: breakfast2, alt: "Prodotti freschi colazione" },
-  { src: breakfast3, alt: "Buffet colazione" },
-  { src: breakfast4, alt: "Tavolo colazione preparato" },
-  { src: breakfast5, alt: "Dolci freschi" },
-  { src: breakfast6, alt: "Caffè e cornetti" },
-  { src: breakfast7, alt: "Frutta fresca" },
-  { src: breakfast8, alt: "Marmellate fatte in casa" },
-  { src: breakfast9, alt: "Pane e prodotti da forno" },
-  { src: breakfast10, alt: "Succhi e bevande" },
-  { src: breakfast11, alt: "Sala colazione" },
-  { src: breakfast12, alt: "Dettagli colazione" }
+const getStaticImages = (t: any) => [
+  { src: breakfast1, alt: t('breakfast.imageAlts.mainBreakfast') },
+  { src: breakfast2, alt: t('breakfast.imageAlts.freshProducts') },
+  { src: breakfast3, alt: t('breakfast.imageAlts.buffet') },
+  { src: breakfast4, alt: t('breakfast.imageAlts.preparedTable') },
+  { src: breakfast5, alt: t('breakfast.imageAlts.freshSweets') },
+  { src: breakfast6, alt: t('breakfast.imageAlts.coffeeAndCroissants') },
+  { src: breakfast7, alt: t('breakfast.imageAlts.freshFruit') },
+  { src: breakfast8, alt: t('breakfast.imageAlts.homemadeJams') },
+  { src: breakfast9, alt: t('breakfast.imageAlts.breadAndBaked') },
+  { src: breakfast10, alt: t('breakfast.imageAlts.juicesAndDrinks') },
+  { src: breakfast11, alt: t('breakfast.imageAlts.breakfastRoom') },
+  { src: breakfast12, alt: t('breakfast.imageAlts.breakfastDetails') }
 ];
 
 export default function Breakfast() {
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  const { t } = useLanguage();
 
   // Fetch uploaded images from database
   const { data: uploadedImages } = useQuery<BreakfastImage[]>({
     queryKey: ["/api/breakfast-images"],
   });
+
+  // Get static images with translations
+  const staticImages = getStaticImages(t);
 
   // Combine static images with uploaded images
   const allImages = [
@@ -78,10 +83,10 @@ export default function Breakfast() {
       <section className="py-20 bg-white">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-            Colazione ricca e genuina
+            {t('breakfast.title')}
           </h1>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Colazione ricca e genuina usando prodotti di qualità
+            {t('breakfast.subtitle')}
           </p>
         </div>
       </section>
@@ -90,7 +95,7 @@ export default function Breakfast() {
       <section className="py-16">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-3xl font-bold text-gray-900 mb-12 text-center">
-            Galleria fotografica della colazione
+            {t('breakfast.gallery.title')}
           </h2>
           
           <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4">
@@ -115,7 +120,7 @@ export default function Breakfast() {
                   />
                   <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-all duration-300 flex items-center justify-center">
                     <div className="text-white opacity-0 group-hover:opacity-100 transition-opacity text-sm font-medium">
-                      Clicca per ingrandire
+                      {t('breakfast.gallery.clickToEnlarge')}
                     </div>
                   </div>
                 </div>
@@ -169,7 +174,7 @@ export default function Breakfast() {
           <div className="grid md:grid-cols-2 gap-12">
             <div>
               <h2 className="text-3xl font-bold text-gray-900 mb-6">
-                Cosa offriamo
+                {t('breakfast.whatWeOffer.title')}
               </h2>
               <div className="space-y-6">
                 <div className="flex items-start">
@@ -179,7 +184,7 @@ export default function Breakfast() {
                     </div>
                   </div>
                   <div className="ml-4">
-                    <h3 className="text-lg font-semibold text-gray-900">Prodotti di qualità</h3>
+                    <h3 className="text-lg font-semibold text-gray-900">{t('breakfast.whatWeOffer.qualityProducts')}</h3>
                   </div>
                 </div>
                 
@@ -190,7 +195,7 @@ export default function Breakfast() {
                     </div>
                   </div>
                   <div className="ml-4">
-                    <h3 className="text-lg font-semibold text-gray-900">Dolce e salato</h3>
+                    <h3 className="text-lg font-semibold text-gray-900">{t('breakfast.whatWeOffer.sweetAndSavory')}</h3>
                   </div>
                 </div>
                 
@@ -201,7 +206,7 @@ export default function Breakfast() {
                     </div>
                   </div>
                   <div className="ml-4">
-                    <h3 className="text-lg font-semibold text-gray-900">Frutta fresca e secca</h3>
+                    <h3 className="text-lg font-semibold text-gray-900">{t('breakfast.whatWeOffer.freshAndDriedFruit')}</h3>
                   </div>
                 </div>
               </div>
@@ -209,26 +214,24 @@ export default function Breakfast() {
             
             <div>
               <h2 className="text-3xl font-bold text-gray-900 mb-6">
-                Orari e informazioni
+                {t('breakfast.schedule.title')}
               </h2>
               <div className="bg-orange-50 rounded-lg p-6">
                 <div className="space-y-4">
                   <div>
-                    <h3 className="font-semibold text-gray-900">Orario colazione</h3>
-                    <p className="text-gray-600">Dalle 07:30 alle 09:00</p>
+                    <h3 className="font-semibold text-gray-900">{t('breakfast.schedule.breakfastTime')}</h3>
+                    <p className="text-gray-600">{t('breakfast.schedule.timeRange')}</p>
                   </div>
                   
                   <div>
-                    <h3 className="font-semibold text-gray-900">Servizio</h3>
-                    <p className="text-gray-600">Buffet self-service con assistenza del personale</p>
+                    <h3 className="font-semibold text-gray-900">{t('breakfast.schedule.service')}</h3>
+                    <p className="text-gray-600">{t('breakfast.schedule.serviceDescription')}</p>
                   </div>
                   
                   <div>
-                    <h3 className="font-semibold text-gray-900">Diete speciali</h3>
-                    <p className="text-gray-600">Opzioni vegetariane e per intolleranze alimentari disponibili su richiesta</p>
+                    <h3 className="font-semibold text-gray-900">{t('breakfast.schedule.specialDiets')}</h3>
+                    <p className="text-gray-600">{t('breakfast.schedule.specialDietsDescription')}</p>
                   </div>
-                  
-
                 </div>
               </div>
             </div>

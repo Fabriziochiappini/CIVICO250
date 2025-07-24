@@ -414,6 +414,45 @@ export const translations = {
         bar: "Bar"
       }
     },
+
+    // Breakfast Page
+    breakfast: {
+      title: "Rich and genuine breakfast",
+      subtitle: "Rich and genuine breakfast using quality products",
+      gallery: {
+        title: "Breakfast photo gallery",
+        clickToEnlarge: "Click to enlarge"
+      },
+      imageAlts: {
+        mainBreakfast: "B&B Civico 250 Breakfast",
+        freshProducts: "Fresh breakfast products",
+        buffet: "Breakfast buffet",
+        preparedTable: "Prepared breakfast table",
+        freshSweets: "Fresh sweets",
+        coffeeAndCroissants: "Coffee and croissants",
+        freshFruit: "Fresh fruit",
+        homemadeJams: "Homemade jams",
+        breadAndBaked: "Bread and bakery products",
+        juicesAndDrinks: "Juices and drinks",
+        breakfastRoom: "Breakfast room",
+        breakfastDetails: "Breakfast details"
+      },
+      whatWeOffer: {
+        title: "What we offer",
+        qualityProducts: "Quality products",
+        sweetAndSavory: "Sweet and savory",
+        freshAndDriedFruit: "Fresh and dried fruit"
+      },
+      schedule: {
+        title: "Schedule and information",
+        breakfastTime: "Breakfast time",
+        timeRange: "From 07:30 to 09:00",
+        service: "Service",
+        serviceDescription: "Self-service buffet with staff assistance",
+        specialDiets: "Special diets",
+        specialDietsDescription: "Vegetarian options and for food intolerances available on request"
+      }
+    },
     
     // Location Section
     location: {
@@ -571,18 +610,7 @@ export const translations = {
       error: "Error sending request"
     },
     
-    // Breakfast Page
-    breakfast: {
-      title: "Our Breakfast",
-      subtitle: "Start your day with authentic flavors of Abruzzo",
-      description: "Our breakfast is a journey through the flavors of Abruzzese tradition. Local, fresh and genuine products to start your day in Pescara in the best way.",
-      features: {
-        local: "Quality products",
-        variety: "Sweet and savory",
-        fresh: "Fresh and dried fruit"
-      },
-      gallery: "Breakfast Gallery"
-    },
+
     
     // Reviews Page
     reviews: {
