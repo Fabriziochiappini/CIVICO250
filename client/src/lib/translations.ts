@@ -92,16 +92,16 @@ export const translations = {
       // Individual room translations
       roomData: {
         uno: {
-          shortDescription: "Camera spaziosa per famiglie con 1 letto matrimoniale e 3 letti singoli"
+          shortDescription: "1 letto matrimoniale, fino a due persone, con un bagno privato ad uso esclusivo esterno"
         },
         due: {
-          shortDescription: "Camera elegante per 4 persone con 1 letto matrimoniale large e 2 letti singoli"
+          shortDescription: "2 Letti matrimoniali fino a 4 persone"
         },
         tre: {
-          shortDescription: "Camera raffinata per 3 persone con 1 letto matrimoniale e 1 letto singolo"
+          shortDescription: "1 Letto matrimoniale, fino a 2 persone"
         },
         quattro: {
-          shortDescription: "Suite elegante per 2 persone con letto matrimoniale e vista panoramica"
+          shortDescription: "1 Letto matrimoniale fino a 2 persone"
         }
       },
       // Amenities translations
@@ -627,16 +627,16 @@ export const translations = {
       // Individual room translations
       roomData: {
         uno: {
-          shortDescription: "Spacious family room with 1 double bed and 3 single beds"
+          shortDescription: "1 double bed, up to two people, with a private external bathroom for exclusive use"
         },
         due: {
-          shortDescription: "Elegant room for 4 people with 1 large double bed and 2 single beds"
+          shortDescription: "2 double beds up to 4 people"
         },
         tre: {
-          shortDescription: "Refined room for 3 people with 1 double bed and 1 single bed"
+          shortDescription: "1 double bed, up to 2 people"
         },
         quattro: {
-          shortDescription: "Elegant suite for 2 people with double bed and panoramic view"
+          shortDescription: "1 double bed up to 2 people"
         }
       },
       // Amenities translations
@@ -1162,16 +1162,16 @@ export const translations = {
       // Individual room translations
       roomData: {
         uno: {
-          shortDescription: "Geräumiges Familienzimmer mit 1 Doppelbett und 3 Einzelbetten"
+          shortDescription: "1 Doppelbett, bis zu zwei Personen, mit eigenem externen Badezimmer zur exklusiven Nutzung"
         },
         due: {
-          shortDescription: "Elegantes Zimmer für 4 Personen mit 1 großen Doppelbett und 2 Einzelbetten"
+          shortDescription: "2 Doppelbetten bis zu 4 Personen"
         },
         tre: {
-          shortDescription: "Raffiniertes Zimmer für 3 Personen mit 1 Doppelbett und 1 Einzelbett"
+          shortDescription: "1 Doppelbett, bis zu 2 Personen"
         },
         quattro: {
-          shortDescription: "Elegante Suite für 2 Personen mit Doppelbett und Panoramablick"
+          shortDescription: "1 Doppelbett bis zu 2 Personen"
         }
       },
       // Amenities translations
