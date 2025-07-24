@@ -453,6 +453,64 @@ export const translations = {
         specialDietsDescription: "Vegetarian options and for food intolerances available on request"
       }
     },
+
+    // Pricing Page
+    pricing: {
+      title: "Prices and Rates",
+      subtitle: "Competitive rates for every season of the year",
+      priceIncludes: "* Prices include Italian breakfast and free WiFi",
+      requestQuote: "Request Personalized Quote",
+      whatsIncluded: {
+        title: "What's Included in the Price",
+        subtitle: "All our prices include quality services"
+      },
+      includedServices: {
+        italianBreakfast: {
+          title: "Italian Breakfast",
+          description: "Rich breakfast with fresh and local products, served every morning from 7:30 to 10:00"
+        },
+        fastWifi: {
+          title: "Fast WiFi",
+          description: "Free high-speed internet connection in all common areas and rooms"
+        },
+        airConditioning: {
+          title: "Air Conditioning",
+          description: "Adjustable air conditioning in every room for maximum comfort"
+        },
+        dailyCleaning: {
+          title: "Daily Cleaning",
+          description: "Daily cleaning service and linen change on request"
+        },
+        reception24h: {
+          title: "24h Reception",
+          description: "Reception available for any need during your stay"
+        },
+        touristInfo: {
+          title: "Tourist Information",
+          description: "Personalized advice on attractions, restaurants and activities in the area"
+        }
+      },
+      additionalServices: {
+        title: "Additional Services",
+        subtitle: "Extra services available on request",
+        airportShuttle: {
+          title: "🚐 Airport Shuttle",
+          description: "Transfer service from/to Pescara airport"
+        },
+        bikeRental: {
+          title: "🚲 Bike Rental",
+          description: "Bicycles to explore the city and waterfront"
+        },
+        packedLunch: {
+          title: "🧺 Packed Lunch",
+          description: "Lunch prepared for your excursions"
+        },
+        luggageStorage: {
+          title: "🧳 Luggage Storage",
+          description: "Luggage storage before check-in or after check-out"
+        }
+      }
+    },
     
     // Location Section
     location: {
@@ -479,19 +537,7 @@ export const translations = {
       breakfastTypes: "Italian, gluten-free, buffet"
     },
     
-    // Pricing Section
-    pricing: {
-      title: "Our Rates",
-      subtitle: "Transparent pricing for every season",
-      highSeason: "High Season",
-      lowSeason: "Low Season",
-      perNight: "per night",
-      includes: "Includes",
-      breakfast: "Breakfast included",
-      wifi: "Free WiFi",
-      parking: "Parking",
-      cleaning: "Daily cleaning"
-    },
+
     
     // Services Section
     services: {
