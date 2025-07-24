@@ -620,24 +620,47 @@ export const translations = {
     
 
     
-    // Contact Page
+    // Contact Page  
     contact: {
       title: "Contact",
       subtitle: "We're here to help you plan your perfect stay",
-      getInTouch: "Get in Touch",
       address: "Address",
       phone: "Phone",
       email: "Email",
       hours: "Hours",
-      location: "Via Tiburtina Valeria, 250, 65128 Pescara PE, Italy",
-      form: {
-        name: "Name",
-        email: "Email",
-        phone: "Phone",
-        message: "Message",
-        send: "Send Message",
-        success: "Message sent successfully!",
-        error: "Error sending message"
+      phoneAvailability: "Available daily from 8:00 AM to 10:00 PM",
+      emailResponse: "We'll respond within 24 hours",
+      reception: "Reception:",
+      checkin: "Check-in:",
+      checkout: "Check-out:",
+      howToReachUs: "How to Reach Us",
+      howToGetHere: "How to Get Here",
+      howToGetHereSubtitle: "Pescara is easily accessible by all means of transport",
+      transportation: {
+        byPlane: {
+          title: "By Plane",
+          airport: "Pescara Airport",
+          distance: "Distance: 2 km from B&B",
+          time: "Time: 5 minutes by bus",
+          shuttle: "Shuttle available",
+          taxi: "Taxis always available"
+        },
+        byTrain: {
+          title: "By Train", 
+          station: "Pescara Central Station",
+          distance: "Distance: 2 km from B&B",
+          time: "Time: 5 minutes by car",
+          exit: "By car: Pescara Ovest exit",
+          connections: "Connections throughout Italy"
+        },
+        byCar: {
+          title: "By Car",
+          highway: "A14 Highway",
+          exit: "Exit: Pescara Ovest",
+          time: "Time: 10 minutes from toll booth",
+          parking: "Free public parking nearby",
+          access: "Easy access to B&B"
+        }
       }
     },
     

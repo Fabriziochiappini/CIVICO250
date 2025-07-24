@@ -1,17 +1,19 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { MapPin, Phone, Mail, Clock, Plane, Train, Car } from "lucide-react";
 import { CONTACT_INFO, BUSINESS_HOURS } from "@/lib/constants";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 export default function Contact() {
+  const { t } = useLanguage();
   return (
     <div className="min-h-screen bg-background">
       {/* Hero Section */}
       <section className="bg-primary text-primary-foreground py-20">
         <div className="max-w-7xl mx-auto container-padding">
           <div className="text-center">
-            <h1 className="text-5xl font-bold mb-6">Contatti</h1>
+            <h1 className="text-5xl font-bold mb-6">{t('contact.title')}</h1>
             <p className="text-xl opacity-90 max-w-2xl mx-auto">
-              Siamo qui per aiutarti a pianificare il tuo soggiorno perfetto
+              {t('contact.subtitle')}
             </p>
           </div>
         </div>
@@ -27,7 +29,7 @@ export default function Contact() {
                 <CardHeader>
                   <CardTitle className="flex items-center">
                     <MapPin className="mr-2 text-primary" />
-                    Indirizzo
+                    {t('contact.address')}
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
@@ -43,7 +45,7 @@ export default function Contact() {
                 <CardHeader>
                   <CardTitle className="flex items-center">
                     <Phone className="mr-2 text-primary" />
-                    Telefono
+                    {t('contact.phone')}
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
@@ -53,7 +55,7 @@ export default function Contact() {
                     </a>
                   </p>
                   <p className="text-sm text-muted-foreground mt-2">
-                    Disponibili tutti i giorni dalle 8:00 alle 22:00
+                    {t('contact.phoneAvailability')}
                   </p>
                 </CardContent>
               </Card>
@@ -62,7 +64,7 @@ export default function Contact() {
                 <CardHeader>
                   <CardTitle className="flex items-center">
                     <Mail className="mr-2 text-primary" />
-                    Email
+                    {t('contact.email')}
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
@@ -72,7 +74,7 @@ export default function Contact() {
                     </a>
                   </p>
                   <p className="text-sm text-muted-foreground mt-2">
-                    Ti risponderemo entro 24 ore
+                    {t('contact.emailResponse')}
                   </p>
                 </CardContent>
               </Card>
@@ -81,21 +83,21 @@ export default function Contact() {
                 <CardHeader>
                   <CardTitle className="flex items-center">
                     <Clock className="mr-2 text-primary" />
-                    Orari
+                    {t('contact.hours')}
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-2">
                     <div className="flex justify-between">
-                      <span>Reception:</span>
+                      <span>{t('contact.reception')}</span>
                       <span className="font-medium">{BUSINESS_HOURS.reception}</span>
                     </div>
                     <div className="flex justify-between">
-                      <span>Check-in:</span>
+                      <span>{t('contact.checkin')}</span>
                       <span className="font-medium">{BUSINESS_HOURS.checkin}</span>
                     </div>
                     <div className="flex justify-between">
-                      <span>Check-out:</span>
+                      <span>{t('contact.checkout')}</span>
                       <span className="font-medium">{BUSINESS_HOURS.checkout}</span>
                     </div>
                   </div>
@@ -107,7 +109,7 @@ export default function Contact() {
             <div>
               <Card className="h-full">
                 <CardHeader>
-                  <CardTitle>Come Raggiungerci</CardTitle>
+                  <CardTitle>{t('contact.howToReachUs')}</CardTitle>
                 </CardHeader>
                 <CardContent className="p-2">
                   <iframe
@@ -130,9 +132,9 @@ export default function Contact() {
       <section className="section-padding bg-muted">
         <div className="max-w-7xl mx-auto container-padding">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-foreground mb-4">Come Arrivare</h2>
+            <h2 className="text-3xl font-bold text-foreground mb-4">{t('contact.howToGetHere')}</h2>
             <p className="text-xl text-muted-foreground">
-              Pescara è facilmente raggiungibile con tutti i mezzi di trasporto
+              {t('contact.howToGetHereSubtitle')}
             </p>
           </div>
 
@@ -140,18 +142,18 @@ export default function Contact() {
             <Card>
               <CardHeader>
                 <CardTitle className="text-center flex items-center justify-center">
-                  <Plane className="mr-2" /> In Aereo
+                  <Plane className="mr-2" /> {t('contact.transportation.byPlane.title')}
                 </CardTitle>
               </CardHeader>
               <CardContent>
                 <p className="text-center text-muted-foreground mb-4">
-                  Aeroporto di Pescara
+                  {t('contact.transportation.byPlane.airport')}
                 </p>
                 <ul className="space-y-2 text-sm">
-                  <li>• Distanza: 2 km dal B&B</li>
-                  <li>• Tempo: 5 minuti in bus</li>
-                  <li>• Navetta disponibile</li>
-                  <li>• Taxi sempre disponibili <a href="tel:08535155" className="text-primary hover:underline font-semibold">08535155</a></li>
+                  <li>• {t('contact.transportation.byPlane.distance')}</li>
+                  <li>• {t('contact.transportation.byPlane.time')}</li>
+                  <li>• {t('contact.transportation.byPlane.shuttle')}</li>
+                  <li>• {t('contact.transportation.byPlane.taxi')} <a href="tel:08535155" className="text-primary hover:underline font-semibold">08535155</a></li>
                 </ul>
               </CardContent>
             </Card>
@@ -159,18 +161,18 @@ export default function Contact() {
             <Card>
               <CardHeader>
                 <CardTitle className="text-center flex items-center justify-center">
-                  <Train className="mr-2" /> In Treno
+                  <Train className="mr-2" /> {t('contact.transportation.byTrain.title')}
                 </CardTitle>
               </CardHeader>
               <CardContent>
                 <p className="text-center text-muted-foreground mb-4">
-                  Stazione Pescara Centrale
+                  {t('contact.transportation.byTrain.station')}
                 </p>
                 <ul className="space-y-2 text-sm">
-                  <li>• Distanza: 2 km dal B&B</li>
-                  <li>• Tempo: 5 minuti in auto</li>
-                  <li>• In auto: uscita Pescara Ovest</li>
-                  <li>• Collegamenti con tutta Italia</li>
+                  <li>• {t('contact.transportation.byTrain.distance')}</li>
+                  <li>• {t('contact.transportation.byTrain.time')}</li>
+                  <li>• {t('contact.transportation.byTrain.exit')}</li>
+                  <li>• {t('contact.transportation.byTrain.connections')}</li>
                 </ul>
               </CardContent>
             </Card>
@@ -178,18 +180,18 @@ export default function Contact() {
             <Card>
               <CardHeader>
                 <CardTitle className="text-center flex items-center justify-center">
-                  <Car className="mr-2" /> In Auto
+                  <Car className="mr-2" /> {t('contact.transportation.byCar.title')}
                 </CardTitle>
               </CardHeader>
               <CardContent>
                 <p className="text-center text-muted-foreground mb-4">
-                  Autostrada A14
+                  {t('contact.transportation.byCar.highway')}
                 </p>
                 <ul className="space-y-2 text-sm">
-                  <li>• Uscita: Pescara Ovest</li>
-                  <li>• Tempo: 10 minuti dal casello</li>
-                  <li>• Parcheggio pubblico gratuito nelle immediate vicinanze</li>
-                  <li>• Facile accesso al B&B</li>
+                  <li>• {t('contact.transportation.byCar.exit')}</li>
+                  <li>• {t('contact.transportation.byCar.time')}</li>
+                  <li>• {t('contact.transportation.byCar.parking')}</li>
+                  <li>• {t('contact.transportation.byCar.access')}</li>
                 </ul>
               </CardContent>
             </Card>
