@@ -511,6 +511,49 @@ export const translations = {
         }
       }
     },
+
+    // About Page
+    about: {
+      title: "About Us",
+      subtitle: "The story of our family and the passion for Italian hospitality",
+      story: {
+        title: "Civico 250 - Our Story",
+        paragraph1: "Our family-run B&B was born from Catia's passion for hospitality and love for Pescara. Located in a private building at Via Tiburtina Valeria 250, our B&B has been designed and cared for in every detail.",
+        paragraph2: "Ultra-modern and easily accessible structure, with 4 spacious and clean rooms, all with private bathroom, flat-screen TV with streaming service included and free WiFi connection. Breakfast can also be served on the terrace.",
+        paragraph3: "Our strategic position allows us to be close to the airport, main railway stations and the civil hospital. Nearby you will find pharmacy, car rental, bike and scooter rental."
+      },
+      taxiService: {
+        label: "Taxi Service:",
+        description: "For your transfers, taxis are always available at"
+      },
+      achievements: {
+        rating: "Score 9.6/10",
+        familyManaged: "Family Managed"
+      },
+      statistics: {
+        averageRating: "Average rating",
+        reviews: "Reviews", 
+        roomsWithBathroom: "Rooms with private bathroom",
+        fromStation: "From the station"
+      },
+      values: {
+        title: "Our Values",
+        authenticHospitality: {
+          title: "Authentic Hospitality",
+          description: "We believe that every guest is part of our family. We welcome you with warmth and dedication, sharing with you the beauty of our land."
+        },
+        qualityAndComfort: {
+          title: "Quality and Comfort", 
+          description: "We maintain the highest standards in every detail, from furnishing to cleanliness, to guarantee you an unforgettable stay."
+        }
+      },
+      imageAlts: {
+        bridgeOfTheSea: "Bridge of the Sea Pescara",
+        pescaraPort: "Port of Pescara", 
+        cascellasShip: "Cascella's Ship",
+        abruzzeseArrosticini: "Abruzzese Arrosticini"
+      }
+    },
     
     // Location Section
     location: {
@@ -575,19 +618,7 @@ export const translations = {
       subtitle: "Discover what travelers who stayed at B&B Civico 250 say about us"
     },
     
-    // About Page
-    about: {
-      title: "About Us",
-      subtitle: "Our story and passion for hospitality",
-      ourStory: "Our Story",
-      storyText: "B&B Civico 250 was born from a passion for hospitality and love for our land. Located in the heart of Pescara, our bed & breakfast represents the perfect meeting point between tradition and modernity.",
-      ourMission: "Our Mission",
-      missionText: "Our mission is to offer our guests an authentic and unforgettable experience, combining modern comfort with warm Abruzzese hospitality. Every detail is taken care of to ensure a perfect stay.",
-      location: {
-        title: "Our Location",
-        description: "We are strategically positioned at Via Tiburtina Valeria 250, in the heart of Pescara, just minutes from the city's main attractions and the beautiful Adriatic coast."
-      }
-    },
+
     
     // Contact Page
     contact: {
