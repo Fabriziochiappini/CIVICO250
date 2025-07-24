@@ -1449,6 +1449,16 @@ export const translations = {
     contact: {
       title: "Kontaktieren Sie uns",
       subtitle: "Wir sind hier, um alle Ihre Fragen zu beantworten und Ihnen bei der Planung Ihres perfekten Aufenthalts zu helfen",
+      address: "Adresse",
+      phone: "Telefon",
+      email: "E-Mail",
+      hours: "Öffnungszeiten",
+      phoneAvailability: "Täglich von 8:00 bis 22:00 Uhr verfügbar",
+      emailResponse: "Wir antworten Ihnen innerhalb von 24 Stunden",
+      reception: "Reception:",
+      checkin: "Check-in:",
+      checkout: "Check-out:",
+      howToReachUs: "Wie Sie uns erreichen",
       contactInfo: {
         title: "Kontaktinformationen",
         address: "Via Tiburtina Valeria 250, 65128 Pescara, Italien",
@@ -1474,9 +1484,7 @@ export const translations = {
         success: "Nachricht erfolgreich gesendet!",
         error: "Fehler beim Senden der Nachricht. Versuchen Sie es erneut."
       },
-      howToReach: {
-        title: "Wie Sie uns erreichen",
-        subtitle: "Pescara ist mit allen Verkehrsmitteln leicht zu erreichen",
+      transportation: {
         byPlane: {
           title: "Mit dem Flugzeug",
           airport: "Flughafen Pescara",
@@ -1501,6 +1509,10 @@ export const translations = {
           parking: "Kostenlose öffentliche Parkplätze in unmittelbarer Nähe",
           access: "Einfacher Zugang zum B&B"
         },
+      },
+      howToReach: {
+        title: "Wie Sie uns erreichen",
+        subtitle: "Pescara ist mit allen Verkehrsmitteln leicht zu erreichen",
         fromAirport: {
           title: "Vom Flughafen",
           description: "Nur 2 km entfernt, 5 Minuten mit dem Auto oder Taxi"
