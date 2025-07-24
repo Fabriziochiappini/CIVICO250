@@ -61,13 +61,17 @@ export default function Home() {
                 {t('aboutPreview.title')}
               </h2>
               <p className="text-lg text-muted-foreground mb-6">
-                {language === 'it' 
+                {language === 'de' 
+                  ? 'Unser familiengeführtes B&B entstand aus Catias Leidenschaft für Gastfreundschaft. In einem privaten Gebäude in der Via Tiburtina Valeria gelegen, bieten wir eine authentische Erfahrung mit bis ins Detail gepflegten Zimmern.'
+                  : language === 'it' 
                   ? 'Il nostro B&B a gestione familiare nasce dalla passione per l\'ospitalità di Catia. Situato in una palazzina privata in Via Tiburtina Valeria, offriamo un\'esperienza autentica con camere curate nei minimi particolari.'
                   : 'Our family-run B&B was born from Catia\'s passion for hospitality. Located in a private building on Via Tiburtina Valeria, we offer an authentic experience with rooms carefully designed in every detail.'
                 }
               </p>
               <p className="text-lg text-muted-foreground mb-6">
-                {language === 'it'
+                {language === 'de'
+                  ? 'Ultramoderne und leicht erreichbare Struktur mit 4 Zimmern mit privatem Bad, Flachbildfernseher mit Netflix und kostenlosem WLAN. Buffetfrühstück auch auf der Terrasse verfügbar.'
+                  : language === 'it'
                   ? 'Struttura ultra moderna e facilmente raggiungibile, con 4 camere con bagno privato, TV a schermo piatto con Netflix e WiFi gratuito. Colazione a buffet servibile anche in terrazza.'
                   : 'Ultra-modern and easily accessible structure, with 4 rooms with private bathroom, flat screen TV with Netflix and free WiFi. Buffet breakfast also available on the terrace.'
                 }
@@ -126,7 +130,7 @@ export default function Home() {
             <div>
               <img 
                 src="/attached_assets/pescara-panorama.jpeg" 
-                alt={language === 'it' ? "Panorama di Pescara" : "Pescara panorama"} 
+                alt={language === 'de' ? "Pescara Panorama" : language === 'it' ? "Panorama di Pescara" : "Pescara panorama"} 
                 className="rounded-xl shadow-lg w-full"
               />
             </div>
