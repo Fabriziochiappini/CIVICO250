@@ -74,7 +74,14 @@ export const translations = {
         shuttleService: "Servizio navetta aeroporto/stazione",
         cribService: "Lettino per bambini disponibile",
         laundryService: "Servizio lavanderia",
-        tourInfo: "Informazioni turistiche personalizzate"
+        tourInfo: "Informazioni turistiche personalizzate",
+        breakfastIncluded: "Colazione italiana inclusa",
+        roomCleaning: "Pulizia giornaliera camera",
+        bikeRental: "Noleggio biciclette",
+        touristInfo: "Informazioni turistiche",
+        luggageStorage: "Deposito bagagli",
+        bookThisRoom: "Prenota questa camera",
+        choosePreferredWay: "Scegli il tuo modo preferito per prenotare"
       },
       // Individual room translations
       roomData: {
@@ -596,7 +603,14 @@ export const translations = {
         shuttleService: "Airport/station shuttle service",
         cribService: "Baby crib available",
         laundryService: "Laundry service",
-        tourInfo: "Personalized tourist information"
+        tourInfo: "Personalized tourist information",
+        breakfastIncluded: "Italian breakfast included",
+        roomCleaning: "Daily room cleaning",
+        bikeRental: "Bicycle rental",
+        touristInfo: "Tourist information",
+        luggageStorage: "Luggage storage",
+        bookThisRoom: "Book this room",
+        choosePreferredWay: "Choose your preferred way to book"
       },
       // Individual room translations
       roomData: {
