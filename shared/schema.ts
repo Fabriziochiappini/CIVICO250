@@ -17,6 +17,8 @@ export const rooms = pgTable("rooms", {
   slug: varchar("slug", { length: 50 }).notNull().unique(),
   description: text("description").notNull(),
   shortDescription: text("short_description").notNull(),
+  descriptionEn: text("description_en"),
+  shortDescriptionEn: text("short_description_en"),
   maxGuests: integer("max_guests").notNull().default(2),
   amenities: text("amenities").array().notNull().default([]),
   images: text("images").array().notNull().default([]),

@@ -15,6 +15,7 @@ interface Room {
   name: string;
   slug: string;
   description: string;
+  descriptionEn?: string;
   maxGuests: number;
   amenities: string[];
   images: string[];
@@ -103,7 +104,7 @@ export default function RoomDetails() {
             </div>
             
             <p className="text-lg text-muted-foreground mb-8 leading-relaxed">
-              {room.description}
+              {language === 'it' ? room.description : (room.descriptionEn || room.description)}
             </p>
 
             {/* Pricing */}
