@@ -1457,9 +1457,12 @@ export const translations = {
         businessHours: "Öffnungszeiten"
       },
       businessHours: {
-        checkin: "Check-in: 15:00 - 20:00",
-        checkout: "Check-out: 08:00 - 11:00",
-        contact: "Kontakt: 08:00 - 22:00"
+        checkin: "Check-in: 15:00 - 23:30",
+        checkout: "Check-out: 06:00 - 10:00",
+        contact: "Kontakt: 08:00 - 22:00",
+        reception: "Reception: 8:00 - 22:00 nach Vereinbarung",
+        phoneAvailability: "Täglich von 8:00 bis 22:00 Uhr verfügbar",
+        emailResponse: "Wir antworten Ihnen innerhalb von 24 Stunden"
       },
       form: {
         title: "Senden Sie uns eine Nachricht",
@@ -1473,6 +1476,31 @@ export const translations = {
       },
       howToReach: {
         title: "Wie Sie uns erreichen",
+        subtitle: "Pescara ist mit allen Verkehrsmitteln leicht zu erreichen",
+        byPlane: {
+          title: "Mit dem Flugzeug",
+          airport: "Flughafen Pescara",
+          distance: "Entfernung: 2 km vom B&B",
+          time: "Zeit: 5 Minuten mit dem Bus",
+          shuttle: "Shuttle verfügbar",
+          taxi: "Taxis immer verfügbar 08535155"
+        },
+        byTrain: {
+          title: "Mit dem Zug", 
+          station: "Bahnhof Pescara Centrale",
+          distance: "Entfernung: 2 km vom B&B",
+          time: "Zeit: 5 Minuten mit dem Auto",
+          exit: "Mit dem Auto: Ausfahrt Pescara Ovest",
+          connections: "Verbindungen zu ganz Italien"
+        },
+        byCar: {
+          title: "Mit dem Auto",
+          highway: "Autobahn A14",
+          exit: "Ausfahrt: Pescara Ovest", 
+          time: "Zeit: 10 Minuten von der Mautstelle",
+          parking: "Kostenlose öffentliche Parkplätze in unmittelbarer Nähe",
+          access: "Einfacher Zugang zum B&B"
+        },
         fromAirport: {
           title: "Vom Flughafen",
           description: "Nur 2 km entfernt, 5 Minuten mit dem Auto oder Taxi"
