@@ -45,12 +45,59 @@ export const translations = {
     rooms: {
       title: "Le Nostre Camere",
       subtitle: "Quattro camere uniche, ognuna con il proprio carattere e comfort moderni",
+      heroSubtitle: "Quattro camere uniche, ognuna progettata con cura per offrire comfort e stile",
       viewDetails: "Scopri di più",
       bookNow: "Prenota Ora",
       maxGuests: "Fino a {count} ospiti",
       amenities: "Servizi",
       gallery: "Galleria Foto",
-      backToRooms: "Torna alle Camere"
+      backToRooms: "Torna alle Camere",
+      includedServices: {
+        title: "Incluso in tutte le camere",
+        qualityLinens: {
+          title: "Biancheria di qualità",
+          description: "Lenzuola e asciugamani premium"
+        },
+        streaming: {
+          title: "TV con streaming",
+          description: "Servizi streaming inclusi"
+        },
+        airConditioning: {
+          title: "Aria condizionata",
+          description: "Controllo climatico individuale"
+        },
+        wifi: {
+          title: "WiFi Gratuito",
+          description: "Connessione veloce in tutta la struttura"
+        }
+      },
+      details: {
+        roomNotFound: "Camera non trovata",
+        backToRooms: "Torna alle camere",
+        priceRange: "Fascia di prezzo",
+        pricePerNight: "Prezzi per notte",
+        highSeason: "Alta Stagione",
+        lowSeason: "Bassa Stagione",
+        perNight: "a notte",
+        description: "Descrizione",
+        comfortServices: "Comfort e Servizi",
+        requestQuote: "Richiedi Preventivo per questa Camera",
+        contactForInfo: "Contattaci per Informazioni",
+        nearbyServices: "Servizi Nelle Vicinanze",
+        additionalServices: "Servizi Aggiuntivi",
+        airport: "Aeroporto",
+        station: "Stazione e centro città",
+        beach: "Spiaggia",
+        freeShuttle: "Navetta gratuita",
+        shuttleDescription: "aeroporto/stazione bus/stazione",
+        shuttleService: "Servizio navetta aeroporto su richiesta",
+        breakfastIncluded: "Colazione italiana inclusa",
+        laundryService: "Servizio lavanderia",
+        roomCleaning: "Pulizia giornaliera camera",
+        bikeRental: "Noleggio biciclette",
+        parkingSpace: "Posto auto gratuito",
+        conciergeService: "Servizio concierge personalizzato"
+      }
     },
     
     // Location Section
