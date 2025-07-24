@@ -144,7 +144,7 @@ export default function RoomDetails() {
               <div className="flex flex-wrap gap-2">
                 {room.amenities.map((amenity, index) => (
                   <Badge key={index} variant="secondary">
-                    {amenity}
+                    {language === 'it' ? amenity : (t(`rooms.amenitiesTranslations.${amenity}`) || amenity)}
                   </Badge>
                 ))}
               </div>

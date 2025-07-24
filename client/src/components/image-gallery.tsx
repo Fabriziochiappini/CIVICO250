@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 interface ImageGalleryProps {
   images: string[];
@@ -10,6 +11,7 @@ interface ImageGalleryProps {
 export function ImageGallery({ images, className = "" }: ImageGalleryProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const { t, language } = useLanguage();
 
   const nextImage = () => {
     setCurrentIndex((prev) => (prev + 1) % images.length);
@@ -38,12 +40,12 @@ export function ImageGallery({ images, className = "" }: ImageGalleryProps) {
         <div className="relative group cursor-pointer" onClick={() => openModal(0)}>
           <img
             src={images[0]}
-            alt="Immagine principale"
+            alt={t('rooms.imageGallery.mainImage')}
             className="w-full h-96 object-cover rounded-xl shadow-lg filter saturate-110 brightness-105"
           />
           <div className="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-20 transition-all duration-300 rounded-xl flex items-center justify-center">
             <span className="text-white opacity-0 group-hover:opacity-100 transition-opacity font-medium">
-              Clicca per ingrandire
+              {t('rooms.imageGallery.clickToEnlarge')}
             </span>
           </div>
         </div>
@@ -59,7 +61,7 @@ export function ImageGallery({ images, className = "" }: ImageGalleryProps) {
               >
                 <img
                   src={image}
-                  alt={`Immagine ${index + 2}`}
+                  alt={t('rooms.imageGallery.imageCounter').replace('{current}', (index + 2).toString()).replace('{total}', images.length.toString())}
                   className="w-full h-24 md:h-32 object-cover rounded-lg shadow-md filter saturate-110 brightness-105"
                 />
                 <div className="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-20 transition-all duration-300 rounded-lg" />
@@ -76,7 +78,7 @@ export function ImageGallery({ images, className = "" }: ImageGalleryProps) {
               onClick={() => openModal(0)}
               className="text-sm"
             >
-              Vedi tutte le {images.length} foto
+              {t('rooms.imageGallery.viewAllPhotos').replace('{count}', images.length.toString())}
             </Button>
           </div>
         )}
@@ -111,7 +113,7 @@ export function ImageGallery({ images, className = "" }: ImageGalleryProps) {
             {/* Main Image */}
             <img
               src={images[currentIndex]}
-              alt={`Immagine ${currentIndex + 1}`}
+              alt={t('rooms.imageGallery.imageCounter').replace('{current}', (currentIndex + 1).toString()).replace('{total}', images.length.toString())}
               className="max-w-full max-h-full object-contain filter saturate-110 brightness-105"
             />
 

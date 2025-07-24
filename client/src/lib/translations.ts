@@ -51,6 +51,12 @@ export const translations = {
       maxGuests: "Fino a {count} ospiti",
       amenities: "Servizi",
       gallery: "Galleria Foto",
+      imageGallery: {
+        clickToEnlarge: "Clicca per ingrandire",
+        viewAllPhotos: "Vedi tutte le {count} foto",
+        mainImage: "Immagine principale",
+        imageCounter: "Immagine {current} di {total}"
+      },
       backToRooms: "Torna alle Camere",
       details: {
         roomNotFound: "Camera non trovata",
@@ -580,6 +586,12 @@ export const translations = {
       maxGuests: "Up to {count} guests",
       amenities: "Amenities",
       gallery: "Photo Gallery",
+      imageGallery: {
+        clickToEnlarge: "Click to enlarge",
+        viewAllPhotos: "View all {count} photos",  
+        mainImage: "Main image",
+        imageCounter: "Image {current} of {total}"
+      },
       backToRooms: "Back to Rooms",
       details: {
         roomNotFound: "Room not found",
