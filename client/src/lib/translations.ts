@@ -130,14 +130,43 @@ export const translations = {
     // About Page
     about: {
       title: "Chi Siamo",
-      subtitle: "La nostra storia e la nostra passione per l'ospitalità",
-      ourStory: "La Nostra Storia",
-      storyText: "Il B&B Civico 250 nasce dalla passione per l'ospitalità e dall'amore per la nostra terra. Situato nel cuore di Pescara, il nostro bed & breakfast rappresenta il punto di incontro perfetto tra tradizione e modernità.",
-      ourMission: "La Nostra Missione",
-      missionText: "La nostra missione è offrire ai nostri ospiti un'esperienza autentica e indimenticabile, combinando il comfort moderno con la calorosa ospitalità abruzzese. Ogni dettaglio è curato per garantire un soggiorno perfetto.",
-      location: {
-        title: "La Nostra Posizione",
-        description: "Siamo strategicamente posizionati in Via Tiburtina Valeria 250, nel cuore di Pescara, a pochi minuti dalle principali attrazioni della città e dalla splendida costa adriatica."
+      subtitle: "La storia della nostra famiglia e la passione per l'ospitalità italiana",
+      story: {
+        title: "Civico 250 - La Nostra Storia",
+        paragraph1: "Il nostro B&B a conduzione familiare nasce dalla passione di Catia per l'ospitalità e dall'amore per Pescara. Situato in una palazzina privata in Via Tiburtina Valeria 250, il nostro B&B è stato ideato e curato nei minimi particolari.",
+        paragraph2: "Struttura ultra moderna e facilmente raggiungibile, con 4 camere spaziose e pulite, tutte con bagno privato, TV a schermo piatto con servizio streaming incluso e connessione WiFi gratuita. La colazione può essere servita anche in terrazza.",
+        paragraph3: "La nostra posizione strategica ci permette di essere vicini all'aeroporto, alle principali stazioni ferroviarie e all'ospedale civile. Nelle immediate vicinanze si trovano farmacia, autonoleggio, noleggio bici e monopattini."
+      },
+      taxiService: {
+        label: "Servizio Taxi:",
+        description: "Per i vostri spostamenti, taxi sempre disponibili al numero"
+      },
+      achievements: {
+        rating: "Punteggio 9.6/10",
+        familyManaged: "Gestione Familiare"
+      },
+      statistics: {
+        averageRating: "Valutazione media",
+        reviews: "Recensioni",
+        roomsWithBathroom: "Camere con bagno privato",
+        fromStation: "Dalla stazione"
+      },
+      values: {
+        title: "I Nostri Valori",
+        authenticHospitality: {
+          title: "Ospitalità Autentica",
+          description: "Crediamo che ogni ospite sia parte della nostra famiglia. Vi accogliamo con calore e dedizione, condividendo con voi la bellezza della nostra terra."
+        },
+        qualityAndComfort: {
+          title: "Qualità e Comfort",
+          description: "Manteniamo gli standard più elevati in ogni dettaglio, dall'arredamento alla pulizia, per garantirvi un soggiorno indimenticabile."
+        }
+      },
+      imageAlts: {
+        bridgeOfTheSea: "Ponte del Mare Pescara",
+        pescaraPort: "Porto di Pescara",
+        cascellasShip: "Nave di Cascella",
+        abruzzeseArrosticini: "Arrosticini Abruzzesi"
       }
     },
     
