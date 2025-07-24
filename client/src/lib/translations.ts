@@ -275,9 +275,9 @@ export const translations = {
         specialDietsDescription: "Opzioni senza glutine e per intolleranze alimentari"
       },
       features: {
-        local: "Prodotti Locali",
-        variety: "Ampia Varietà",
-        fresh: "Freschi ogni Giorno"
+        local: "Prodotti locali dell'Abruzzo per sapori autentici",
+        variety: "Ampia varietà di opzioni dolci e salate per ogni palato", 
+        fresh: "Prodotti preparati freschi ogni giorno per la massima qualità"
       }
     },
     
@@ -697,19 +697,19 @@ export const translations = {
         breakfastDetails: "Breakfast details"
       },
       whatWeOffer: {
-        title: "What we offer",
-        qualityProducts: "Quality products",
-        sweetAndSavory: "Sweet and savory",
-        freshAndDriedFruit: "Fresh and dried fruit"
+        title: "What We Offer",
+        qualityProducts: "Quality products, local and fresh every day",
+        sweetAndSavory: "Sweet and savory options for all tastes",
+        freshAndDriedFruit: "Fresh and dried fruit, yogurt and cereals"
       },
       schedule: {
-        title: "Schedule and information",
-        breakfastTime: "Breakfast time",
-        timeRange: "From 07:30 to 09:00",
-        service: "Service",
-        serviceDescription: "Self-service buffet with staff assistance",
-        specialDiets: "Special diets",
-        specialDietsDescription: "Vegetarian options and for food intolerances available on request"
+        title: "Schedule and Service",
+        breakfastTime: "Breakfast Time:",
+        timeRange: "From 7:30 to 10:30",
+        service: "Service:",
+        serviceDescription: "Buffet with table service, also on the terrace",
+        specialDiets: "Special Diets:",
+        specialDietsDescription: "Gluten-free options and for food intolerances"
       },
       features: {
         local: "Local Products",
@@ -1228,7 +1228,22 @@ export const translations = {
         variety: "Große Auswahl an süßen und herzhaften Optionen für jeden Geschmack",
         fresh: "Täglich frisch zubereitete Produkte für höchste Qualität"
       },
-      description: "Beginnen Sie Ihren Tag mit einem reichhaltigen Frühstück mit frischen lokalen Produkten. Unser Frühstück umfasst eine Auswahl an hausgemachten Köstlichkeiten, frisches Obst der Saison, lokale Aufschnitte und Käse sowie heiße und kalte Getränke. Auf Anfrage bereiten wir auch glutenfreie Optionen zu."
+      description: "Beginnen Sie Ihren Tag mit einem reichhaltigen Frühstück mit frischen lokalen Produkten. Unser Frühstück umfasst eine Auswahl an hausgemachten Köstlichkeiten, frisches Obst der Saison, lokale Aufschnitte und Käse sowie heiße und kalte Getränke. Auf Anfrage bereiten wir auch glutenfreie Optionen zu.",
+      whatWeOffer: {
+        title: "Was wir anbieten",
+        qualityProducts: "Qualitätsprodukte, lokal und täglich frisch",
+        sweetAndSavory: "Süße und herzhafte Optionen für jeden Geschmack",
+        freshAndDriedFruit: "Frisches und getrocknetes Obst, Joghurt und Cerealien"
+      },
+      schedule: {
+        title: "Zeiten und Service",
+        breakfastTime: "Frühstückszeit:",
+        timeRange: "Von 7:30 bis 10:30 Uhr",
+        service: "Service:",
+        serviceDescription: "Buffet mit Tischservice, auch auf der Terrasse",
+        specialDiets: "Spezielle Diäten:",
+        specialDietsDescription: "Glutenfreie Optionen und für Nahrungsmittelunverträglichkeiten"
+      }
     },
 
     // Pricing Page
