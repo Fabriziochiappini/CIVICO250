@@ -52,6 +52,35 @@ export const translations = {
       amenities: "Servizi",
       gallery: "Galleria Foto",
       backToRooms: "Torna alle Camere",
+      // Individual room translations
+      roomData: {
+        uno: {
+          shortDescription: "Camera spaziosa per famiglie con 1 letto matrimoniale e 3 letti singoli"
+        },
+        due: {
+          shortDescription: "Camera elegante per 4 persone con 1 letto matrimoniale large e 2 letti singoli"
+        },
+        tre: {
+          shortDescription: "Camera raffinata per 3 persone con 1 letto matrimoniale e 1 letto singolo"
+        },
+        quattro: {
+          shortDescription: "Suite elegante per 2 persone con letto matrimoniale e vista panoramica"
+        }
+      },
+      // Amenities translations
+      amenitiesTranslations: {
+        "Bagno privato": "Bagno privato",
+        "Bagno privato con vasca": "Bagno privato con vasca",
+        "Balcone": "Balcone",
+        "Balcone privato": "Balcone privato",
+        "Vista giardino": "Vista giardino",
+        "Vista panoramica": "Vista panoramica",
+        "WiFi gratuito": "WiFi gratuito",
+        "TV schermo piatto": "TV schermo piatto",
+        "Aria condizionata": "Aria condizionata",
+        "Servizio in camera": "Servizio in camera",
+        "Minibar": "Minibar"
+      },
       includedServices: {
         title: "Incluso in tutte le camere",
         qualityLinens: {
@@ -540,6 +569,35 @@ export const translations = {
       amenities: "Amenities",
       gallery: "Photo Gallery",
       backToRooms: "Back to Rooms",
+      // Individual room translations
+      roomData: {
+        uno: {
+          shortDescription: "Spacious family room with 1 double bed and 3 single beds"
+        },
+        due: {
+          shortDescription: "Elegant room for 4 people with 1 large double bed and 2 single beds"
+        },
+        tre: {
+          shortDescription: "Refined room for 3 people with 1 double bed and 1 single bed"
+        },
+        quattro: {
+          shortDescription: "Elegant suite for 2 people with double bed and panoramic view"
+        }
+      },
+      // Amenities translations
+      amenitiesTranslations: {
+        "Bagno privato": "Private Bathroom",
+        "Bagno privato con vasca": "Private Bathroom with Bathtub",
+        "Balcone": "Balcony",
+        "Balcone privato": "Private Balcony",
+        "Vista giardino": "Garden View",
+        "Vista panoramica": "Panoramic View",
+        "WiFi gratuito": "Free WiFi",
+        "TV schermo piatto": "Flat Screen TV",
+        "Aria condizionata": "Air Conditioning",
+        "Servizio in camera": "Room Service",
+        "Minibar": "Minibar"
+      },
       includedServices: {
         title: "Included in all rooms",
         qualityLinens: {

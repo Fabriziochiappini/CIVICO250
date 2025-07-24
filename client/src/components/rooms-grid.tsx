@@ -59,11 +59,13 @@ export function RoomsGrid() {
               <h3 className="text-2xl font-bold text-foreground mb-2">
                 {language === 'it' ? `Camera ${room.name}` : `Room ${room.name}`}
               </h3>
-              <p className="text-muted-foreground mb-4">{room.shortDescription}</p>
+              <p className="text-muted-foreground mb-4">
+                {t(`rooms.roomData.${room.slug}.shortDescription`) || room.shortDescription}
+              </p>
               <div className="flex flex-wrap gap-2 mb-4">
                 {room.amenities.slice(0, 3).map((amenity, index) => (
                   <Badge key={index} variant="secondary">
-                    {amenity}
+                    {t(`rooms.amenitiesTranslations.${amenity}`) || amenity}
                   </Badge>
                 ))}
               </div>
