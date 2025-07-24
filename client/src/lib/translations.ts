@@ -263,6 +263,11 @@ export const translations = {
         serviceDescription: "Buffet con servizio al tavolo, anche in terrazza",
         specialDiets: "Diete Speciali:",
         specialDietsDescription: "Opzioni senza glutine e per intolleranze alimentari"
+      },
+      features: {
+        local: "Prodotti Locali",
+        variety: "Ampia Varietà",
+        fresh: "Freschi ogni Giorno"
       }
     },
     
@@ -695,6 +700,11 @@ export const translations = {
         serviceDescription: "Self-service buffet with staff assistance",
         specialDiets: "Special diets",
         specialDietsDescription: "Vegetarian options and for food intolerances available on request"
+      },
+      features: {
+        local: "Local Products",
+        variety: "Wide Variety",
+        fresh: "Fresh Daily"
       }
     },
 
