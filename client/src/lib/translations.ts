@@ -144,21 +144,44 @@ export const translations = {
     // Contact Page
     contact: {
       title: "Contatti",
-      subtitle: "Siamo qui per aiutarvi a pianificare il vostro soggiorno perfetto",
-      getInTouch: "Contattaci",
+      subtitle: "Siamo qui per aiutarti a pianificare il tuo soggiorno perfetto",
       address: "Indirizzo",
       phone: "Telefono",
       email: "Email",
       hours: "Orari",
-      location: "Via Tiburtina Valeria, 250, 65128 Pescara PE, Italia",
-      form: {
-        name: "Nome",
-        email: "Email",
-        phone: "Telefono",
-        message: "Messaggio",
-        send: "Invia Messaggio",
-        success: "Messaggio inviato con successo!",
-        error: "Errore nell'invio del messaggio"
+      phoneAvailability: "Disponibili tutti i giorni dalle 8:00 alle 22:00",
+      emailResponse: "Ti risponderemo entro 24 ore",
+      reception: "Reception:",
+      checkin: "Check-in:",
+      checkout: "Check-out:",
+      howToReachUs: "Come Raggiungerci",
+      howToGetHere: "Come Arrivare",
+      howToGetHereSubtitle: "Pescara è facilmente raggiungibile con tutti i mezzi di trasporto",
+      transportation: {
+        byPlane: {
+          title: "In Aereo",
+          airport: "Aeroporto di Pescara",
+          distance: "Distanza: 2 km dal B&B",
+          time: "Tempo: 5 minuti in bus",
+          shuttle: "Navetta disponibile",
+          taxi: "Taxi sempre disponibili"
+        },
+        byTrain: {
+          title: "In Treno",
+          station: "Stazione Pescara Centrale",
+          distance: "Distanza: 2 km dal B&B",
+          time: "Tempo: 5 minuti in auto",
+          exit: "In auto: uscita Pescara Ovest",
+          connections: "Collegamenti con tutta Italia"
+        },
+        byCar: {
+          title: "In Auto",
+          highway: "Autostrada A14",
+          exit: "Uscita: Pescara Ovest",
+          time: "Tempo: 10 minuti dal casello",
+          parking: "Parcheggio pubblico gratuito nelle immediate vicinanze",
+          access: "Facile accesso al B&B"
+        }
       }
     },
     
