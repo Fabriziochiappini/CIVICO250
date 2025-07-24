@@ -73,6 +73,15 @@ function MainRouter() {
       <Route path="/quote" component={Quote} />
       <Route path="/breakfast" component={Breakfast} />
       <Route path="/reviews" component={Recensione} />
+      {/* German routes */}
+      <Route path="/zimmer" component={Rooms} />
+      <Route path="/zimmer/:slug" component={RoomDetails} />
+      <Route path="/uber-uns" component={About} />
+      <Route path="/kontakt" component={Contact} />
+      <Route path="/preise" component={Pricing} />
+      <Route path="/angebot" component={Quote} />
+      <Route path="/fruhstuck" component={Breakfast} />
+      <Route path="/bewertungen" component={Recensione} />
       {/* Common routes */}
       <Route path="/admin" component={Admin} />
       <Route path="/privacy" component={Privacy} />

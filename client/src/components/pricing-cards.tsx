@@ -10,7 +10,7 @@ export function PricingCards() {
 
   const formatPrice = (roomSlug: string, season: string) => {
     const price = pricingMap[`${roomSlug}-${season}`];
-    const suffix = language === 'it' ? '/notte' : '/night';
+    const suffix = language === 'de' ? '/Nacht' : language === 'it' ? '/notte' : '/night';
     return price ? `${price}${suffix}` : `€--${suffix}`;
   };
 
@@ -28,19 +28,19 @@ export function PricingCards() {
         <CardContent>
           <div className="space-y-4 mb-8">
             <div className="flex justify-between items-center">
-              <span>{language === 'it' ? 'Camera Uno' : 'Room One'}</span>
+              <span>{language === 'de' ? 'Zimmer Uno' : language === 'it' ? 'Camera Uno' : 'Room One'}</span>
               <span className="font-bold">{formatPrice("uno", "high")}</span>
             </div>
             <div className="flex justify-between items-center">
-              <span>{language === 'it' ? 'Camera Due' : 'Room Two'}</span>
+              <span>{language === 'de' ? 'Zimmer Due' : language === 'it' ? 'Camera Due' : 'Room Two'}</span>
               <span className="font-bold">{formatPrice("due", "high")}</span>
             </div>
             <div className="flex justify-between items-center">
-              <span>{language === 'it' ? 'Camera Tre' : 'Room Three'}</span>
+              <span>{language === 'de' ? 'Zimmer Tre' : language === 'it' ? 'Camera Tre' : 'Room Three'}</span>
               <span className="font-bold">{formatPrice("tre", "high")}</span>
             </div>
             <div className="flex justify-between items-center">
-              <span>{language === 'it' ? 'Camera Quattro' : 'Room Four'}</span>
+              <span>{language === 'de' ? 'Zimmer Quattro' : language === 'it' ? 'Camera Quattro' : 'Room Four'}</span>
               <span className="font-bold">{formatPrice("quattro", "high")}</span>
             </div>
           </div>
@@ -71,19 +71,19 @@ export function PricingCards() {
         <CardContent>
           <div className="space-y-4 mb-8">
             <div className="flex justify-between items-center">
-              <span>{language === 'it' ? 'Camera Uno' : 'Room One'}</span>
+              <span>{language === 'de' ? 'Zimmer Uno' : language === 'it' ? 'Camera Uno' : 'Room One'}</span>
               <span className="font-bold text-primary">{formatPrice("uno", "low")}</span>
             </div>
             <div className="flex justify-between items-center">
-              <span>{language === 'it' ? 'Camera Due' : 'Room Two'}</span>
+              <span>{language === 'de' ? 'Zimmer Due' : language === 'it' ? 'Camera Due' : 'Room Two'}</span>
               <span className="font-bold text-primary">{formatPrice("due", "low")}</span>
             </div>
             <div className="flex justify-between items-center">
-              <span>{language === 'it' ? 'Camera Tre' : 'Room Three'}</span>
+              <span>{language === 'de' ? 'Zimmer Tre' : language === 'it' ? 'Camera Tre' : 'Room Three'}</span>
               <span className="font-bold text-primary">{formatPrice("tre", "low")}</span>
             </div>
             <div className="flex justify-between items-center">
-              <span>{language === 'it' ? 'Camera Quattro' : 'Room Four'}</span>
+              <span>{language === 'de' ? 'Zimmer Quattro' : language === 'it' ? 'Camera Quattro' : 'Room Four'}</span>
               <span className="font-bold text-primary">{formatPrice("quattro", "low")}</span>
             </div>
           </div>

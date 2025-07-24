@@ -12,6 +12,8 @@ interface Room {
   name: string;
   slug: string;
   shortDescription: string;
+  shortDescriptionEn?: string;
+  shortDescriptionDe?: string;
   maxGuests: number;
   amenities: string[];
   images: string[];
@@ -50,17 +52,24 @@ export function RoomsGrid() {
           <div className="overflow-hidden">
             <img 
               src={room.images[0]} 
-              alt={language === 'it' ? `Camera ${room.name}` : `Room ${room.name}`}
+              alt={language === 'de' ? `Zimmer ${room.name}` : 
+                   language === 'it' ? `Camera ${room.name}` : 
+                   `Room ${room.name}`}
               className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-200 filter saturate-110 brightness-105"
             />
           </div>
           <CardContent className="p-6 flex flex-col justify-between h-full">
             <div>
               <h3 className="text-2xl font-bold text-foreground mb-2">
-                {language === 'it' ? `Camera ${room.name}` : `Room ${room.name}`}
+                {language === 'de' ? `Zimmer ${room.name}` : 
+                 language === 'it' ? `Camera ${room.name}` : 
+                 `Room ${room.name}`}
               </h3>
               <p className="text-muted-foreground mb-4">
-                {t(`rooms.roomData.${room.slug}.shortDescription`) || room.shortDescription}
+                {language === 'de' && room.shortDescriptionDe ? room.shortDescriptionDe : 
+                 language === 'en' && room.shortDescriptionEn ? room.shortDescriptionEn : 
+                 language === 'it' ? room.shortDescription : 
+                 t(`rooms.roomData.${room.slug}.shortDescription`) || room.shortDescription}
               </p>
               <div className="flex flex-wrap gap-2 mb-4">
                 {room.amenities.slice(0, 3).map((amenity, index) => (

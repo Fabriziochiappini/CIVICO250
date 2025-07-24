@@ -1067,6 +1067,473 @@ export const translations = {
       visits: "Visits",
       totalVisits: "Total Visits"
     }
+  },
+
+  de: {
+    // Navigation
+    nav: {
+      home: "Startseite",
+      rooms: "Zimmer", 
+      pricing: "Preise",
+      breakfast: "Frühstück",
+      reviews: "Bewertungen",
+      about: "Über uns",
+      contact: "Kontakt",
+      quote: "Angebot"
+    },
+    
+    // Hero Section
+    hero: {
+      title: "Willkommen im B&B Civico 250",
+      subtitle: "Ihr perfekter Zufluchtsort im Herzen von Pescara",
+      description: "Entdecken Sie authentische Gastfreundschaft in unserem gemütlichen Bed & Breakfast, strategisch gelegen, um die Wunder von Pescara und den Abruzzen zu erkunden.",
+      bookNow: "Jetzt buchen",
+      viewRooms: "Zimmer ansehen"
+    },
+    
+    // Intro Section
+    intro: {
+      title: "Ihr Zuhause fernab von Zuhause",
+      description: "Im B&B Civico 250 bieten wir Ihnen ein einzigartiges Erlebnis, das modernen Komfort mit traditioneller abruzzesischer Gastfreundschaft verbindet. Unsere Zimmer sind so gestaltet, dass sie Ihnen einen unvergesslichen Aufenthalt garantieren.",
+      features: {
+        location: {
+          title: "Strategische Lage",
+          description: "Nur wenige Schritte vom Zentrum von Pescara und den wichtigsten Sehenswürdigkeiten entfernt"
+        },
+        comfort: {
+          title: "Moderner Komfort", 
+          description: "Klimatisierte Zimmer mit kostenlosem WLAN und allen notwendigen Dienstleistungen"
+        },
+        breakfast: {
+          title: "Authentisches Frühstück",
+          description: "Beginnen Sie den Tag mit den authentischen Geschmäckern der abruzzesischen Tradition"
+        }
+      }
+    },
+
+    // Rooms Section
+    rooms: {
+      title: "Unsere Zimmer",
+      subtitle: "Vier einzigartige Zimmer, jedes mit eigenem Charakter und modernem Komfort",
+      heroSubtitle: "Vier einzigartige Zimmer, jedes sorgfältig gestaltet, um Komfort und Stil zu bieten",
+      viewDetails: "Mehr erfahren",
+      bookNow: "Jetzt buchen",
+      maxGuests: "Bis zu {count} Gäste",
+      amenities: "Ausstattung",
+      gallery: "Fotogalerie",
+      imageGallery: {
+        clickToEnlarge: "Zum Vergrößern klicken",
+        viewAllPhotos: "Alle {count} Fotos ansehen",
+        mainImage: "Hauptbild",
+        imageCounter: "Bild {current} von {total}"
+      },
+      backToRooms: "Zurück zu den Zimmern",
+      details: {
+        roomNotFound: "Zimmer nicht gefunden",
+        backToRooms: "Zurück zu den Zimmern",
+        priceRange: "Preisbereich",
+        pricePerNight: "Preise pro Nacht",
+        highSeason: "Hochsaison",
+        lowSeason: "Nebensaison",
+        perNight: "pro Nacht",
+        description: "Beschreibung",
+        comfortServices: "Komfort & Services",
+        requestQuote: "Angebot für dieses Zimmer anfordern",
+        contactForInfo: "Kontaktieren Sie uns für Informationen",
+        nearbyServices: "Services in der Nähe",
+        additionalServices: "Zusätzliche Services",
+        airport: "Flughafen",
+        station: "Bahnhof und Stadtzentrum",
+        beach: "Strand",
+        freeShuttle: "Kostenloser Shuttle",
+        shuttleDescription: "Kostenloser Shuttle-Service auf Anfrage",
+        shuttleService: "Flughafen-/Bahnhof-Shuttle-Service",
+        cribService: "Babybett verfügbar",
+        laundryService: "Wäscheservice",
+        tourInfo: "Personalisierte Touristeninformationen",
+        breakfastIncluded: "Italienisches Frühstück inklusive",
+        roomCleaning: "Tägliche Zimmerreinigung",
+        bikeRental: "Fahrradverleih",
+        touristInfo: "Touristeninformationen",
+        luggageStorage: "Gepäckaufbewahrung",
+        bookThisRoom: "Dieses Zimmer buchen",
+        choosePreferredWay: "Wählen Sie Ihre bevorzugte Buchungsart"
+      },
+      // Individual room translations
+      roomData: {
+        uno: {
+          shortDescription: "Geräumiges Familienzimmer mit 1 Doppelbett und 3 Einzelbetten"
+        },
+        due: {
+          shortDescription: "Elegantes Zimmer für 4 Personen mit 1 großen Doppelbett und 2 Einzelbetten"
+        },
+        tre: {
+          shortDescription: "Raffiniertes Zimmer für 3 Personen mit 1 Doppelbett und 1 Einzelbett"
+        },
+        quattro: {
+          shortDescription: "Elegante Suite für 2 Personen mit Doppelbett und Panoramablick"
+        }
+      },
+      // Amenities translations
+      amenitiesTranslations: {
+        "Bagno privato": "Privates Badezimmer",
+        "Bagno privato con vasca": "Privates Badezimmer mit Badewanne",
+        "Balcone": "Balkon",
+        "Balcone privato": "Privater Balkon",
+        "Vista giardino": "Gartenblick",
+        "Vista panoramica": "Panoramablick",
+        "WiFi gratuito": "Kostenloses WLAN",
+        "TV schermo piatto": "Flachbildfernseher",
+        "Aria condizionata": "Klimaanlage",
+        "Servizio in camera": "Zimmerservice",
+        "Minibar": "Minibar"
+      },
+      includedServices: {
+        title: "In allen Zimmern enthalten",
+        qualityLinens: {
+          title: "Hochwertige Bettwäsche",
+          description: "Premium-Laken und Handtücher"
+        },
+        streaming: {
+          title: "TV mit Streaming",
+          description: "Streaming-Dienste inbegriffen"
+        },
+        airConditioning: {
+          title: "Klimaanlage",
+          description: "Individuelle Klimaregelung"
+        },
+        wifi: {
+          title: "Kostenloses WLAN",
+          description: "Schnelle Verbindung im gesamten Gebäude"
+        }
+      }
+    },
+
+    // Breakfast Page
+    breakfast: {
+      title: "Reichhaltiges und authentisches Frühstück",
+      subtitle: "Reichhaltiges und authentisches Frühstück mit Qualitätsprodukten",
+      gallery: {
+        title: "Frühstücks-Fotogalerie",
+        clickToEnlarge: "Zum Vergrößern klicken"
+      },
+      imageAlts: {
+        mainBreakfast: "B&B Civico 250 Frühstück",
+        freshProducts: "Frische Frühstücksprodukte",
+        localProducts: "Lokale Produkte",
+        traditionalFlavors: "Traditionelle Geschmäcker"
+      },
+      features: {
+        local: "Lokale Produkte aus den Abruzzen für authentische Geschmäcker",
+        variety: "Große Auswahl an süßen und herzhaften Optionen für jeden Geschmack",
+        fresh: "Täglich frisch zubereitete Produkte für höchste Qualität"
+      },
+      description: "Beginnen Sie Ihren Tag mit einem reichhaltigen Frühstück mit frischen lokalen Produkten. Unser Frühstück umfasst eine Auswahl an hausgemachten Köstlichkeiten, frisches Obst der Saison, lokale Aufschnitte und Käse sowie heiße und kalte Getränke. Auf Anfrage bereiten wir auch glutenfreie Optionen zu."
+    },
+
+    // Pricing Page
+    pricing: {
+      title: "Zimmerpreise",
+      subtitle: "Transparente Preise für jeden Bedarf, mit Saisonvariationen für das beste Preis-Leistungs-Verhältnis",
+      seasonalPricing: "Saisonale Preise",
+      perNight: "pro Nacht",
+      highSeason: "Hochsaison (Juni - September)",
+      lowSeason: "Nebensaison (Oktober - Mai)",
+      bookRoom: "Zimmer buchen",
+      requestQuote: "Angebot anfordern",
+      priceNote: "Alle angegebenen Preise sind pro Nacht und beinhalten Frühstück und alle Steuern",
+      seasonNote: "Die Preise können je nach Verfügbarkeit und besonderen Ereignissen variieren. Kontaktieren Sie uns für personalisierte Angebote.",
+      additionalServices: {
+        title: "Zusätzliche Services",
+        subtitle: "Maßgeschneiderte Services für Ihren perfekten Aufenthalt",
+        airport: {
+          title: "🚗 Flughafen-Shuttle",
+          description: "Transfer vom/zum Flughafen Pescara"
+        },
+        crib: {
+          title: "👶 Babybett",
+          description: "Sicheres und komfortables Babybett"
+        },
+        extraBreakfast: {
+          title: "☕ Extra Frühstück",
+          description: "Zusätzliches Frühstück für Begleitpersonen"
+        },
+        laundry: {
+          title: "👔 Wäscheservice",
+          description: "Waschen und Bügeln Ihrer Kleidung"
+        },
+        bikeRental: {
+          title: "🚴 Fahrradverleih",
+          description: "Erkunden Sie Pescara mit dem Fahrrad"
+        },
+        packedLunch: {
+          title: "🧺 Lunchpaket",
+          description: "Mittagessen für Ihre Ausflüge zubereitet"
+        },
+        luggageStorage: {
+          title: "🧳 Gepäckaufbewahrung",
+          description: "Gepäckaufbewahrung vor dem Check-in oder nach dem Check-out"
+        }
+      }
+    },
+
+    // About Page
+    about: {
+      title: "Über uns",
+      subtitle: "Die Geschichte unserer Familie und die Leidenschaft für italienische Gastfreundschaft",
+      story: {
+        title: "Civico 250 - Unsere Geschichte",
+        paragraph1: "Unser familiengeführtes B&B entstand aus Catias Leidenschaft für Gastfreundschaft und Liebe zu Pescara. In einem privaten Gebäude in der Via Tiburtina Valeria 250 gelegen, wurde unser B&B bis ins kleinste Detail entworfen und gepflegt.",
+        paragraph2: "Ultramoderne und leicht zugängliche Struktur mit 4 geräumigen und sauberen Zimmern, alle mit eigenem Bad, Flachbildfernseher mit inkludiertem Streaming-Service und kostenloser WLAN-Verbindung. Das Frühstück kann auch auf der Terrasse serviert werden.",
+        paragraph3: "Unsere strategische Lage ermöglicht es uns, in der Nähe des Flughafens, der wichtigsten Bahnhöfe und des Zivilkrankenhauses zu sein. In der Nähe finden Sie Apotheke, Autoverleih, Fahrrad- und Rollerverleih."
+      },
+      taxiService: {
+        label: "Taxi-Service:",
+        description: "Für Ihre Transfers stehen Taxis immer zur Verfügung unter"
+      },
+      achievements: {
+        rating: "Bewertung 9,6/10",
+        familyManaged: "Familiengeführt"
+      },
+      statistics: {
+        averageRating: "Durchschnittsbewertung",
+        reviews: "Bewertungen",
+        roomsWithBathroom: "Zimmer mit eigenem Bad",
+        fromStation: "Vom Bahnhof"
+      },
+      values: {
+        title: "Unsere Werte",
+        authenticHospitality: {
+          title: "Authentische Gastfreundschaft",
+          description: "Wir glauben, dass jeder Gast Teil unserer Familie ist. Wir heißen Sie mit Wärme und Hingabe willkommen und teilen mit Ihnen die Schönheit unseres Landes."
+        },
+        qualityAndComfort: {
+          title: "Qualität und Komfort",
+          description: "Wir halten die höchsten Standards in jedem Detail aufrecht, von der Einrichtung bis zur Sauberkeit, um Ihnen einen unvergesslichen Aufenthalt zu garantieren."
+        }
+      },
+      imageAlts: {
+        bridgeOfTheSea: "Meerbrücke Pescara",
+        pescaraPort: "Hafen von Pescara",
+        cascellasShip: "Cascellas Schiff",
+        abruzzeseArrosticini: "Abruzzesische Arrosticini"
+      }
+    },
+
+    // Location Section
+    location: {
+      title: "Unsere Lage",
+      subtitle: "Im Herzen von Pescara, nahe den wichtigsten Attraktionen und der wunderschönen Adria",
+      strategic: "Strategische Position",
+      description: "Civico 250 befindet sich in der Via Tiburtina Valeria, in günstiger Lage, um sowohl das Stadtzentrum als auch den Flughafen zu erreichen. In unmittelbarer Nähe finden Sie Apotheke, Autoverleih, Fahrrad- und Rollerverleih, Tabakgeschäft, Kosmetikerin und Bar.",
+      distances: {
+        airport: "Flughafen: 2 km - 5 Minuten",
+        center: "Stadtzentrum: 1,5 km - 10 Minuten zu Fuß",
+        sea: "Meer: 1 km - 8 Minuten zu Fuß",
+        station: "Bahnhof: 2,5 km - 15 Minuten"
+      }
+    },
+
+    // About Preview
+    aboutPreview: {
+      title: "Warum Civico 250 wählen",
+      rating: "Außergewöhnliche Bewertung",
+      reviews: "Positive Bewertungen",
+      scoreLabel: "Bewertung 9,6/10",
+      familyManaged: "Familiengeführt",
+      breakfastQuality: "Qualitätsfrühstück",
+      breakfastTypes: "Italienisch, glutenfrei, Buffet"
+    },
+
+    // Services Section
+    services: {
+      title: "Unsere Services",
+      subtitle: "Alles was Sie für einen perfekten Aufenthalt im Herzen von Pescara benötigen",
+      shuttle: {
+        title: "Shuttle-Service",
+        description: "Flughafen- und Bahnhofstransfers"
+      },
+      breakfast: {
+        title: "Frühstück inklusive",
+        description: "Frische lokale Produkte jeden Morgen"
+      },
+      parking: {
+        title: "Kostenlose Parkplätze",
+        description: "Reservierter Parkplatz für jedes Zimmer"
+      },
+      wifi: {
+        title: "Kostenloses WLAN",
+        description: "Hochgeschwindigkeits-Internetverbindung"
+      }
+    },
+
+    // Reviews Page
+    reviews: {
+      title: "Was unsere Gäste sagen",
+      subtitle: "Echte Bewertungen von Gästen, die bei uns übernachtet haben",
+      noReviews: "Noch keine Bewertungen verfügbar.",
+      rating: "Bewertung",
+      outOf5: "von 5",
+      verified: "Verifiziert",
+      writeReview: "Bewertung schreiben",
+      form: {
+        title: "Teilen Sie Ihre Erfahrung",
+        subtitle: "Ihre Bewertung hilft anderen Reisenden und uns, uns zu verbessern",
+        name: "Vollständiger Name",
+        email: "E-Mail-Adresse",
+        rating: "Bewertung",
+        reviewTitle: "Titel der Bewertung",
+        reviewText: "Ihre Bewertung",
+        submit: "Bewertung senden",
+        success: "Vielen Dank für Ihre Bewertung! Sie wird nach der Überprüfung veröffentlicht.",
+        selectRating: "Wählen Sie eine Bewertung",
+        namePlaceholder: "Geben Sie Ihren vollständigen Namen ein",
+        emailPlaceholder: "Geben Sie Ihre E-Mail-Adresse ein",
+        titlePlaceholder: "Z.B. 'Großartige Erfahrung!'",
+        textPlaceholder: "Teilen Sie Ihre Erfahrung mit anderen Reisenden..."
+      }
+    },
+
+    // Contact Page
+    contact: {
+      title: "Kontaktieren Sie uns",
+      subtitle: "Wir sind hier, um alle Ihre Fragen zu beantworten und Ihnen bei der Planung Ihres perfekten Aufenthalts zu helfen",
+      contactInfo: {
+        title: "Kontaktinformationen",
+        address: "Via Tiburtina Valeria 250, 65128 Pescara, Italien",
+        phone: "Telefon",
+        email: "E-Mail",
+        businessHours: "Öffnungszeiten"
+      },
+      businessHours: {
+        checkin: "Check-in: 15:00 - 20:00",
+        checkout: "Check-out: 08:00 - 11:00",
+        contact: "Kontakt: 08:00 - 22:00"
+      },
+      form: {
+        title: "Senden Sie uns eine Nachricht",
+        name: "Name",
+        email: "E-Mail",
+        subject: "Betreff",
+        message: "Nachricht",
+        send: "Nachricht senden",
+        success: "Nachricht erfolgreich gesendet!",
+        error: "Fehler beim Senden der Nachricht. Versuchen Sie es erneut."
+      },
+      howToReach: {
+        title: "Wie Sie uns erreichen",
+        fromAirport: {
+          title: "Vom Flughafen",
+          description: "Nur 2 km entfernt, 5 Minuten mit dem Auto oder Taxi"
+        },
+        fromStation: {
+          title: "Vom Bahnhof",
+          description: "2,5 km entfernt, 15 Minuten mit öffentlichen Verkehrsmitteln"
+        },
+        fromCenter: {
+          title: "Vom Zentrum",
+          description: "1,5 km entfernt, 10 Minuten zu Fuß oder 5 Minuten mit dem Auto"
+        }
+      }
+    },
+
+    // Quote Page  
+    quote: {
+      title: "Angebot anfordern",
+      subtitle: "Füllen Sie das Formular aus, um ein personalisiertes Angebot für Ihren Aufenthalt zu erhalten",
+      form: {
+        personalInfo: "Persönliche Informationen",
+        firstName: "Vorname",
+        lastName: "Nachname", 
+        email: "E-Mail",
+        phone: "Telefon (optional)",
+        stayDetails: "Aufenthaltsdetails",
+        checkIn: "Check-in",
+        checkOut: "Check-out",
+        guests: "Anzahl der Gäste",
+        preferredRoom: "Bevorzugtes Zimmer (optional)",
+        selectRoom: "Zimmer auswählen",
+        specialRequests: "Besondere Wünsche (optional)",
+        additionalServices: "Zusätzliche Services",
+        services: {
+          shuttle: "Flughafen-Shuttle",
+          crib: "Babybett",
+          laundry: "Wäscheservice",
+          bikes: "Fahrradverleih"
+        },
+        submit: "Angebot anfordern",
+        success: "Anfrage erfolgreich gesendet! Wir werden Ihnen so schnell wie möglich antworten.",
+        error: "Fehler beim Senden der Anfrage. Versuchen Sie es erneut."
+      }
+    },
+
+    // Footer
+    footer: {
+      quickLinks: "Schnelle Links",
+      contactInfo: "Kontaktinformationen", 
+      followUs: "Folgen Sie uns",
+      address: "Via Tiburtina Valeria 250, 65128 Pescara, Italien",
+      allRightsReserved: "Alle Rechte vorbehalten",
+      privacyPolicy: "Datenschutzrichtlinie",
+      termsOfService: "Nutzungsbedingungen"
+    },
+
+    // Privacy Policy
+    privacy: {
+      title: "Datenschutzrichtlinie",
+      lastUpdated: "Zuletzt aktualisiert: {date}",
+      introduction: "Diese Datenschutzrichtlinie beschreibt, wie wir Ihre Informationen sammeln, verwenden und schützen, wenn Sie unsere Website nutzen.",
+      dataCollection: {
+        title: "Datensammlung",
+        content: "Wir sammeln nur die für die Buchung und den Service notwendigen Informationen."
+      },
+      dataUse: {
+        title: "Datenverwendung", 
+        content: "Ihre Daten werden ausschließlich zur Verwaltung Ihrer Buchung und zur Bereitstellung unserer Services verwendet."
+      },
+      dataProtection: {
+        title: "Datenschutz",
+        content: "Wir implementieren angemessene Sicherheitsmaßnahmen zum Schutz Ihrer persönlichen Informationen."
+      }
+    },
+
+    // Common
+    common: {
+      loading: "Laden...",
+      error: "Fehler",
+      success: "Erfolgreich",
+      cancel: "Abbrechen",
+      confirm: "Bestätigen",
+      save: "Speichern",
+      edit: "Bearbeiten",
+      delete: "Löschen",
+      viewMore: "Mehr anzeigen",
+      viewLess: "Weniger anzeigen",
+      backToTop: "Nach oben",
+      search: "Suchen",
+      filter: "Filtern",
+      sort: "Sortieren",
+      close: "Schließen",
+      open: "Öffnen",
+      next: "Weiter",
+      previous: "Zurück",
+      yes: "Ja",
+      no: "Nein"
+    },
+
+    // Language switcher
+    language: {
+      switchTo: "Sprache wechseln zu",
+      italian: "Italienisch",
+      english: "Englisch", 
+      german: "Deutsch"
+    },
+
+    // Visit counter
+    visitCounter: {
+      visits: "Besuche",
+      uniqueVisits: "Eindeutige Besuche"
+    }
   }
 };
 

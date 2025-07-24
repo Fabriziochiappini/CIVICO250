@@ -16,6 +16,10 @@ interface Room {
   slug: string;
   description: string;
   descriptionEn?: string;
+  descriptionDe?: string;
+  shortDescription: string;
+  shortDescriptionEn?: string;
+  shortDescriptionDe?: string;
   maxGuests: number;
   amenities: string[];
   images: string[];
@@ -26,7 +30,8 @@ interface Room {
 export default function RoomDetails() {
   const [, paramsIt] = useRoute("/camere/:slug");
   const [, paramsEn] = useRoute("/rooms/:slug");
-  const slug = paramsIt?.slug || paramsEn?.slug;
+  const [, paramsDe] = useRoute("/zimmer/:slug");
+  const slug = paramsIt?.slug || paramsEn?.slug || paramsDe?.slug;
   const pricingMap = usePricingMap();
   const { t, language } = useLanguage();
 
@@ -60,7 +65,7 @@ export default function RoomDetails() {
       <div className="min-h-screen bg-background flex items-center justify-center">
         <div className="text-center">
           <h1 className="text-3xl font-bold text-foreground mb-4">{t('rooms.details.roomNotFound')}</h1>
-          <Link href={language === 'it' ? "/camere" : "/rooms"}>
+          <Link href={language === 'de' ? "/zimmer" : language === 'it' ? "/camere" : "/rooms"}>
             <Button>{t('rooms.details.backToRooms')}</Button>
           </Link>
         </div>
@@ -75,7 +80,7 @@ export default function RoomDetails() {
     <div className="min-h-screen bg-background">
       {/* Back Button */}
       <div className="max-w-7xl mx-auto container-padding py-8">
-        <Link href={language === 'it' ? "/camere" : "/rooms"}>
+        <Link href={language === 'de' ? "/zimmer" : language === 'it' ? "/camere" : "/rooms"}>
           <Button variant="ghost" size="sm">
             <ArrowLeft size={16} className="mr-2" />
             {t('rooms.details.backToRooms')}
@@ -94,7 +99,9 @@ export default function RoomDetails() {
           {/* Room Info */}
           <div>
             <h1 className="text-4xl font-bold text-foreground mb-4">
-              {language === 'it' ? `Camera ${room.name}` : `Room ${room.name}`}
+              {language === 'de' ? `Zimmer ${room.name}` : 
+               language === 'it' ? `Camera ${room.name}` : 
+               `Room ${room.name}`}
             </h1>
             <div className="flex items-center mb-6">
               <Users size={20} className="mr-2 text-muted-foreground" />
@@ -104,7 +111,9 @@ export default function RoomDetails() {
             </div>
             
             <p className="text-lg text-muted-foreground mb-8 leading-relaxed">
-              {language === 'it' ? room.description : (room.descriptionEn || room.description)}
+              {language === 'de' && room.descriptionDe ? room.descriptionDe : 
+               language === 'en' && room.descriptionEn ? room.descriptionEn : 
+               room.description}
             </p>
 
             {/* Pricing */}
