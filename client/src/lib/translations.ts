@@ -195,6 +195,45 @@ export const translations = {
       }
     },
     
+    // Breakfast Section
+    breakfast: {
+      title: "La Nostra Colazione",
+      subtitle: "Inizia la giornata con i sapori autentici dell'Abruzzo. La nostra colazione ti conquisterà con prodotti locali, dolci fatti in casa e specialità regionali.",
+      gallery: {
+        title: "Galleria Colazione",
+        clickToEnlarge: "Clicca per ingrandire"
+      },
+      imageAlts: {
+        mainBreakfast: "Colazione principale del B&B Civico 250",
+        freshProducts: "Prodotti freschi per la colazione",
+        buffet: "Buffet della colazione",
+        preparedTable: "Tavolo preparato per la colazione",
+        freshSweets: "Dolci freschi fatti in casa",
+        coffeeAndCroissants: "Caffè e cornetti",
+        freshFruit: "Frutta fresca di stagione",
+        homemadeJams: "Marmellate fatte in casa",
+        breadAndBaked: "Pane e prodotti da forno",
+        juicesAndDrinks: "Succhi e bevande",
+        breakfastRoom: "Sala colazione",
+        breakfastDetails: "Dettagli della colazione"
+      },
+      whatWeOffer: {
+        title: "Cosa Offriamo",
+        qualityProducts: "Prodotti di qualità, locali e freschi ogni giorno",
+        sweetAndSavory: "Opzioni dolci e salate per tutti i gusti",
+        freshAndDriedFruit: "Frutta fresca e secca, yogurt e cereali"
+      },
+      schedule: {
+        title: "Orari e Servizio",
+        breakfastTime: "Orario Colazione:",
+        timeRange: "Dalle 7:30 alle 10:30",
+        service: "Servizio:",
+        serviceDescription: "Buffet con servizio al tavolo, anche in terrazza",
+        specialDiets: "Diete Speciali:",
+        specialDietsDescription: "Opzioni senza glutine e per intolleranze alimentari"
+      }
+    },
+    
     // Services Section
     services: {
       title: "I Nostri Servizi",
@@ -361,20 +400,6 @@ export const translations = {
       },
       success: "Richiesta inviata con successo! Vi contatteremo presto.",
       error: "Errore nell'invio della richiesta"
-    },
-    
-    // Breakfast Page
-    breakfast: {
-      title: "La Nostra Colazione",
-      subtitle: "Iniziate la giornata con i sapori autentici dell'Abruzzo",
-      description: "La nostra colazione è un viaggio tra i sapori della tradizione abruzzese. Prodotti locali, freschi e genuini per iniziare al meglio la vostra giornata a Pescara.",
-      features: {
-        local: "Prodotti Locali",
-        fresh: "Freschi ogni Giorno",
-        traditional: "Ricette Tradizionali",
-        variety: "Ampia Varietà"
-      },
-      gallery: "Galleria Colazioni"
     },
     
     // Reviews Page
