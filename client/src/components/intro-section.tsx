@@ -1,19 +1,40 @@
+import { useLanguage } from "@/contexts/LanguageContext";
+
 export function IntroSection() {
+  const { t } = useLanguage();
+  
   return (
     <section className="py-16 bg-white">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
-          Chi siamo
+          {t('intro.title')}
         </h2>
         <p className="text-lg text-gray-600 leading-relaxed mb-8">
-          Il B&B Civico 250 è situato nel cuore di Pescara, a pochi passi dal mare Adriatico. 
-          La nostra missione è offrire un'esperienza di soggiorno autentica e confortevole, 
-          dove l'ospitalità abruzzese si unisce al comfort moderno.
+          {t('intro.description')}
         </p>
-        <p className="text-lg text-gray-600 leading-relaxed">
-          Crediamo nell'importanza dell'accoglienza genuina e nell'attenzione ai dettagli, 
-          per rendere il vostro soggiorno a Pescara un'esperienza indimenticabile.
-        </p>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12">
+          <div className="text-center">
+            <div className="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-4">
+              <span className="text-white text-2xl">📍</span>
+            </div>
+            <h3 className="text-xl font-semibold mb-2">{t('intro.features.location.title')}</h3>
+            <p className="text-gray-600">{t('intro.features.location.description')}</p>
+          </div>
+          <div className="text-center">
+            <div className="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-4">
+              <span className="text-white text-2xl">🛏️</span>
+            </div>
+            <h3 className="text-xl font-semibold mb-2">{t('intro.features.comfort.title')}</h3>
+            <p className="text-gray-600">{t('intro.features.comfort.description')}</p>
+          </div>
+          <div className="text-center">
+            <div className="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-4">
+              <span className="text-white text-2xl">🥐</span>
+            </div>
+            <h3 className="text-xl font-semibold mb-2">{t('intro.features.breakfast.title')}</h3>
+            <p className="text-gray-600">{t('intro.features.breakfast.description')}</p>
+          </div>
+        </div>
       </div>
     </section>
   );

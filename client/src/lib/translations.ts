@@ -1,0 +1,570 @@
+export const translations = {
+  it: {
+    // Navigation
+    nav: {
+      home: "Home",
+      rooms: "Camere",
+      pricing: "Tariffe",
+      breakfast: "Colazione",
+      reviews: "Recensioni",
+      about: "Chi Siamo",
+      contact: "Contatti",
+      quote: "Preventivo"
+    },
+    
+    // Hero Section
+    hero: {
+      title: "Benvenuti al B&B Civico 250",
+      subtitle: "Il vostro rifugio perfetto nel cuore di Pescara",
+      description: "Scoprite l'ospitalità autentica nel nostro accogliente bed & breakfast, situato in posizione strategica per esplorare le meraviglie di Pescara e dell'Abruzzo.",
+      bookNow: "Prenota Ora",
+      viewRooms: "Vedi Camere"
+    },
+    
+    // Intro Section
+    intro: {
+      title: "La Vostra Casa Lontano da Casa",
+      description: "Al B&B Civico 250, vi offriamo un'esperienza unica che combina il comfort moderno con l'ospitalità tradizionale abruzzese. Le nostre camere sono progettate per garantirvi un soggiorno indimenticabile.",
+      features: {
+        location: {
+          title: "Posizione Strategica",
+          description: "A pochi passi dal centro di Pescara e dalle principali attrazioni"
+        },
+        comfort: {
+          title: "Comfort Moderno",
+          description: "Camere climatizzate con WiFi gratuito e tutti i servizi necessari"
+        },
+        breakfast: {
+          title: "Colazione Genuina",
+          description: "Iniziate la giornata con i sapori autentici della tradizione abruzzese"
+        }
+      }
+    },
+    
+    // Rooms Section
+    rooms: {
+      title: "Le Nostre Camere",
+      subtitle: "Ogni camera è stata pensata per offrirvi il massimo comfort e relax",
+      viewDetails: "Vedi Dettagli",
+      bookNow: "Prenota Ora",
+      maxGuests: "Max {count} ospiti",
+      amenities: "Servizi",
+      gallery: "Galleria Foto",
+      backToRooms: "Torna alle Camere"
+    },
+    
+    // Pricing Section
+    pricing: {
+      title: "Le Nostre Tariffe",
+      subtitle: "Prezzi trasparenti per ogni stagione",
+      highSeason: "Alta Stagione",
+      lowSeason: "Bassa Stagione",
+      perNight: "a notte",
+      includes: "Include",
+      breakfast: "Colazione inclusa",
+      wifi: "WiFi gratuito",
+      parking: "Parcheggio",
+      cleaning: "Pulizie giornaliere"
+    },
+    
+    // Services Section
+    services: {
+      title: "I Nostri Servizi",
+      shuttle: {
+        title: "Servizio Navetta",
+        description: "Transfer da/per aeroporto e stazione"
+      },
+      breakfast: {
+        title: "Colazione Inclusa",
+        description: "Prodotti locali e freschi ogni mattina"
+      },
+      parking: {
+        title: "Parcheggio Gratuito",
+        description: "Posto auto riservato per ogni camera"
+      },
+      wifi: {
+        title: "WiFi Gratuito",
+        description: "Connessione internet ad alta velocità"
+      },
+      cleaning: {
+        title: "Pulizie Giornaliere",
+        description: "Servizio di pulizia e cambio biancheria"
+      },
+      concierge: {
+        title: "Servizio Concierge",
+        description: "Consigli e prenotazioni per escursioni locali"
+      }
+    },
+    
+    // Testimonials
+    testimonials: {
+      title: "Cosa Dicono i Nostri Ospiti",
+      subtitle: "Le recensioni dei nostri clienti parlano per noi"
+    },
+    
+    // About Page
+    about: {
+      title: "Chi Siamo",
+      subtitle: "La nostra storia e la nostra passione per l'ospitalità",
+      ourStory: "La Nostra Storia",
+      storyText: "Il B&B Civico 250 nasce dalla passione per l'ospitalità e dall'amore per la nostra terra. Situato nel cuore di Pescara, il nostro bed & breakfast rappresenta il punto di incontro perfetto tra tradizione e modernità.",
+      ourMission: "La Nostra Missione",
+      missionText: "La nostra missione è offrire ai nostri ospiti un'esperienza autentica e indimenticabile, combinando il comfort moderno con la calorosa ospitalità abruzzese. Ogni dettaglio è curato per garantire un soggiorno perfetto.",
+      location: {
+        title: "La Nostra Posizione",
+        description: "Siamo strategicamente posizionati in Via Tiburtina Valeria 250, nel cuore di Pescara, a pochi minuti dalle principali attrazioni della città e dalla splendida costa adriatica."
+      }
+    },
+    
+    // Contact Page
+    contact: {
+      title: "Contatti",
+      subtitle: "Siamo qui per aiutarvi a pianificare il vostro soggiorno perfetto",
+      getInTouch: "Contattaci",
+      address: "Indirizzo",
+      phone: "Telefono",
+      email: "Email",
+      hours: "Orari",
+      location: "Via Tiburtina Valeria, 250, 65128 Pescara PE, Italia",
+      form: {
+        name: "Nome",
+        email: "Email",
+        phone: "Telefono",
+        message: "Messaggio",
+        send: "Invia Messaggio",
+        success: "Messaggio inviato con successo!",
+        error: "Errore nell'invio del messaggio"
+      }
+    },
+    
+    // Quote Page
+    quote: {
+      title: "Richiedi Preventivo",
+      subtitle: "Compila il form per ricevere un preventivo personalizzato",
+      step1: "Informazioni Personali",
+      step2: "Dettagli Soggiorno",
+      step3: "Servizi Aggiuntivi",
+      step4: "Riepilogo",
+      personalInfo: {
+        firstName: "Nome",
+        lastName: "Cognome",
+        email: "Email",
+        phone: "Telefono",
+        country: "Paese"
+      },
+      stayDetails: {
+        checkIn: "Check-in",
+        checkOut: "Check-out",
+        guests: "Numero Ospiti",
+        room: "Camera Preferita",
+        specialRequests: "Richieste Speciali"
+      },
+      additionalServices: {
+        title: "Servizi Aggiuntivi",
+        shuttle: "Servizio Navetta (€20)",
+        crib: "Lettino per bambini (€15)",
+        extraBreakfast: "Colazione Extra (€12)",
+        parking: "Parcheggio Coperto (€10)",
+        none: "Nessun servizio aggiuntivo"
+      },
+      summary: {
+        title: "Riepilogo Preventivo",
+        personalInfo: "Informazioni Personali",
+        stayInfo: "Dettagli Soggiorno",
+        services: "Servizi Aggiuntivi",
+        submit: "Invia Richiesta"
+      },
+      navigation: {
+        next: "Avanti",
+        previous: "Indietro",
+        submit: "Invia"
+      },
+      success: "Richiesta inviata con successo! Vi contatteremo presto.",
+      error: "Errore nell'invio della richiesta"
+    },
+    
+    // Breakfast Page
+    breakfast: {
+      title: "La Nostra Colazione",
+      subtitle: "Iniziate la giornata con i sapori autentici dell'Abruzzo",
+      description: "La nostra colazione è un viaggio tra i sapori della tradizione abruzzese. Prodotti locali, freschi e genuini per iniziare al meglio la vostra giornata a Pescara.",
+      features: {
+        local: "Prodotti Locali",
+        fresh: "Freschi ogni Giorno",
+        traditional: "Ricette Tradizionali",
+        variety: "Ampia Varietà"
+      },
+      gallery: "Galleria Colazioni"
+    },
+    
+    // Reviews Page
+    reviews: {
+      title: "Recensioni",
+      subtitle: "Cosa dicono i nostri ospiti del loro soggiorno",
+      writeReview: "Scrivi una Recensione",
+      form: {
+        name: "Il tuo Nome",
+        rating: "Valutazione",
+        title: "Titolo Recensione",
+        comment: "La tua Recensione",
+        submit: "Invia Recensione",
+        success: "Recensione inviata con successo!",
+        error: "Errore nell'invio della recensione"
+      },
+      noReviews: "Nessuna recensione disponibile al momento."
+    },
+    
+    // Privacy Page
+    privacy: {
+      title: "Privacy Policy",
+      lastUpdated: "Ultimo aggiornamento",
+      content: {
+        intro: "La privacy dei nostri ospiti è di fondamentale importanza per il B&B Civico 250. Questa privacy policy spiega come raccogliamo, utilizziamo e proteggiamo le vostre informazioni personali.",
+        dataCollection: {
+          title: "Raccolta Dati",
+          content: "Raccogliamo le informazioni personali che ci fornite quando prenotate un soggiorno, richiedete informazioni o utilizzate i nostri servizi."
+        },
+        dataUsage: {
+          title: "Utilizzo dei Dati",
+          content: "Utilizziamo le vostre informazioni personali esclusivamente per fornire i nostri servizi e migliorare la vostra esperienza presso il nostro B&B."
+        },
+        dataProtection: {
+          title: "Protezione dei Dati",
+          content: "Implementiamo misure di sicurezza appropriate per proteggere le vostre informazioni personali contro l'accesso, l'alterazione, la divulgazione o la distruzione non autorizzata."
+        },
+        contact: {
+          title: "Contattaci",
+          content: "Per qualsiasi domanda riguardante questa privacy policy, potete contattarci all'indirizzo email: info@bbcivico250pescara.it"
+        }
+      }
+    },
+    
+    // Common
+    common: {
+      loading: "Caricamento...",
+      error: "Si è verificato un errore",
+      retry: "Riprova",
+      close: "Chiudi",
+      save: "Salva",
+      cancel: "Annulla",
+      edit: "Modifica",
+      delete: "Elimina",
+      confirm: "Conferma",
+      yes: "Sì",
+      no: "No",
+      more: "Di più",
+      less: "Di meno",
+      readMore: "Leggi di più",
+      readLess: "Leggi di meno",
+      backToHome: "Torna alla Home",
+      notFound: "Pagina non trovata",
+      comingSoon: "Prossimamente",
+      maintenance: "Sito in manutenzione"
+    },
+    
+    // Footer
+    footer: {
+      address: "Via Tiburtina Valeria, 250",
+      city: "65128 Pescara, Italia",
+      phone: "+39 333 123 4567",
+      email: "info@bbcivico250pescara.it",
+      quickLinks: "Link Rapidi",
+      followUs: "Seguici",
+      copyright: "© 2024 B&B Civico 250. Tutti i diritti riservati.",
+      privacy: "Privacy Policy",
+      terms: "Termini di Servizio"
+    },
+    
+    // Visit Counter
+    visitCounter: {
+      visits: "Visite",
+      totalVisits: "Visite Totali"
+    }
+  },
+  
+  en: {
+    // Navigation
+    nav: {
+      home: "Home",
+      rooms: "Rooms",
+      pricing: "Rates",
+      breakfast: "Breakfast",
+      reviews: "Reviews", 
+      about: "About Us",
+      contact: "Contact",
+      quote: "Quote"
+    },
+    
+    // Hero Section
+    hero: {
+      title: "Welcome to B&B Civico 250",
+      subtitle: "Your perfect retreat in the heart of Pescara",
+      description: "Discover authentic hospitality in our cozy bed & breakfast, strategically located to explore the wonders of Pescara and Abruzzo.",
+      bookNow: "Book Now",
+      viewRooms: "View Rooms"
+    },
+    
+    // Intro Section
+    intro: {
+      title: "Your Home Away From Home",
+      description: "At B&B Civico 250, we offer you a unique experience that combines modern comfort with traditional Abruzzese hospitality. Our rooms are designed to guarantee you an unforgettable stay.",
+      features: {
+        location: {
+          title: "Strategic Location",
+          description: "Just steps away from Pescara city center and main attractions"
+        },
+        comfort: {
+          title: "Modern Comfort",
+          description: "Air-conditioned rooms with free WiFi and all necessary amenities"
+        },
+        breakfast: {
+          title: "Genuine Breakfast",
+          description: "Start your day with authentic flavors of Abruzzese tradition"
+        }
+      }
+    },
+    
+    // Rooms Section
+    rooms: {
+      title: "Our Rooms",
+      subtitle: "Each room is designed to offer you maximum comfort and relaxation",
+      viewDetails: "View Details",
+      bookNow: "Book Now",
+      maxGuests: "Max {count} guests",
+      amenities: "Amenities",
+      gallery: "Photo Gallery",
+      backToRooms: "Back to Rooms"
+    },
+    
+    // Pricing Section
+    pricing: {
+      title: "Our Rates",
+      subtitle: "Transparent pricing for every season",
+      highSeason: "High Season",
+      lowSeason: "Low Season",
+      perNight: "per night",
+      includes: "Includes",
+      breakfast: "Breakfast included",
+      wifi: "Free WiFi",
+      parking: "Parking",
+      cleaning: "Daily cleaning"
+    },
+    
+    // Services Section
+    services: {
+      title: "Our Services",
+      shuttle: {
+        title: "Shuttle Service",
+        description: "Airport and train station transfers"
+      },
+      breakfast: {
+        title: "Breakfast Included",
+        description: "Fresh local products every morning"
+      },
+      parking: {
+        title: "Free Parking",
+        description: "Reserved parking space for each room"
+      },
+      wifi: {
+        title: "Free WiFi",
+        description: "High-speed internet connection"
+      },
+      cleaning: {
+        title: "Daily Cleaning",
+        description: "Cleaning service and linen change"
+      },
+      concierge: {
+        title: "Concierge Service",
+        description: "Advice and bookings for local excursions"
+      }
+    },
+    
+    // Testimonials
+    testimonials: {
+      title: "What Our Guests Say",
+      subtitle: "Our customers' reviews speak for us"
+    },
+    
+    // About Page
+    about: {
+      title: "About Us",
+      subtitle: "Our story and passion for hospitality",
+      ourStory: "Our Story",
+      storyText: "B&B Civico 250 was born from a passion for hospitality and love for our land. Located in the heart of Pescara, our bed & breakfast represents the perfect meeting point between tradition and modernity.",
+      ourMission: "Our Mission",
+      missionText: "Our mission is to offer our guests an authentic and unforgettable experience, combining modern comfort with warm Abruzzese hospitality. Every detail is taken care of to ensure a perfect stay.",
+      location: {
+        title: "Our Location",
+        description: "We are strategically positioned at Via Tiburtina Valeria 250, in the heart of Pescara, just minutes from the city's main attractions and the beautiful Adriatic coast."
+      }
+    },
+    
+    // Contact Page
+    contact: {
+      title: "Contact",
+      subtitle: "We're here to help you plan your perfect stay",
+      getInTouch: "Get in Touch",
+      address: "Address",
+      phone: "Phone",
+      email: "Email",
+      hours: "Hours",
+      location: "Via Tiburtina Valeria, 250, 65128 Pescara PE, Italy",
+      form: {
+        name: "Name",
+        email: "Email",
+        phone: "Phone",
+        message: "Message",
+        send: "Send Message",
+        success: "Message sent successfully!",
+        error: "Error sending message"
+      }
+    },
+    
+    // Quote Page
+    quote: {
+      title: "Request Quote",
+      subtitle: "Fill out the form to receive a personalized quote",
+      step1: "Personal Information",
+      step2: "Stay Details",
+      step3: "Additional Services",
+      step4: "Summary",
+      personalInfo: {
+        firstName: "First Name",
+        lastName: "Last Name",
+        email: "Email",
+        phone: "Phone",
+        country: "Country"
+      },
+      stayDetails: {
+        checkIn: "Check-in",
+        checkOut: "Check-out",
+        guests: "Number of Guests",
+        room: "Preferred Room",
+        specialRequests: "Special Requests"
+      },
+      additionalServices: {
+        title: "Additional Services",
+        shuttle: "Shuttle Service (€20)",
+        crib: "Baby Crib (€15)",
+        extraBreakfast: "Extra Breakfast (€12)",
+        parking: "Covered Parking (€10)",
+        none: "No additional services"
+      },
+      summary: {
+        title: "Quote Summary",
+        personalInfo: "Personal Information",
+        stayInfo: "Stay Details",
+        services: "Additional Services",
+        submit: "Send Request"
+      },
+      navigation: {
+        next: "Next",
+        previous: "Previous",
+        submit: "Submit"
+      },
+      success: "Request sent successfully! We will contact you soon.",
+      error: "Error sending request"
+    },
+    
+    // Breakfast Page
+    breakfast: {
+      title: "Our Breakfast",
+      subtitle: "Start your day with authentic flavors of Abruzzo",
+      description: "Our breakfast is a journey through the flavors of Abruzzese tradition. Local, fresh and genuine products to start your day in Pescara in the best way.",
+      features: {
+        local: "Local Products",
+        fresh: "Fresh Daily",
+        traditional: "Traditional Recipes",
+        variety: "Wide Variety"
+      },
+      gallery: "Breakfast Gallery"
+    },
+    
+    // Reviews Page
+    reviews: {
+      title: "Reviews",
+      subtitle: "What our guests say about their stay",
+      writeReview: "Write a Review",
+      form: {
+        name: "Your Name",
+        rating: "Rating",
+        title: "Review Title",
+        comment: "Your Review",
+        submit: "Submit Review",
+        success: "Review submitted successfully!",
+        error: "Error submitting review"
+      },
+      noReviews: "No reviews available at the moment."
+    },
+    
+    // Privacy Page
+    privacy: {
+      title: "Privacy Policy",
+      lastUpdated: "Last updated",
+      content: {
+        intro: "The privacy of our guests is of fundamental importance to B&B Civico 250. This privacy policy explains how we collect, use and protect your personal information.",
+        dataCollection: {
+          title: "Data Collection",
+          content: "We collect personal information that you provide to us when you book a stay, request information or use our services."
+        },
+        dataUsage: {
+          title: "Data Usage",
+          content: "We use your personal information exclusively to provide our services and improve your experience at our B&B."
+        },
+        dataProtection: {
+          title: "Data Protection",
+          content: "We implement appropriate security measures to protect your personal information against unauthorized access, alteration, disclosure or destruction."
+        },
+        contact: {
+          title: "Contact Us",
+          content: "For any questions regarding this privacy policy, you can contact us at: info@bbcivico250pescara.it"
+        }
+      }
+    },
+    
+    // Common
+    common: {
+      loading: "Loading...",
+      error: "An error occurred",
+      retry: "Retry",
+      close: "Close",
+      save: "Save",
+      cancel: "Cancel",
+      edit: "Edit",
+      delete: "Delete",
+      confirm: "Confirm",
+      yes: "Yes",
+      no: "No",
+      more: "More",
+      less: "Less",
+      readMore: "Read more",
+      readLess: "Read less",
+      backToHome: "Back to Home",
+      notFound: "Page not found",
+      comingSoon: "Coming soon",
+      maintenance: "Site under maintenance"
+    },
+    
+    // Footer
+    footer: {
+      address: "Via Tiburtina Valeria, 250",
+      city: "65128 Pescara, Italy",
+      phone: "+39 333 123 4567",
+      email: "info@bbcivico250pescara.it",
+      quickLinks: "Quick Links",
+      followUs: "Follow Us",
+      copyright: "© 2024 B&B Civico 250. All rights reserved.",
+      privacy: "Privacy Policy",
+      terms: "Terms of Service"
+    },
+    
+    // Visit Counter
+    visitCounter: {
+      visits: "Visits",
+      totalVisits: "Total Visits"
+    }
+  }
+};
+
+export type Language = keyof typeof translations;
+export type TranslationKey = keyof typeof translations.it;

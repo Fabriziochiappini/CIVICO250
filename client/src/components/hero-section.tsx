@@ -1,9 +1,12 @@
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import { ChevronDown } from "lucide-react";
+import { useLanguage } from "@/contexts/LanguageContext";
 import heroImage from "@assets/WhatsApp Image 2025-05-30 at 19.12.05.jpeg";
 
 export function HeroSection() {
+  const { t, language } = useLanguage();
+  
   return (
     <>
       {/* Hero Image Section */}
@@ -11,7 +14,7 @@ export function HeroSection() {
         <div className="absolute inset-0">
           <img 
             src={heroImage} 
-            alt="Camera B&B Pescara" 
+            alt={language === 'it' ? "Camera B&B Pescara" : "B&B Room Pescara"} 
             className="w-full h-full object-cover"
           />
           <div className="absolute inset-0 bg-black/40"></div>
@@ -20,10 +23,10 @@ export function HeroSection() {
         <div className="relative z-10 flex items-center justify-center h-full text-center text-white px-4 max-w-4xl mx-auto">
           <div>
             <h1 className="text-5xl md:text-7xl font-bold mb-6">
-              Benvenuti al Civico 250
+              {t('hero.title')}
             </h1>
             <p className="text-xl md:text-2xl font-light">
-              Nel cuore di Pescara, a due passi dal mare Adriatico
+              {t('hero.subtitle')}
             </p>
           </div>
         </div>
@@ -38,14 +41,14 @@ export function HeroSection() {
       <section className="py-16 bg-white">
         <div className="max-w-4xl mx-auto text-center px-4">
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href="/camere">
+            <Link href={language === 'it' ? "/camere" : "/rooms"}>
               <Button size="lg" className="text-lg">
-                Scopri le nostre camere
+                {t('hero.viewRooms')}
               </Button>
             </Link>
-            <Link href="/preventivo">
+            <Link href={language === 'it' ? "/preventivo" : "/quote"}>
               <Button variant="outline" size="lg" className="text-lg">
-                Richiedi preventivo
+                {t('hero.bookNow')}
               </Button>
             </Link>
           </div>

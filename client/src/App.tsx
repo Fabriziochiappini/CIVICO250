@@ -11,6 +11,7 @@ import { MaintenancePage } from "@/components/maintenance-page";
 import { BannerDisplay } from "@/components/banner-display";
 import { useOfflineStatus } from "@/hooks/use-offline-status";
 import { VisitCounter } from "@/components/visit-counter";
+import { LanguageProvider } from "@/contexts/LanguageContext";
 
 // Pages
 import Home from "@/pages/home";
@@ -53,16 +54,27 @@ function MainRouter() {
   return (
     <Switch>
       <Route path="/" component={Home} />
+      {/* Italian routes */}
       <Route path="/camere" component={Rooms} />
       <Route path="/camere/:slug" component={RoomDetails} />
       <Route path="/chi-siamo" component={About} />
       <Route path="/contatti" component={Contact} />
       <Route path="/prezzi" component={Pricing} />
       <Route path="/preventivo" component={Quote} />
-      <Route path="/admin" component={Admin} />
-      <Route path="/privacy" component={Privacy} />
       <Route path="/colazione" component={Breakfast} />
       <Route path="/recensione" component={Recensione} />
+      {/* English routes */}
+      <Route path="/rooms" component={Rooms} />
+      <Route path="/rooms/:slug" component={RoomDetails} />
+      <Route path="/about" component={About} />
+      <Route path="/contact" component={Contact} />
+      <Route path="/rates" component={Pricing} />
+      <Route path="/quote" component={Quote} />
+      <Route path="/breakfast" component={Breakfast} />
+      <Route path="/reviews" component={Recensione} />
+      {/* Common routes */}
+      <Route path="/admin" component={Admin} />
+      <Route path="/privacy" component={Privacy} />
       <Route component={NotFound} />
     </Switch>
   );
@@ -71,20 +83,22 @@ function MainRouter() {
 function App() {
   return (
     <QueryClientProvider client={queryClient}>
-      <TooltipProvider>
-        <div className="min-h-screen flex flex-col">
-          <BannerDisplay position="mobile-top" />
-          <Navbar />
-          <main className="flex-1">
-            <Router />
-          </main>
-          <Footer />
-          <BannerDisplay position="mobile-bottom" />
-        </div>
-        <Toaster />
-        <CookieBanner />
-        <VisitCounter />
-      </TooltipProvider>
+      <LanguageProvider>
+        <TooltipProvider>
+          <div className="min-h-screen flex flex-col">
+            <BannerDisplay position="mobile-top" />
+            <Navbar />
+            <main className="flex-1">
+              <Router />
+            </main>
+            <Footer />
+            <BannerDisplay position="mobile-bottom" />
+          </div>
+          <Toaster />
+          <CookieBanner />
+          <VisitCounter />
+        </TooltipProvider>
+      </LanguageProvider>
     </QueryClientProvider>
   );
 }

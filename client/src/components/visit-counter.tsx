@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Eye } from 'lucide-react';
+import { useLanguage } from '@/contexts/LanguageContext';
 
 interface VisitStats {
   totalVisits: number;
@@ -9,6 +10,7 @@ interface VisitStats {
 export function VisitCounter() {
   const [stats, setStats] = useState<VisitStats>({ totalVisits: 0, uniqueVisits: 0 });
   const [hasRecordedVisit, setHasRecordedVisit] = useState(false);
+  const { language } = useLanguage();
 
   useEffect(() => {
     const recordVisit = async () => {
@@ -55,7 +57,7 @@ export function VisitCounter() {
       <div className="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400">
         <Eye size={14} className="text-blue-600 dark:text-blue-400" />
         <span className="font-medium text-gray-800 dark:text-gray-200">{stats.totalVisits.toLocaleString()}</span>
-        <span className="text-xs">visite</span>
+        <span className="text-xs">{language === 'it' ? 'visite' : 'visits'}</span>
       </div>
     </div>
   );

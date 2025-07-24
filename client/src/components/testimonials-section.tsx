@@ -5,6 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { format } from "date-fns";
 import { it } from "date-fns/locale";
 import type { Review } from "@shared/schema";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 export function TestimonialsSection() {
   const { data: reviews = [], isLoading } = useQuery<Review[]>({
@@ -15,6 +16,7 @@ export function TestimonialsSection() {
       return response.json();
     },
   });
+  const { t, language } = useLanguage();
 
   if (isLoading) {
     return (
@@ -22,7 +24,7 @@ export function TestimonialsSection() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <h2 className="text-3xl font-bold text-gray-900 mb-4">
-              Le Recensioni dei Nostri Ospiti
+              {t('testimonials.title')}
             </h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -46,21 +48,21 @@ export function TestimonialsSection() {
       <section className="py-16 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-3xl font-bold text-gray-900 mb-4">
-            Le Recensioni dei Nostri Ospiti
+            {t('testimonials.title')}
           </h2>
           <p className="text-gray-600 mb-8">
-            Presto qui troverai le recensioni dei nostri ospiti.
+            {t('reviews.noReviews')}
           </p>
           <div className="bg-white p-8 rounded-lg shadow-sm border max-w-md mx-auto">
             <Quote className="w-12 h-12 text-blue-600 mx-auto mb-4" />
             <p className="text-gray-700 mb-4">
-              Hai soggiornato da noi? Condividi la tua esperienza!
+              {language === 'it' ? 'Hai soggiornato da noi? Condividi la tua esperienza!' : 'Have you stayed with us? Share your experience!'}
             </p>
             <a 
-              href="/recensione"
+              href={language === 'it' ? "/recensione" : "/reviews"}
               className="inline-flex items-center px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
             >
-              Lascia una recensione
+              {t('reviews.writeReview')}
             </a>
           </div>
         </div>
@@ -73,10 +75,10 @@ export function TestimonialsSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
           <h2 className="text-3xl font-bold text-gray-900 mb-4">
-            Le Recensioni dei Nostri Ospiti
+            {t('testimonials.title')}
           </h2>
           <p className="text-lg text-gray-600 mb-8">
-            Scopri cosa dicono di noi i viaggiatori che hanno soggiornato al B&B Civico 250
+            {t('testimonials.subtitle')}
           </p>
           <div className="flex items-center justify-center space-x-4 mb-8">
             <div className="flex items-center">

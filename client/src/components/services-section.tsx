@@ -1,5 +1,6 @@
 import { Wifi, Coffee, Car, Umbrella } from "lucide-react";
 import { SERVICES } from "@/lib/constants";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 const iconMap = {
   wifi: Wifi,
@@ -9,13 +10,15 @@ const iconMap = {
 };
 
 export function ServicesSection() {
+  const { t } = useLanguage();
+  
   return (
     <section className="section-padding bg-white">
       <div className="max-w-7xl mx-auto container-padding">
         <div className="text-center mb-16">
-          <h2 className="text-4xl font-bold text-foreground mb-4">I nostri servizi</h2>
+          <h2 className="text-4xl font-bold text-foreground mb-4">{t('services.title')}</h2>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            Tutto ciò di cui hai bisogno per un soggiorno perfetto nel cuore di Pescara
+            {t('services.subtitle') || (t('language') === 'it' ? 'Tutto ciò di cui hai bisogno per un soggiorno perfetto nel cuore di Pescara' : 'Everything you need for a perfect stay in the heart of Pescara')}
           </p>
         </div>
         

@@ -10,11 +10,13 @@ import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import { Award, Heart } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 export default function Home() {
   const { data: showReviewsSetting } = useQuery({
     queryKey: ["/api/settings/show_reviews_section"],
   });
+  const { t, language } = useLanguage();
 
   const showReviews = showReviewsSetting?.value === 'true';
 
@@ -27,17 +29,17 @@ export default function Home() {
       <section className="section-padding bg-muted">
         <div className="max-w-7xl mx-auto container-padding">
           <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-foreground mb-4">Le nostre camere</h2>
+            <h2 className="text-4xl font-bold text-foreground mb-4">{t('rooms.title')}</h2>
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-              Quattro camere uniche, ognuna con il proprio carattere e comfort moderni
+              {t('rooms.subtitle')}
             </p>
           </div>
           
           <RoomsGrid />
           
           <div className="text-center mt-12">
-            <Link href="/camere">
-              <Button size="lg">Vedi tutte le camere</Button>
+            <Link href={language === 'it' ? "/camere" : "/rooms"}>
+              <Button size="lg">{language === 'it' ? 'Vedi tutte le camere' : 'View all rooms'}</Button>
             </Link>
           </div>
         </div>
@@ -55,24 +57,33 @@ export default function Home() {
         <div className="max-w-7xl mx-auto container-padding">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
-              <h2 className="text-4xl font-bold text-foreground mb-6">Perché scegliere Civico 250</h2>
+              <h2 className="text-4xl font-bold text-foreground mb-6">
+                {language === 'it' ? 'Perché scegliere Civico 250' : 'Why choose Civico 250'}
+              </h2>
               <p className="text-lg text-muted-foreground mb-6">
-                Il nostro B&B a gestione familiare nasce dalla passione per l'ospitalità di Catia. 
-                Situato in una palazzina privata in Via Tiburtina Valeria, offriamo un'esperienza autentica 
-                con camere curate nei minimi particolari.
+                {language === 'it' 
+                  ? 'Il nostro B&B a gestione familiare nasce dalla passione per l\'ospitalità di Catia. Situato in una palazzina privata in Via Tiburtina Valeria, offriamo un\'esperienza autentica con camere curate nei minimi particolari.'
+                  : 'Our family-run B&B was born from Catia\'s passion for hospitality. Located in a private building on Via Tiburtina Valeria, we offer an authentic experience with rooms carefully designed in every detail.'
+                }
               </p>
               <p className="text-lg text-muted-foreground mb-6">
-                Struttura ultra moderna e facilmente raggiungibile, con 4 camere con bagno privato, 
-                TV a schermo piatto con Netflix e WiFi gratuito. Colazione a buffet servibile anche in terrazza.
+                {language === 'it'
+                  ? 'Struttura ultra moderna e facilmente raggiungibile, con 4 camere con bagno privato, TV a schermo piatto con Netflix e WiFi gratuito. Colazione a buffet servibile anche in terrazza.'
+                  : 'Ultra-modern and easily accessible structure, with 4 rooms with private bathroom, flat screen TV with Netflix and free WiFi. Buffet breakfast also available on the terrace.'
+                }
               </p>
               <div className="grid grid-cols-2 gap-6">
                 <div className="text-center">
                   <div className="text-3xl font-bold text-primary mb-2">9.6</div>
-                  <div className="text-sm text-muted-foreground">Valutazione Eccezionale</div>
+                  <div className="text-sm text-muted-foreground">
+                    {language === 'it' ? 'Valutazione Eccezionale' : 'Exceptional Rating'}
+                  </div>
                 </div>
                 <div className="text-center">
                   <div className="text-3xl font-bold text-primary mb-2">123</div>
-                  <div className="text-sm text-muted-foreground">Recensioni positive</div>
+                  <div className="text-sm text-muted-foreground">
+                    {language === 'it' ? 'Recensioni positive' : 'Positive Reviews'}
+                  </div>
                 </div>
               </div>
               <div className="flex items-center space-x-4 mt-6">
