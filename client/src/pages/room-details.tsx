@@ -8,6 +8,7 @@ import { ArrowLeft, Users, MapPin, Train, Plane, Car } from "lucide-react";
 import { usePricingMap } from "@/hooks/use-pricing";
 import { ImageGallery } from "@/components/image-gallery";
 import { BookingButtons } from "@/components/booking-buttons";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 interface Room {
   id: number;
@@ -22,9 +23,11 @@ interface Room {
 }
 
 export default function RoomDetails() {
-  const [, params] = useRoute("/camere/:slug");
-  const slug = params?.slug;
+  const [, paramsIt] = useRoute("/camere/:slug");
+  const [, paramsEn] = useRoute("/rooms/:slug");
+  const slug = paramsIt?.slug || paramsEn?.slug;
   const pricingMap = usePricingMap();
+  const { t, language } = useLanguage();
 
   const { data: room, isLoading, error } = useQuery<Room>({
     queryKey: [`/api/rooms/${slug}`],
@@ -55,9 +58,9 @@ export default function RoomDetails() {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center">
         <div className="text-center">
-          <h1 className="text-3xl font-bold text-foreground mb-4">Camera non trovata</h1>
-          <Link href="/camere">
-            <Button>Torna alle camere</Button>
+          <h1 className="text-3xl font-bold text-foreground mb-4">{t('rooms.details.roomNotFound')}</h1>
+          <Link href={language === 'it' ? "/camere" : "/rooms"}>
+            <Button>{t('rooms.details.backToRooms')}</Button>
           </Link>
         </div>
       </div>
@@ -71,10 +74,10 @@ export default function RoomDetails() {
     <div className="min-h-screen bg-background">
       {/* Back Button */}
       <div className="max-w-7xl mx-auto container-padding py-8">
-        <Link href="/camere">
+        <Link href={language === 'it' ? "/camere" : "/rooms"}>
           <Button variant="ghost" size="sm">
             <ArrowLeft size={16} className="mr-2" />
-            Torna alle camere
+            {t('rooms.details.backToRooms')}
           </Button>
         </Link>
       </div>
@@ -89,10 +92,14 @@ export default function RoomDetails() {
 
           {/* Room Info */}
           <div>
-            <h1 className="text-4xl font-bold text-foreground mb-4">Camera {room.name}</h1>
+            <h1 className="text-4xl font-bold text-foreground mb-4">
+              {language === 'it' ? `Camera ${room.name}` : `Room ${room.name}`}
+            </h1>
             <div className="flex items-center mb-6">
               <Users size={20} className="mr-2 text-muted-foreground" />
-              <span className="text-muted-foreground">Fino a {room.maxGuests} ospiti</span>
+              <span className="text-muted-foreground">
+                {t('rooms.maxGuests').replace('{count}', room.maxGuests.toString())}
+              </span>
             </div>
             
             <p className="text-lg text-muted-foreground mb-8 leading-relaxed">
@@ -103,22 +110,26 @@ export default function RoomDetails() {
             {(highSeasonPrice || lowSeasonPrice) && (
               <Card className="mb-8">
                 <CardHeader>
-                  <CardTitle>Prezzi per notte</CardTitle>
+                  <CardTitle>{t('rooms.details.pricePerNight')}</CardTitle>
                 </CardHeader>
                 <CardContent>
                   <div className="grid grid-cols-2 gap-4">
                     {highSeasonPrice && (
                       <div>
-                        <div className="text-sm text-muted-foreground mb-1">Alta Stagione</div>
+                        <div className="text-sm text-muted-foreground mb-1">{t('rooms.details.highSeason')}</div>
                         <div className="text-2xl font-bold text-primary">{highSeasonPrice}</div>
-                        <div className="text-xs text-muted-foreground">Giugno - Settembre</div>
+                        <div className="text-xs text-muted-foreground">
+                          {language === 'it' ? 'Giugno - Settembre' : 'June - September'}
+                        </div>
                       </div>
                     )}
                     {lowSeasonPrice && (
                       <div>
-                        <div className="text-sm text-muted-foreground mb-1">Bassa Stagione</div>
+                        <div className="text-sm text-muted-foreground mb-1">{t('rooms.details.lowSeason')}</div>
                         <div className="text-2xl font-bold text-secondary">{lowSeasonPrice}</div>
-                        <div className="text-xs text-muted-foreground">Ottobre - Maggio</div>
+                        <div className="text-xs text-muted-foreground">
+                          {language === 'it' ? 'Ottobre - Maggio' : 'October - May'}
+                        </div>
                       </div>
                     )}
                   </div>
@@ -128,7 +139,7 @@ export default function RoomDetails() {
 
             {/* Amenities */}
             <div className="mb-8">
-              <h3 className="text-xl font-semibold mb-4">Comfort & Servizi</h3>
+              <h3 className="text-xl font-semibold mb-4">{t('rooms.details.comfortServices')}</h3>
               <div className="flex flex-wrap gap-2">
                 {room.amenities.map((amenity, index) => (
                   <Badge key={index} variant="secondary">
@@ -140,14 +151,14 @@ export default function RoomDetails() {
 
             {/* Call to Action */}
             <div className="space-y-4">
-              <Link href="/preventivo">
+              <Link href={language === 'it' ? "/preventivo" : "/quote"}>
                 <Button size="lg" className="w-full">
-                  Richiedi Preventivo per questa Camera
+                  {t('rooms.details.requestQuote')}
                 </Button>
               </Link>
-              <Link href="/contatti">
+              <Link href={language === 'it' ? "/contatti" : "/contact"}>
                 <Button variant="outline" size="lg" className="w-full">
-                  Contattaci per Informazioni
+                  {t('rooms.details.contactForInfo')}
                 </Button>
               </Link>
             </div>
@@ -158,36 +169,42 @@ export default function RoomDetails() {
         <div className="grid md:grid-cols-2 gap-8 mt-16">
           <Card>
             <CardHeader>
-              <CardTitle>Servizi nelle Vicinanze</CardTitle>
+              <CardTitle>{t('rooms.details.nearbyServices')}</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="space-y-4">
                 <div className="flex items-center">
                   <Plane size={20} className="mr-3 text-primary" />
                   <div>
-                    <div className="font-medium">Aeroporto</div>
-                    <div className="text-sm text-muted-foreground">2 km - 5 minuti</div>
+                    <div className="font-medium">{t('rooms.details.airport')}</div>
+                    <div className="text-sm text-muted-foreground">
+                      {language === 'it' ? '2 km - 5 minuti' : '2 km - 5 minutes'}
+                    </div>
                   </div>
                 </div>
                 <div className="flex items-center">
                   <Train size={20} className="mr-3 text-primary" />
                   <div>
-                    <div className="font-medium">Stazione e centro città</div>
-                    <div className="text-sm text-muted-foreground">2 km - 5 minuti in auto</div>
+                    <div className="font-medium">{t('rooms.details.station')}</div>
+                    <div className="text-sm text-muted-foreground">
+                      {language === 'it' ? '2 km - 5 minuti in auto' : '2 km - 5 minutes by car'}
+                    </div>
                   </div>
                 </div>
                 <div className="flex items-center">
                   <MapPin size={20} className="mr-3 text-primary" />
                   <div>
-                    <div className="font-medium">Spiaggia</div>
-                    <div className="text-sm text-muted-foreground">5 minuti in auto</div>
+                    <div className="font-medium">{t('rooms.details.beach')}</div>
+                    <div className="text-sm text-muted-foreground">
+                      {language === 'it' ? '5 minuti in auto' : '5 minutes by car'}
+                    </div>
                   </div>
                 </div>
                 <div className="flex items-center">
                   <MapPin size={20} className="mr-3 text-primary" />
                   <div>
-                    <div className="font-medium">Navetta gratuita</div>
-                    <div className="text-sm text-muted-foreground">aeroporto/terminal bus/stazione</div>
+                    <div className="font-medium">{t('rooms.details.freeShuttle')}</div>
+                    <div className="text-sm text-muted-foreground">{t('rooms.details.shuttleDescription')}</div>
                   </div>
                 </div>
               </div>
@@ -196,33 +213,37 @@ export default function RoomDetails() {
 
           <Card>
             <CardHeader>
-              <CardTitle>Servizi Aggiuntivi</CardTitle>
+              <CardTitle>{t('rooms.details.additionalServices')}</CardTitle>
             </CardHeader>
             <CardContent>
               <ul className="space-y-3">
                 <li className="flex items-center">
                   <span className="w-2 h-2 bg-primary rounded-full mr-3"></span>
-                  Navetta aeroportuale su richiesta
+                  {t('rooms.details.shuttleService')}
                 </li>
                 <li className="flex items-center">
                   <span className="w-2 h-2 bg-primary rounded-full mr-3"></span>
-                  Colazione italiana inclusa
+                  {t('rooms.details.breakfastIncluded')}
                 </li>
                 <li className="flex items-center">
                   <span className="w-2 h-2 bg-primary rounded-full mr-3"></span>
-                  Servizio lavanderia
+                  {t('rooms.details.laundryService')}
                 </li>
                 <li className="flex items-center">
                   <span className="w-2 h-2 bg-primary rounded-full mr-3"></span>
-                  Noleggio biciclette
+                  {t('rooms.details.roomCleaning')}
                 </li>
                 <li className="flex items-center">
                   <span className="w-2 h-2 bg-primary rounded-full mr-3"></span>
-                  Informazioni turistiche
+                  {t('rooms.details.bikeRental')}
                 </li>
                 <li className="flex items-center">
                   <span className="w-2 h-2 bg-primary rounded-full mr-3"></span>
-                  Deposito bagagli
+                  {t('rooms.details.touristInfo')}
+                </li>
+                <li className="flex items-center">
+                  <span className="w-2 h-2 bg-primary rounded-full mr-3"></span>
+                  {t('rooms.details.luggageStorage')}
                 </li>
               </ul>
             </CardContent>
@@ -234,9 +255,9 @@ export default function RoomDetails() {
       <div className="section-padding bg-muted">
         <div className="max-w-4xl mx-auto container-padding">
           <div className="text-center mb-8">
-            <h2 className="text-3xl font-bold text-foreground mb-4">Prenota questa camera</h2>
+            <h2 className="text-3xl font-bold text-foreground mb-4">{t('rooms.details.bookThisRoom')}</h2>
             <p className="text-xl text-muted-foreground">
-              Scegli il modo che preferisci per prenotare
+              {t('rooms.details.choosePreferredWay')}
             </p>
           </div>
           

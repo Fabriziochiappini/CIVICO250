@@ -353,12 +353,66 @@ export const translations = {
     rooms: {
       title: "Our Rooms", 
       subtitle: "Four unique rooms, each with its own character and modern comforts",
+      heroSubtitle: "Four unique rooms, each carefully designed to offer comfort and style",
       viewDetails: "Learn more",
       bookNow: "Book Now",
       maxGuests: "Up to {count} guests",
       amenities: "Amenities",
       gallery: "Photo Gallery",
-      backToRooms: "Back to Rooms"
+      backToRooms: "Back to Rooms",
+      includedServices: {
+        title: "Included in all rooms",
+        qualityLinens: {
+          title: "Quality linens",
+          description: "Premium sheets and towels"
+        },
+        streaming: {
+          title: "TV with streaming",
+          description: "Streaming services included"
+        },
+        airConditioning: {
+          title: "Air conditioning",
+          description: "Individual climate control"
+        },
+        wifi: {
+          title: "Free WiFi",
+          description: "Fast connection throughout the property"
+        }
+      },
+      details: {
+        roomNotFound: "Room not found",
+        backToRooms: "Back to rooms",
+        priceRange: "Price range",
+        pricePerNight: "Prices per night",
+        highSeason: "High Season",
+        lowSeason: "Low Season",
+        perNight: "per night",
+        description: "Description",
+        comfortServices: "Comfort & Services",
+        requestQuote: "Request Quote for this Room",
+        contactForInfo: "Contact us for Information",
+        nearbyServices: "Nearby Services",
+        additionalServices: "Additional Services",
+        airport: "Airport",
+        station: "Station and city center", 
+        beach: "Beach",
+        freeShuttle: "Free shuttle",
+        shuttleDescription: "airport/bus terminal/station",
+        shuttleService: "Airport shuttle on request",
+        breakfastIncluded: "Italian breakfast included",
+        laundryService: "Laundry service",
+        roomCleaning: "Daily room cleaning",
+        bikeRental: "Bicycle rental",
+        touristInfo: "Tourist information",
+        luggageStorage: "Luggage storage",
+        bookThisRoom: "Book this room",
+        choosePreferredWay: "Choose your preferred way to book",
+        pharmacy: "Pharmacy",
+        carRental: "Car Rental",
+        tobacco: "Tobacco Shop",
+        beautician: "Beautician",
+        bar: "Bar"
+      }
     },
     
     // Location Section
