@@ -129,6 +129,8 @@ export const translations = {
     pricing: {
       title: "Le Nostre Tariffe",
       subtitle: "Prezzi trasparenti per ogni stagione",
+      priceIncludes: "I prezzi includono tasse, colazione italiana e tutti i servizi",
+      requestQuote: "Richiedi Preventivo",
       highSeason: "Alta Stagione",
       lowSeason: "Bassa Stagione",
       perNight: "a notte",
@@ -136,7 +138,61 @@ export const translations = {
       breakfast: "Colazione inclusa",
       wifi: "WiFi gratuito",
       parking: "Parcheggio",
-      cleaning: "Pulizie giornaliere"
+      cleaning: "Pulizie giornaliere",
+      whatsIncluded: {
+        title: "Cosa è Incluso",
+        subtitle: "Tutti i servizi essenziali per un soggiorno perfetto"
+      },
+      includedServices: {
+        italianBreakfast: {
+          title: "Colazione Italiana",
+          description: "Colazione abbondante con prodotti locali, dolci fatti in casa e specialità abruzzesi"
+        },
+        fastWifi: {
+          title: "WiFi Veloce",
+          description: "Connessione internet ad alta velocità gratuita in tutte le aree della struttura"
+        },
+        airConditioning: {
+          title: "Aria Condizionata",
+          description: "Controllo climatico individuale in ogni camera per il massimo comfort"
+        },
+        dailyCleaning: {
+          title: "Pulizie Giornaliere",
+          description: "Servizio di pulizia quotidiano con cambio biancheria e asciugamani"
+        },
+        reception24h: {
+          title: "Assistenza h24",
+          description: "Disponibilità e assistenza telefonica 24 ore su 24 per ogni necessità"
+        },
+        freeParking: {
+          title: "Parcheggio Gratuito",
+          description: "Posto auto gratuito nelle immediate vicinanze della struttura"
+        },
+        touristInfo: {
+          title: "Informazioni Turistiche",
+          description: "Consigli personalizzati e supporto per scoprire Pescara e l'Abruzzo"
+        }
+      },
+      additionalServices: {
+        title: "Servizi Aggiuntivi",
+        subtitle: "Servizi extra disponibili su richiesta",
+        airportShuttle: {
+          title: "Navetta Aeroporto",
+          description: "Servizio transfer da/per l'aeroporto di Pescara disponibile su prenotazione"
+        },
+        bikeRental: {
+          title: "Noleggio Biciclette",
+          description: "Esplora Pescara in bicicletta con il nostro servizio di noleggio"
+        },
+        packedLunch: {
+          title: "Pranzo al Sacco",
+          description: "Pranzo preparato per le vostre gite ed escursioni"
+        },
+        luggageStorage: {
+          title: "Deposito Bagagli",
+          description: "Servizio custodia bagagli per check-in anticipato o prolungato"
+        }
+      }
     },
     
     // Services Section
