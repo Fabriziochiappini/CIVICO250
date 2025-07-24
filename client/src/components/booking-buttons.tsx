@@ -38,7 +38,7 @@ export function BookingButtons({
           className="flex items-center gap-2"
         >
           <Calendar className="w-4 h-4" />
-          Prenota su Booking.com
+          Booking.com
         </a>
       </Button>
     );
@@ -59,7 +59,7 @@ export function BookingButtons({
           className="flex items-center gap-2"
         >
           <Home className="w-4 h-4" />
-          Prenota su Airbnb
+          Airbnb
         </a>
       </Button>
     );
