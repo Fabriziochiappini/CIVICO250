@@ -90,15 +90,15 @@ export default function Contact() {
                   <div className="space-y-2">
                     <div className="flex justify-between">
                       <span>{t('contact.reception')}</span>
-                      <span className="font-medium">{BUSINESS_HOURS.reception}</span>
+                      <span className="font-medium">{t('contact.businessHours.reception')}</span>
                     </div>
                     <div className="flex justify-between">
                       <span>{t('contact.checkin')}</span>
-                      <span className="font-medium">{BUSINESS_HOURS.checkin}</span>
+                      <span className="font-medium">{t('contact.businessHours.checkin')}</span>
                     </div>
                     <div className="flex justify-between">
                       <span>{t('contact.checkout')}</span>
-                      <span className="font-medium">{BUSINESS_HOURS.checkout}</span>
+                      <span className="font-medium">{t('contact.businessHours.checkout')}</span>
                     </div>
                   </div>
                 </CardContent>

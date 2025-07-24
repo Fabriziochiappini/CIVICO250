@@ -1467,10 +1467,10 @@ export const translations = {
         businessHours: "Öffnungszeiten"
       },
       businessHours: {
-        checkin: "Check-in: 15:00 - 23:30",
-        checkout: "Check-out: 06:00 - 10:00",
-        contact: "Kontakt: 08:00 - 22:00",
-        reception: "Reception: 8:00 - 22:00 nach Vereinbarung",
+        checkin: "15:00 - 23:30",
+        checkout: "06:00 - 10:00",
+        contact: "08:00 - 22:00",
+        reception: "8:00 - 22:00 nach Vereinbarung",
         phoneAvailability: "Täglich von 8:00 bis 22:00 Uhr verfügbar",
         emailResponse: "Wir antworten Ihnen innerhalb von 24 Stunden"
       },
@@ -1510,6 +1510,8 @@ export const translations = {
           access: "Einfacher Zugang zum B&B"
         },
       },
+      howToGetHere: "Anreise",
+      howToGetHereSubtitle: "Pescara ist mit allen Verkehrsmitteln leicht zu erreichen",
       howToReach: {
         title: "Wie Sie uns erreichen",
         subtitle: "Pescara ist mit allen Verkehrsmitteln leicht zu erreichen",
