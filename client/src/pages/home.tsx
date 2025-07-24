@@ -58,7 +58,7 @@ export default function Home() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
               <h2 className="text-4xl font-bold text-foreground mb-6">
-                {language === 'it' ? 'Perché scegliere Civico 250' : 'Why choose Civico 250'}
+                {t('aboutPreview.title')}
               </h2>
               <p className="text-lg text-muted-foreground mb-6">
                 {language === 'it' 
@@ -76,24 +76,24 @@ export default function Home() {
                 <div className="text-center">
                   <div className="text-3xl font-bold text-primary mb-2">9.6</div>
                   <div className="text-sm text-muted-foreground">
-                    {language === 'it' ? 'Valutazione Eccezionale' : 'Exceptional Rating'}
+                    {t('aboutPreview.rating')}
                   </div>
                 </div>
                 <div className="text-center">
                   <div className="text-3xl font-bold text-primary mb-2">123</div>
                   <div className="text-sm text-muted-foreground">
-                    {language === 'it' ? 'Recensioni positive' : 'Positive Reviews'}
+                    {t('aboutPreview.reviews')}
                   </div>
                 </div>
               </div>
               <div className="flex items-center space-x-4 mt-6">
                 <div className="flex items-center">
                   <Award className="text-secondary mr-2" size={20} />
-                  <span className="text-sm font-medium">Punteggio 9.6/10</span>
+                  <span className="text-sm font-medium">{t('aboutPreview.scoreLabel')}</span>
                 </div>
                 <div className="flex items-center">
                   <Heart className="text-red-500 mr-2" size={20} />
-                  <span className="text-sm font-medium">Gestione Familiare</span>
+                  <span className="text-sm font-medium">{t('aboutPreview.familyManaged')}</span>
                 </div>
               </div>
             </div>
@@ -104,8 +104,8 @@ export default function Home() {
                 className="rounded-xl shadow-lg w-full"
               />
               <div className="absolute -bottom-6 -left-6 bg-primary text-primary-foreground p-6 rounded-xl shadow-lg">
-                <h4 className="font-semibold mb-2">Colazione di qualità</h4>
-                <p className="text-sm opacity-90">Italiana, senza glutine, a buffet</p>
+                <h4 className="font-semibold mb-2">{t('aboutPreview.breakfastQuality')}</h4>
+                <p className="text-sm opacity-90">{t('aboutPreview.breakfastTypes')}</p>
               </div>
             </div>
           </div>
@@ -116,9 +116,9 @@ export default function Home() {
       <section className="section-padding bg-muted">
         <div className="max-w-7xl mx-auto container-padding">
           <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-foreground mb-4">La nostra posizione</h2>
+            <h2 className="text-4xl font-bold text-foreground mb-4">{t('location.title')}</h2>
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-              Nel cuore di Pescara, vicino alle principali attrazioni e al bellissimo mare Adriatico
+              {t('location.subtitle')}
             </p>
           </div>
           
@@ -126,34 +126,32 @@ export default function Home() {
             <div>
               <img 
                 src="/attached_assets/pescara-panorama.jpeg" 
-                alt="Panorama di Pescara" 
+                alt={language === 'it' ? "Panorama di Pescara" : "Pescara panorama"} 
                 className="rounded-xl shadow-lg w-full"
               />
             </div>
             <div>
-              <h3 className="text-2xl font-bold text-foreground mb-4">Posizione Strategica</h3>
+              <h3 className="text-2xl font-bold text-foreground mb-4">{t('location.strategic')}</h3>
               <p className="text-lg text-muted-foreground mb-6">
-                Civico 250 si trova in Via Tiburtina Valeria, in una posizione comoda per raggiungere 
-                sia il centro città che l'aeroporto. Nelle immediate vicinanze troverai farmacia, 
-                autonoleggio, noleggio bici e monopattini, tabaccheria, estetista e bar.
+                {t('location.description')}
               </p>
               
               <div className="space-y-4">
                 <div className="flex items-center">
                   <span className="font-semibold text-primary mr-3">•</span>
-                  <span><strong>Aeroporto:</strong> 2 km - 5 minuti</span>
+                  <span>{t('location.distances.airport')}</span>
                 </div>
                 <div className="flex items-center">
                   <span className="font-semibold text-primary mr-3">•</span>
-                  <span><strong>Stazione e centro città:</strong> 2 km - 5 minuti in auto</span>
+                  <span>{t('location.distances.center')}</span>
                 </div>
                 <div className="flex items-center">
                   <span className="font-semibold text-primary mr-3">•</span>
-                  <span><strong>Spiaggia:</strong> 5 minuti in auto</span>
+                  <span>{t('location.distances.sea')}</span>
                 </div>
                 <div className="flex items-center">
                   <span className="font-semibold text-primary mr-3">•</span>
-                  <span><strong>Navetta gratuita:</strong> aeroporto/terminal bus/stazione</span>
+                  <span>{t('location.distances.station')}</span>
                 </div>
               </div>
             </div>

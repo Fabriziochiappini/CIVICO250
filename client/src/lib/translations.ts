@@ -44,13 +44,38 @@ export const translations = {
     // Rooms Section
     rooms: {
       title: "Le Nostre Camere",
-      subtitle: "Ogni camera è stata pensata per offrirvi il massimo comfort e relax",
-      viewDetails: "Vedi Dettagli",
+      subtitle: "Quattro camere uniche, ognuna con il proprio carattere e comfort moderni",
+      viewDetails: "Scopri di più",
       bookNow: "Prenota Ora",
-      maxGuests: "Max {count} ospiti",
+      maxGuests: "Fino a {count} ospiti",
       amenities: "Servizi",
       gallery: "Galleria Foto",
       backToRooms: "Torna alle Camere"
+    },
+    
+    // Location Section
+    location: {
+      title: "La nostra posizione",
+      subtitle: "Nel cuore di Pescara, vicino alle principali attrazioni e al bellissimo mare Adriatico",
+      strategic: "Posizione Strategica",
+      description: "Civico 250 si trova in Via Tiburtina Valeria, in una posizione comoda per raggiungere sia il centro città che l'aeroporto. Nelle immediate vicinanze troverai farmacia, autonoleggio, noleggio bici e monopattini, tabaccheria, estetista e bar.",
+      distances: {
+        airport: "Aeroporto: 2 km - 5 minuti",
+        center: "Centro città: 1,5 km - 10 minuti a piedi",
+        sea: "Mare: 1 km - 8 minuti a piedi",
+        station: "Stazione: 2,5 km - 15 minuti"
+      }
+    },
+    
+    // About Preview
+    aboutPreview: {
+      title: "Perché scegliere Civico 250",
+      rating: "Valutazione Eccezionale",
+      reviews: "Recensioni positive",
+      scoreLabel: "Punteggio 9.6/10",
+      familyManaged: "Gestione Familiare",
+      breakfastQuality: "Colazione di qualità",
+      breakfastTypes: "Italiana, senza glutine, a buffet"
     },
     
     // Pricing Section
@@ -326,14 +351,39 @@ export const translations = {
     
     // Rooms Section
     rooms: {
-      title: "Our Rooms",
-      subtitle: "Each room is designed to offer you maximum comfort and relaxation",
-      viewDetails: "View Details",
+      title: "Our Rooms", 
+      subtitle: "Four unique rooms, each with its own character and modern comforts",
+      viewDetails: "Learn more",
       bookNow: "Book Now",
-      maxGuests: "Max {count} guests",
+      maxGuests: "Up to {count} guests",
       amenities: "Amenities",
       gallery: "Photo Gallery",
       backToRooms: "Back to Rooms"
+    },
+    
+    // Location Section
+    location: {
+      title: "Our location",
+      subtitle: "In the heart of Pescara, close to main attractions and the beautiful Adriatic Sea",
+      strategic: "Strategic Position",
+      description: "Civico 250 is located on Via Tiburtina Valeria, in a convenient position to reach both the city center and the airport. In the immediate vicinity you will find pharmacy, car rental, bike and scooter rental, tobacco shop, beautician and bar.",
+      distances: {
+        airport: "Airport: 2 km - 5 minutes",
+        center: "City center: 1.5 km - 10 minutes walk",
+        sea: "Sea: 1 km - 8 minutes walk",
+        station: "Station: 2.5 km - 15 minutes"
+      }
+    },
+    
+    // About Preview
+    aboutPreview: {
+      title: "Why choose Civico 250",
+      rating: "Exceptional Rating",
+      reviews: "Positive Reviews",
+      scoreLabel: "Score 9.6/10",
+      familyManaged: "Family Managed",
+      breakfastQuality: "Quality breakfast",
+      breakfastTypes: "Italian, gluten-free, buffet"
     },
     
     // Pricing Section
@@ -353,6 +403,7 @@ export const translations = {
     // Services Section
     services: {
       title: "Our Services",
+      subtitle: "Everything you need for a perfect stay in the heart of Pescara",
       shuttle: {
         title: "Shuttle Service",
         description: "Airport and train station transfers"
@@ -382,7 +433,7 @@ export const translations = {
     // Testimonials
     testimonials: {
       title: "What Our Guests Say",
-      subtitle: "Our customers' reviews speak for us"
+      subtitle: "Discover what travelers who stayed at B&B Civico 250 say about us"
     },
     
     // About Page
@@ -472,10 +523,9 @@ export const translations = {
       subtitle: "Start your day with authentic flavors of Abruzzo",
       description: "Our breakfast is a journey through the flavors of Abruzzese tradition. Local, fresh and genuine products to start your day in Pescara in the best way.",
       features: {
-        local: "Local Products",
-        fresh: "Fresh Daily",
-        traditional: "Traditional Recipes",
-        variety: "Wide Variety"
+        local: "Quality products",
+        variety: "Sweet and savory",
+        fresh: "Fresh and dried fruit"
       },
       gallery: "Breakfast Gallery"
     },
