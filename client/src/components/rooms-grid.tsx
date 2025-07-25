@@ -14,6 +14,7 @@ interface Room {
   shortDescription: string;
   shortDescriptionEn?: string;
   shortDescriptionDe?: string;
+  shortDescriptionEs?: string;
   maxGuests: number;
   amenities: string[];
   images: string[];
@@ -53,6 +54,7 @@ export function RoomsGrid() {
             <img 
               src={room.images[0]} 
               alt={language === 'de' ? `Zimmer ${room.name}` : 
+                   language === 'es' ? `Habitación ${room.name}` :
                    language === 'it' ? `Camera ${room.name}` : 
                    `Room ${room.name}`}
               className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-200 filter saturate-110 brightness-105"
@@ -68,9 +70,8 @@ export function RoomsGrid() {
               <p className="text-muted-foreground mb-4">
                 {language === 'de' && room.shortDescriptionDe ? room.shortDescriptionDe : 
                  language === 'en' && room.shortDescriptionEn ? room.shortDescriptionEn : 
-                 language === 'es' ? t(`rooms.roomData.${room.slug}.shortDescription`) :
-                 language === 'it' ? room.shortDescription : 
-                 t(`rooms.roomData.${room.slug}.shortDescription`) || room.shortDescription}
+                 language === 'es' && room.shortDescriptionEs ? room.shortDescriptionEs :
+                 room.shortDescription}
               </p>
               <div className="flex flex-wrap gap-2 mb-4">
                 {room.amenities.slice(0, 3).map((amenity, index) => (

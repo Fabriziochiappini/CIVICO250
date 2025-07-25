@@ -817,7 +817,6 @@ export const translations = {
       },
       imageAlts: {
         bridgeOfTheSea: "Bridge of the Sea Pescara",
-```tool_code
         pescaraPort: "Port of Pescara", 
         cascellasShip: "Cascella's Ship",
         abruzzeseArrosticini: "Abruzzese Arrosticini"

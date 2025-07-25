@@ -21,6 +21,8 @@ export const rooms = pgTable("rooms", {
   shortDescriptionEn: text("short_description_en"),
   descriptionDe: text("description_de"),
   shortDescriptionDe: text("short_description_de"),
+  descriptionEs: text("description_es"),
+  shortDescriptionEs: text("short_description_es"),
   maxGuests: integer("max_guests").notNull().default(2),
   amenities: text("amenities").array().notNull().default([]),
   images: text("images").array().notNull().default([]),
