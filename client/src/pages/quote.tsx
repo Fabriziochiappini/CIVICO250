@@ -166,7 +166,7 @@ export default function Quote() {
                       id="email"
                       type="email"
                       {...register("email")}
-                      placeholder={language === 'de' ? "ihre-email@beispiel.com" : language === 'en' ? "your-email@example.com" : "la-tua-email@esempio.com"}
+                      placeholder={language === 'de' ? "ihre-email@beispiel.com" : language === 'en' ? "your-email@example.com" : language === 'es' ? "tu-email@ejemplo.com" : "la-tua-email@esempio.com"}
                       className={errors.email ? "border-destructive" : ""}
                     />
                     {errors.email && (
@@ -219,13 +219,13 @@ export default function Quote() {
                     <Label htmlFor="guests">{t('quote.form.guests')} *</Label>
                     <Select onValueChange={(value) => setValue("guests", parseInt(value))}>
                       <SelectTrigger className={errors.guests ? "border-destructive" : ""}>
-                        <SelectValue placeholder={language === 'de' ? "Auswählen" : language === 'en' ? "Select" : "Seleziona"} />
+                        <SelectValue placeholder={language === 'de' ? "Auswählen" : language === 'en' ? "Select" : language === 'es' ? "Seleccionar" : "Seleziona"} />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="1">{language === 'de' ? "1 Person" : language === 'en' ? "1 person" : "1 persona"}</SelectItem>
-                        <SelectItem value="2">{language === 'de' ? "2 Personen" : language === 'en' ? "2 people" : "2 persone"}</SelectItem>
-                        <SelectItem value="3">{language === 'de' ? "3 Personen" : language === 'en' ? "3 people" : "3 persone"}</SelectItem>
-                        <SelectItem value="4">{language === 'de' ? "4 Personen" : language === 'en' ? "4 people" : "4 persone"}</SelectItem>
+                        <SelectItem value="1">{language === 'de' ? "1 Person" : language === 'en' ? "1 person" : language === 'es' ? "1 persona" : "1 persona"}</SelectItem>
+                        <SelectItem value="2">{language === 'de' ? "2 Personen" : language === 'en' ? "2 people" : language === 'es' ? "2 personas" : "2 persone"}</SelectItem>
+                        <SelectItem value="3">{language === 'de' ? "3 Personen" : language === 'en' ? "3 people" : language === 'es' ? "3 personas" : "3 persone"}</SelectItem>
+                        <SelectItem value="4">{language === 'de' ? "4 Personen" : language === 'en' ? "4 people" : language === 'es' ? "4 personas" : "4 persone"}</SelectItem>
                       </SelectContent>
                     </Select>
                     {errors.guests && (
@@ -239,13 +239,13 @@ export default function Quote() {
                   <Label htmlFor="preferredRoom">{t('quote.form.preferredRoom')}</Label>
                   <Select onValueChange={(value) => setValue("preferredRoom", value)}>
                     <SelectTrigger>
-                      <SelectValue placeholder={language === 'de' ? "Keine Präferenz" : language === 'en' ? "No preference" : "Nessuna preferenza"} />
+                      <SelectValue placeholder={language === 'de' ? "Keine Präferenz" : language === 'en' ? "No preference" : language === 'es' ? "Sin preferencia" : "Nessuna preferenza"} />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="none">{language === 'de' ? "Keine Präferenz" : language === 'en' ? "No preference" : "Nessuna preferenza"}</SelectItem>
+                      <SelectItem value="none">{language === 'de' ? "Keine Präferenz" : language === 'en' ? "No preference" : language === 'es' ? "Sin preferencia" : "Nessuna preferenza"}</SelectItem>
                       {rooms?.map((room) => (
                         <SelectItem key={room.id} value={room.slug}>
-                          {language === 'de' ? "Zimmer" : language === 'en' ? "Room" : "Camera"} {room.name}
+                          {language === 'de' ? "Zimmer" : language === 'en' ? "Room" : language === 'es' ? "Habitación" : "Camera"} {room.name}
                         </SelectItem>
                       ))}
                     </SelectContent>
@@ -273,6 +273,11 @@ export default function Quote() {
                                service.id === 'check-in-personalizzato' ? 'Personalized Check-in' :
                                service.id === 'culla' ? 'Free Baby Crib (Rooms 1, 2, 3)' :
                                service.id === 'taxi' ? 'Taxi (always available)' : service.label)
+                            : language === 'es'
+                            ? (service.id === 'navetta' ? 'Shuttle Aeropuerto Gratuito' :
+                               service.id === 'check-in-personalizzato' ? 'Check-in Personalizado' :
+                               service.id === 'culla' ? 'Cuna Gratuita (Habitaciones 1, 2, 3)' :
+                               service.id === 'taxi' ? 'Taxi (siempre disponible)' : service.label)
                             : service.label}
                         </Label>
                       </div>
@@ -287,7 +292,7 @@ export default function Quote() {
                     id="specialRequests"
                     {...register("specialRequests")}
                     rows={4}
-                    placeholder={language === 'de' ? "Besondere Wünsche oder zusätzliche Informationen..." : language === 'en' ? "Special requests or additional information..." : "Eventuali richieste particolari o informazioni aggiuntive..."}
+                    placeholder={language === 'de' ? "Besondere Wünsche oder zusätzliche Informationen..." : language === 'en' ? "Special requests or additional information..." : language === 'es' ? "Peticiones especiales o información adicional..." : "Eventuali richieste particolari o informazioni aggiuntive..."}
                   />
                 </div>
 
@@ -299,7 +304,7 @@ export default function Quote() {
                     disabled={createQuoteMutation.isPending}
                   >
                     {createQuoteMutation.isPending 
-                      ? (language === 'de' ? "Wird gesendet..." : language === 'en' ? "Sending..." : "Invio in corso...") 
+                      ? (language === 'de' ? "Wird gesendet..." : language === 'en' ? "Sending..." : language === 'es' ? "Enviando..." : "Invio in corso...") 
                       : t('quote.form.submit')}
                   </Button>
                 </div>
@@ -310,7 +315,7 @@ export default function Quote() {
           {/* Contact Info */}
           <Card className="mt-8">
             <CardHeader>
-              <CardTitle>{language === 'de' ? "Benötigen Sie Hilfe?" : language === 'en' ? "Need help?" : "Hai bisogno di aiuto?"}</CardTitle>
+              <CardTitle>{language === 'de' ? "Benötigen Sie Hilfe?" : language === 'en' ? "Need help?" : language === 'es' ? "¿Necesitas ayuda?" : "Hai bisogno di aiuto?"}</CardTitle>
             </CardHeader>
             <CardContent>
               <p className="text-muted-foreground mb-4">
@@ -318,14 +323,16 @@ export default function Quote() {
                   ? "Wenn Sie Fragen haben oder lieber direkt mit uns sprechen möchten, zögern Sie nicht, uns zu kontaktieren."
                   : language === 'en' 
                   ? "If you have questions or prefer to speak directly with us, don't hesitate to contact us."
+                  : language === 'es'
+                  ? "Si tienes preguntas o prefieres hablar directamente con nosotros, no dudes en contactarnos."
                   : "Se hai domande o preferisci parlare direttamente con noi, non esitare a contattarci."}
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
                 <Button variant="outline" asChild>
-                  <a href="tel:3716614341">📞 {language === 'de' ? "Jetzt anrufen" : language === 'en' ? "Call now" : "Chiama ora"}</a>
+                  <a href="tel:3716614341">📞 {language === 'de' ? "Jetzt anrufen" : language === 'en' ? "Call now" : language === 'es' ? "Llamar ahora" : "Chiama ora"}</a>
                 </Button>
                 <Button variant="outline" asChild>
-                  <a href="mailto:Info@bbcivico250pescara.it">✉️ {language === 'de' ? "E-Mail senden" : language === 'en' ? "Send email" : "Invia email"}</a>
+                  <a href="mailto:Info@bbcivico250pescara.it">✉️ {language === 'de' ? "E-Mail senden" : language === 'en' ? "Send email" : language === 'es' ? "Enviar email" : "Invia email"}</a>
                 </Button>
               </div>
             </CardContent>
