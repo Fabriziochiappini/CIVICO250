@@ -266,19 +266,7 @@ export default function Quote() {
                           }
                         />
                         <Label htmlFor={service.id} className="text-sm">
-                          {language === 'de' 
-                            ? t(`quote.form.services.${service.id}`)
-                            : language === 'en'
-                            ? (service.id === 'navetta' ? 'Free Airport Shuttle' : 
-                               service.id === 'check-in-personalizzato' ? 'Personalized Check-in' :
-                               service.id === 'culla' ? 'Free Baby Crib (Rooms 1, 2, 3)' :
-                               service.id === 'taxi' ? 'Taxi (always available)' : service.label)
-                            : language === 'es'
-                            ? (service.id === 'navetta' ? 'Shuttle Aeropuerto Gratuito' :
-                               service.id === 'check-in-personalizzato' ? 'Check-in Personalizado' :
-                               service.id === 'culla' ? 'Cuna Gratuita (Habitaciones 1, 2, 3)' :
-                               service.id === 'taxi' ? 'Taxi (siempre disponible)' : service.label)
-                            : service.label}
+                          {t(`quote.form.services.${service.id}`)}
                         </Label>
                       </div>
                     ))}
