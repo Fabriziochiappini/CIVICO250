@@ -3,11 +3,55 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import { Button } from '@/components/ui/button';
 import { ChevronDown } from 'lucide-react';
 
+const FlagIcon = ({ country, className = "" }: { country: string; className?: string }) => {
+  const flagComponents: Record<string, JSX.Element> = {
+    it: (
+      <div className={`w-6 h-4 rounded-sm border border-gray-300 flex ${className}`}>
+        <div className="w-1/3 bg-green-600"></div>
+        <div className="w-1/3 bg-white"></div>
+        <div className="w-1/3 bg-red-600"></div>
+      </div>
+    ),
+    en: (
+      <div className={`w-6 h-4 rounded-sm border border-gray-300 bg-blue-700 relative ${className}`}>
+        <div className="absolute inset-0 bg-blue-700">
+          <div className="absolute inset-0 flex items-center justify-center">
+            <div className="w-full h-px bg-white"></div>
+          </div>
+          <div className="absolute inset-0 flex justify-center items-center">
+            <div className="w-px h-full bg-white"></div>
+          </div>
+          <div className="absolute top-0 left-0 w-full h-1/2 flex items-end justify-end">
+            <div className="w-1/2 h-px bg-red-600"></div>
+          </div>
+          <div className="absolute bottom-0 right-0 w-1/2 h-1/2 bg-red-600"></div>
+        </div>
+      </div>
+    ),
+    de: (
+      <div className={`w-6 h-4 rounded-sm border border-gray-300 ${className}`}>
+        <div className="w-full h-1/3 bg-black"></div>
+        <div className="w-full h-1/3 bg-red-600"></div>
+        <div className="w-full h-1/3 bg-yellow-400"></div>
+      </div>
+    ),
+    es: (
+      <div className={`w-6 h-4 rounded-sm border border-gray-300 ${className}`}>
+        <div className="w-full h-1/4 bg-red-600"></div>
+        <div className="w-full h-1/2 bg-yellow-400"></div>
+        <div className="w-full h-1/4 bg-red-600"></div>
+      </div>
+    )
+  };
+
+  return flagComponents[country] || flagComponents.it;
+};
+
 const languages = [
-  { code: 'it', flag: '🇮🇹', name: 'Italiano' },
-  { code: 'en', flag: '🇬🇧', name: 'English' },
-  { code: 'de', flag: '🇩🇪', name: 'Deutsch' },
-  { code: 'es', flag: '🇪🇸', name: 'Español' }
+  { code: 'it', name: 'Italiano' },
+  { code: 'en', name: 'English' },
+  { code: 'de', name: 'Deutsch' },
+  { code: 'es', name: 'Español' }
 ];
 
 export function LanguageSwitcher() {
@@ -25,7 +69,7 @@ export function LanguageSwitcher() {
         className="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
         title="Seleziona lingua / Select language"
       >
-        <span className="text-xl">{currentLanguage.flag}</span>
+        <FlagIcon country={currentLanguage.code} />
         <span className="text-sm font-medium hidden sm:inline">
           {currentLanguage.name}
         </span>
@@ -45,7 +89,7 @@ export function LanguageSwitcher() {
                 language === lang.code ? 'bg-primary/10 text-primary font-medium' : 'text-gray-700 dark:text-gray-300'
               }`}
             >
-              <span className="text-lg">{lang.flag}</span>
+              <FlagIcon country={lang.code} />
               <span className="text-sm">{lang.name}</span>
             </button>
           ))}
