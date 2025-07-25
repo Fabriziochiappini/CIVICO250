@@ -82,6 +82,15 @@ function MainRouter() {
       <Route path="/angebot" component={Quote} />
       <Route path="/fruhstuck" component={Breakfast} />
       <Route path="/bewertungen" component={Recensione} />
+      {/* Spanish routes */}
+      <Route path="/habitaciones" component={Rooms} />
+      <Route path="/habitaciones/:slug" component={RoomDetails} />
+      <Route path="/sobre-nosotros" component={About} />
+      <Route path="/contacto" component={Contact} />
+      <Route path="/tarifas" component={Pricing} />
+      <Route path="/presupuesto" component={Quote} />
+      <Route path="/desayuno" component={Breakfast} />
+      <Route path="/resenas" component={Recensione} />
       {/* Common routes */}
       <Route path="/admin" component={Admin} />
       <Route path="/privacy" component={Privacy} />

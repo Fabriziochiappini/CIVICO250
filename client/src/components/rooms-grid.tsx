@@ -49,7 +49,7 @@ export function RoomsGrid() {
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
       {rooms?.map((room) => (
-        <Card key={room.id} className="overflow-hidden hover:shadow-xl transition-shadow duration-200 group cursor-pointer h-full" onClick={() => window.location.href = `${language === 'it' ? '/camere' : '/rooms'}/${room.slug}`}>
+        <Card key={room.id} className="overflow-hidden hover:shadow-xl transition-shadow duration-200 group cursor-pointer h-full" onClick={() => window.location.href = `${language === 'de' ? '/zimmer' : language === 'es' ? '/habitaciones' : language === 'it' ? '/camere' : '/rooms'}/${room.slug}`}>
           <div className="overflow-hidden">
             <img 
               src={room.images[0]} 

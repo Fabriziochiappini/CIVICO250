@@ -17,9 +17,11 @@ interface Room {
   description: string;
   descriptionEn?: string;
   descriptionDe?: string;
+  descriptionEs?: string;
   shortDescription: string;
   shortDescriptionEn?: string;
   shortDescriptionDe?: string;
+  shortDescriptionEs?: string;
   maxGuests: number;
   amenities: string[];
   images: string[];
@@ -31,7 +33,8 @@ export default function RoomDetails() {
   const [, paramsIt] = useRoute("/camere/:slug");
   const [, paramsEn] = useRoute("/rooms/:slug");
   const [, paramsDe] = useRoute("/zimmer/:slug");
-  const slug = paramsIt?.slug || paramsEn?.slug || paramsDe?.slug;
+  const [, paramsEs] = useRoute("/habitaciones/:slug");
+  const slug = paramsIt?.slug || paramsEn?.slug || paramsDe?.slug || paramsEs?.slug;
   const pricingMap = usePricingMap();
   const { t, language } = useLanguage();
 
@@ -65,7 +68,7 @@ export default function RoomDetails() {
       <div className="min-h-screen bg-background flex items-center justify-center">
         <div className="text-center">
           <h1 className="text-3xl font-bold text-foreground mb-4">{t('rooms.details.roomNotFound')}</h1>
-          <Link href={language === 'de' ? "/zimmer" : language === 'it' ? "/camere" : "/rooms"}>
+          <Link href={language === 'de' ? "/zimmer" : language === 'es' ? "/habitaciones" : language === 'it' ? "/camere" : "/rooms"}>
             <Button>{t('rooms.details.backToRooms')}</Button>
           </Link>
         </div>
@@ -80,7 +83,7 @@ export default function RoomDetails() {
     <div className="min-h-screen bg-background">
       {/* Back Button */}
       <div className="max-w-7xl mx-auto container-padding py-8">
-        <Link href={language === 'de' ? "/zimmer" : language === 'it' ? "/camere" : "/rooms"}>
+        <Link href={language === 'de' ? "/zimmer" : language === 'es' ? "/habitaciones" : language === 'it' ? "/camere" : "/rooms"}>
           <Button variant="ghost" size="sm">
             <ArrowLeft size={16} className="mr-2" />
             {t('rooms.details.backToRooms')}
@@ -100,6 +103,7 @@ export default function RoomDetails() {
           <div>
             <h1 className="text-4xl font-bold text-foreground mb-4">
               {language === 'de' ? `Zimmer ${room.name}` : 
+               language === 'es' ? `Habitación ${room.name}` :
                language === 'it' ? `Camera ${room.name}` : 
                `Room ${room.name}`}
             </h1>
@@ -113,6 +117,7 @@ export default function RoomDetails() {
             <p className="text-lg text-muted-foreground mb-8 leading-relaxed">
               {language === 'de' && room.descriptionDe ? room.descriptionDe : 
                language === 'en' && room.descriptionEn ? room.descriptionEn : 
+               language === 'es' && room.descriptionEs ? room.descriptionEs :
                room.description}
             </p>
 
