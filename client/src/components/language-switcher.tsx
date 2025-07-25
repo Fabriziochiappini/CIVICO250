@@ -13,18 +13,33 @@ const FlagIcon = ({ country, className = "" }: { country: string; className?: st
       </div>
     ),
     en: (
-      <div className={`w-6 h-4 rounded-sm border border-gray-300 bg-blue-700 relative ${className}`}>
-        <div className="absolute inset-0 bg-blue-700">
-          <div className="absolute inset-0 flex items-center justify-center">
-            <div className="w-full h-px bg-white"></div>
+      <div className={`w-6 h-4 rounded-sm border border-gray-300 bg-blue-800 relative overflow-hidden ${className}`}>
+        {/* Union Jack in CSS */}
+        <div className="absolute inset-0">
+          {/* White cross */}
+          <div className="absolute top-0 left-0 w-full h-full flex items-center">
+            <div className="w-full h-0.5 bg-white"></div>
           </div>
-          <div className="absolute inset-0 flex justify-center items-center">
-            <div className="w-px h-full bg-white"></div>
+          <div className="absolute top-0 left-0 w-full h-full flex justify-center">
+            <div className="w-0.5 h-full bg-white"></div>
           </div>
-          <div className="absolute top-0 left-0 w-full h-1/2 flex items-end justify-end">
-            <div className="w-1/2 h-px bg-red-600"></div>
+          {/* Red cross */}
+          <div className="absolute top-0 left-0 w-full h-full flex items-center">
+            <div className="w-full h-px bg-red-600"></div>
           </div>
-          <div className="absolute bottom-0 right-0 w-1/2 h-1/2 bg-red-600"></div>
+          <div className="absolute top-0 left-0 w-full h-full flex justify-center">
+            <div className="w-px h-full bg-red-600"></div>
+          </div>
+          {/* Diagonal white lines */}
+          <div className="absolute top-0 left-0 w-full h-full">
+            <div className="absolute top-0 left-0 w-full h-px bg-white transform rotate-45 origin-left"></div>
+            <div className="absolute top-0 right-0 w-full h-px bg-white transform -rotate-45 origin-right"></div>
+          </div>
+          {/* Diagonal red lines */}
+          <div className="absolute top-0 left-0 w-full h-full">
+            <div className="absolute top-1 left-0 w-full h-px bg-red-600 transform rotate-45 origin-left"></div>
+            <div className="absolute top-1 right-0 w-full h-px bg-red-600 transform -rotate-45 origin-right"></div>
+          </div>
         </div>
       </div>
     ),
