@@ -11,7 +11,7 @@ export const translations = {
       contact: "Contatti",
       quote: "Preventivo"
     },
-    
+
     // Hero Section
     hero: {
       title: "Benvenuti al B&B Civico 250",
@@ -20,7 +20,7 @@ export const translations = {
       bookNow: "Prenota Ora",
       viewRooms: "Vedi Camere"
     },
-    
+
     // Intro Section
     intro: {
       title: "La Vostra Casa Lontano da Casa",
@@ -40,7 +40,7 @@ export const translations = {
         }
       }
     },
-    
+
     // Rooms Section
     rooms: {
       title: "Le Nostre Camere",
@@ -138,7 +138,7 @@ export const translations = {
         }
       }
     },
-    
+
     // Location Section
     location: {
       title: "La nostra posizione",
@@ -152,7 +152,7 @@ export const translations = {
         station: "Stazione: 2,5 km - 15 minuti"
       }
     },
-    
+
     // About Preview
     aboutPreview: {
       title: "Perché scegliere Civico 250",
@@ -163,7 +163,7 @@ export const translations = {
       breakfastQuality: "Colazione di qualità",
       breakfastTypes: "Italiana, senza glutine, a buffet"
     },
-    
+
     // Pricing Section
     pricing: {
       title: "Le Nostre Tariffe",
@@ -236,7 +236,7 @@ export const translations = {
         }
       }
     },
-    
+
     // Breakfast Section
     breakfast: {
       title: "La Nostra Colazione",
@@ -280,7 +280,7 @@ export const translations = {
         fresh: "Prodotti preparati freschi ogni giorno per la massima qualità"
       }
     },
-    
+
     // Services Section
     services: {
       title: "I Nostri Servizi",
@@ -309,13 +309,13 @@ export const translations = {
         description: "Consigli e prenotazioni per escursioni locali"
       }
     },
-    
+
     // Testimonials
     testimonials: {
       title: "Cosa Dicono i Nostri Ospiti",
       subtitle: "Le recensioni dei nostri clienti parlano per noi"
     },
-    
+
     // About Page
     about: {
       title: "Chi Siamo",
@@ -358,7 +358,7 @@ export const translations = {
         abruzzeseArrosticini: "Arrosticini Abruzzesi"
       }
     },
-    
+
     // Contact Page
     contact: {
       title: "Contatti",
@@ -402,7 +402,7 @@ export const translations = {
         }
       }
     },
-    
+
     // Quote Page
     quote: {
       title: "Richiedi Preventivo",
@@ -444,7 +444,7 @@ export const translations = {
         }
       }
     },
-    
+
     // Reviews Page
     reviews: {
       title: "Recensioni",
@@ -461,7 +461,7 @@ export const translations = {
       },
       noReviews: "Nessuna recensione disponibile al momento."
     },
-    
+
     // Privacy Page
     privacy: {
       title: "Privacy Policy",
@@ -486,7 +486,7 @@ export const translations = {
         }
       }
     },
-    
+
     // Common
     common: {
       loading: "Caricamento...",
@@ -509,7 +509,7 @@ export const translations = {
       comingSoon: "Prossimamente",
       maintenance: "Sito in manutenzione"
     },
-    
+
     // Footer
     footer: {
       address: "Via Tiburtina Valeria, 250",
@@ -522,14 +522,14 @@ export const translations = {
       privacy: "Privacy Policy",
       terms: "Termini di Servizio"
     },
-    
+
     // Visit Counter
     visitCounter: {
       visits: "Visite",
       totalVisits: "Visite Totali"
     }
   },
-  
+
   en: {
     // Navigation
     nav: {
@@ -542,7 +542,7 @@ export const translations = {
       contact: "Contact",
       quote: "Quote"
     },
-    
+
     // Hero Section
     hero: {
       title: "Welcome to B&B Civico 250",
@@ -551,7 +551,7 @@ export const translations = {
       bookNow: "Book Now",
       viewRooms: "View Rooms"
     },
-    
+
     // Intro Section
     intro: {
       title: "Your Home Away From Home",
@@ -571,7 +571,7 @@ export const translations = {
         }
       }
     },
-    
+
     // Rooms Section
     rooms: {
       title: "Our Rooms", 
@@ -817,12 +817,13 @@ export const translations = {
       },
       imageAlts: {
         bridgeOfTheSea: "Bridge of the Sea Pescara",
+```tool_code
         pescaraPort: "Port of Pescara", 
         cascellasShip: "Cascella's Ship",
         abruzzeseArrosticini: "Abruzzese Arrosticini"
       }
     },
-    
+
     // Location Section
     location: {
       title: "Our location",
@@ -836,7 +837,7 @@ export const translations = {
         station: "Station: 2.5 km - 15 minutes"
       }
     },
-    
+
     // About Preview
     aboutPreview: {
       title: "Why choose Civico 250",
@@ -847,9 +848,9 @@ export const translations = {
       breakfastQuality: "Quality breakfast",
       breakfastTypes: "Italian, gluten-free, buffet"
     },
-    
 
-    
+
+
     // Services Section
     services: {
       title: "Our Services",
@@ -879,15 +880,15 @@ export const translations = {
         description: "Advice and bookings for local excursions"
       }
     },
-    
+
     // Testimonials
     testimonials: {
       title: "What Our Guests Say",
       subtitle: "Discover what travelers who stayed at B&B Civico 250 say about us"
     },
-    
 
-    
+
+
     // Contact Page  
     contact: {
       title: "Contact",
@@ -931,7 +932,7 @@ export const translations = {
         }
       }
     },
-    
+
     // Quote Page
     quote: {
       title: "Request Quote",
@@ -973,9 +974,9 @@ export const translations = {
         }
       }
     },
-    
 
-    
+
+
     // Reviews Page
     reviews: {
       title: "Reviews",
@@ -992,7 +993,7 @@ export const translations = {
       },
       noReviews: "No reviews available at the moment."
     },
-    
+
     // Privacy Page
     privacy: {
       title: "Privacy Policy",
@@ -1017,7 +1018,7 @@ export const translations = {
         }
       }
     },
-    
+
     // Common
     common: {
       loading: "Loading...",
@@ -1040,7 +1041,7 @@ export const translations = {
       comingSoon: "Coming soon",
       maintenance: "Site under maintenance"
     },
-    
+
     // Footer
     footer: {
       address: "Via Tiburtina Valeria, 250",
@@ -1053,7 +1054,7 @@ export const translations = {
       privacy: "Privacy Policy",
       terms: "Terms of Service"
     },
-    
+
     // Visit Counter
     visitCounter: {
       visits: "Visits",
@@ -1073,7 +1074,7 @@ export const translations = {
       contact: "Kontakt",
       quote: "Angebot"
     },
-    
+
     // Hero Section
     hero: {
       title: "Willkommen im B&B Civico 250",
@@ -1082,7 +1083,7 @@ export const translations = {
       bookNow: "Jetzt buchen",
       viewRooms: "Zimmer ansehen"
     },
-    
+
     // Intro Section
     intro: {
       title: "Ihr Zuhause fernab von Zuhause",
@@ -1645,7 +1646,7 @@ export const translations = {
       contact: "Contacto",
       quote: "Presupuesto"
     },
-    
+
     // Hero Section
     hero: {
       title: "Bienvenidos al B&B Civico 250",
@@ -1654,7 +1655,7 @@ export const translations = {
       bookNow: "Reservar Ahora",
       viewRooms: "Ver Habitaciones"
     },
-    
+
     // Intro Section
     intro: {
       title: "Tu Hogar Lejos del Hogar",
@@ -1674,7 +1675,7 @@ export const translations = {
         }
       }
     },
-    
+
     // Rooms Section
     rooms: {
       title: "Nuestras Habitaciones",
@@ -1749,7 +1750,7 @@ export const translations = {
         "WiFi gratuito": "WiFi Gratuito",
         "TV schermo piatto": "TV Pantalla Plana",
         "Aria condizionata": "Aire Acondicionado",
-        "Servizio in camera": "Servicio a la Habitación",
+        "Servizio in camera": "Servicio de Habitación",
         "Minibar": "Minibar"
       },
       includedServices: {
@@ -1772,7 +1773,7 @@ export const translations = {
         }
       }
     },
-    
+
     // Location Section
     location: {
       title: "Nuestra ubicación",
@@ -1786,7 +1787,7 @@ export const translations = {
         station: "Estación: 2,5 km - 15 minutos"
       }
     },
-    
+
     // About Preview
     aboutPreview: {
       title: "Por qué elegir Civico 250",
@@ -1797,7 +1798,7 @@ export const translations = {
       breakfastQuality: "Desayuno de calidad",
       breakfastTypes: "Italiano, sin gluten, buffet"
     },
-    
+
     // Pricing Section
     pricing: {
       title: "Nuestras Tarifas",
@@ -1870,7 +1871,7 @@ export const translations = {
         }
       }
     },
-    
+
     // Breakfast Section
     breakfast: {
       title: "Nuestro Desayuno",
@@ -1914,7 +1915,7 @@ export const translations = {
         fresh: "Productos preparados frescos cada día para la máxima calidad"
       }
     },
-    
+
     // Services Section
     services: {
       title: "Nuestros Servicios",
@@ -1943,13 +1944,13 @@ export const translations = {
         description: "Consejos y reservas para excursiones locales"
       }
     },
-    
+
     // Testimonials
     testimonials: {
       title: "Qué Dicen Nuestros Huéspedes",
       subtitle: "Las reseñas de nuestros clientes hablan por nosotros"
     },
-    
+
     // About Page
     about: {
       title: "Quiénes Somos",
@@ -1992,7 +1993,7 @@ export const translations = {
         abruzzeseArrosticini: "Arrosticini Abruzzeses"
       }
     },
-    
+
     // Contact Page
     contact: {
       title: "Contacto",
@@ -2036,7 +2037,7 @@ export const translations = {
         }
       }
     },
-    
+
     // Quote Page
     quote: {
       title: "Solicitar Presupuesto",
@@ -2078,7 +2079,7 @@ export const translations = {
         }
       }
     },
-    
+
     // Reviews Page
     reviews: {
       title: "Reseñas",
@@ -2095,7 +2096,7 @@ export const translations = {
       },
       noReviews: "No hay reseñas disponibles en este momento."
     },
-    
+
     // Privacy Page
     privacy: {
       title: "Política de Privacidad",
@@ -2120,7 +2121,7 @@ export const translations = {
         }
       }
     },
-    
+
     // Common
     common: {
       loading: "Cargando...",
@@ -2143,7 +2144,7 @@ export const translations = {
       comingSoon: "Próximamente",
       maintenance: "Sitio en mantenimiento"
     },
-    
+
     // Footer
     footer: {
       address: "Via Tiburtina Valeria, 250",
@@ -2156,7 +2157,7 @@ export const translations = {
       privacy: "Política de Privacidad",
       terms: "Términos de Servicio"
     },
-    
+
     // Visit Counter
     visitCounter: {
       visits: "Visitas",

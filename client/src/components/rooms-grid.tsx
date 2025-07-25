@@ -68,6 +68,7 @@ export function RoomsGrid() {
               <p className="text-muted-foreground mb-4">
                 {language === 'de' && room.shortDescriptionDe ? room.shortDescriptionDe : 
                  language === 'en' && room.shortDescriptionEn ? room.shortDescriptionEn : 
+                 language === 'es' ? t(`rooms.roomData.${room.slug}.shortDescription`) :
                  language === 'it' ? room.shortDescription : 
                  t(`rooms.roomData.${room.slug}.shortDescription`) || room.shortDescription}
               </p>
