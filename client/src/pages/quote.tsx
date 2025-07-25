@@ -13,21 +13,22 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
 import { ADDITIONAL_SERVICES } from "@/lib/constants";
+import { useLanguage } from "@/contexts/LanguageContext";
 
-const quoteSchema = z.object({
-  firstName: z.string().min(1, "Nome richiesto"),
-  lastName: z.string().min(1, "Cognome richiesto"),
-  email: z.string().email("Email non valida"),
+const createQuoteSchema = (t: any) => z.object({
+  firstName: z.string().min(1, t('quote.form.validation.firstName')),
+  lastName: z.string().min(1, t('quote.form.validation.lastName')),
+  email: z.string().email(t('quote.form.validation.email')),
   phone: z.string().optional(),
-  checkIn: z.string().min(1, "Data di arrivo richiesta"),
-  checkOut: z.string().min(1, "Data di partenza richiesta"),
-  guests: z.number().min(1, "Numero ospiti richiesto").max(4),
+  checkIn: z.string().min(1, t('quote.form.validation.checkIn')),
+  checkOut: z.string().min(1, t('quote.form.validation.checkOut')),
+  guests: z.number().min(1, t('quote.form.validation.guests')).max(4),
   preferredRoom: z.string().optional(),
   specialRequests: z.string().optional(),
   additionalServices: z.array(z.string()).default([]),
 });
 
-type QuoteFormData = z.infer<typeof quoteSchema>;
+type QuoteFormData = z.infer<ReturnType<typeof createQuoteSchema>>;
 
 interface Room {
   id: number;
@@ -38,10 +39,13 @@ interface Room {
 export default function Quote() {
   const [selectedServices, setSelectedServices] = useState<string[]>([]);
   const { toast } = useToast();
+  const { t, language } = useLanguage();
 
   const { data: rooms } = useQuery<Room[]>({
     queryKey: ["/api/rooms"],
   });
+
+  const quoteSchema = createQuoteSchema(t);
 
   const { register, handleSubmit, formState: { errors }, setValue, watch } = useForm<QuoteFormData>({
     resolver: zodResolver(quoteSchema),
@@ -69,14 +73,14 @@ export default function Quote() {
     },
     onSuccess: () => {
       toast({
-        title: "Richiesta inviata!",
-        description: "Ti contatteremo presto con un preventivo personalizzato.",
+        title: t('quote.form.success'),
+        description: t('quote.form.successDescription'),
       });
     },
     onError: () => {
       toast({
-        title: "Errore",
-        description: "Si è verificato un errore nell'invio della richiesta.",
+        title: t('quote.form.error'),
+        description: t('quote.form.errorDescription'),
         variant: "destructive",
       });
     },
@@ -109,9 +113,9 @@ export default function Quote() {
       <section className="bg-primary text-primary-foreground py-20">
         <div className="max-w-7xl mx-auto container-padding">
           <div className="text-center">
-            <h1 className="text-5xl font-bold mb-6">Richiedi Preventivo</h1>
+            <h1 className="text-5xl font-bold mb-6">{t('quote.title')}</h1>
             <p className="text-xl opacity-90 max-w-2xl mx-auto">
-              Compila il form per ricevere un preventivo personalizzato per il tuo soggiorno
+              {t('quote.subtitle')}
             </p>
           </div>
         </div>
@@ -122,18 +126,18 @@ export default function Quote() {
         <div className="max-w-4xl mx-auto container-padding">
           <Card>
             <CardHeader>
-              <CardTitle>Informazioni per il Preventivo</CardTitle>
+              <CardTitle>{t('quote.form.personalInfo')}</CardTitle>
             </CardHeader>
             <CardContent>
               <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
                 {/* Personal Information */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
-                    <Label htmlFor="firstName">Nome *</Label>
+                    <Label htmlFor="firstName">{t('quote.form.firstName')} *</Label>
                     <Input
                       id="firstName"
                       {...register("firstName")}
-                      placeholder="Il tuo nome"
+                      placeholder={t('quote.form.firstNamePlaceholder')}
                       className={errors.firstName ? "border-destructive" : ""}
                     />
                     {errors.firstName && (
@@ -142,11 +146,11 @@ export default function Quote() {
                   </div>
                   
                   <div>
-                    <Label htmlFor="lastName">Cognome *</Label>
+                    <Label htmlFor="lastName">{t('quote.form.lastName')} *</Label>
                     <Input
                       id="lastName"
                       {...register("lastName")}
-                      placeholder="Il tuo cognome"
+                      placeholder={t('quote.form.lastNamePlaceholder')}
                       className={errors.lastName ? "border-destructive" : ""}
                     />
                     {errors.lastName && (
@@ -157,12 +161,12 @@ export default function Quote() {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
-                    <Label htmlFor="email">Email *</Label>
+                    <Label htmlFor="email">{t('quote.form.email')} *</Label>
                     <Input
                       id="email"
                       type="email"
                       {...register("email")}
-                      placeholder="la-tua-email@esempio.com"
+                      placeholder="ihre-email@beispiel.com"
                       className={errors.email ? "border-destructive" : ""}
                     />
                     {errors.email && (
@@ -171,7 +175,7 @@ export default function Quote() {
                   </div>
                   
                   <div>
-                    <Label htmlFor="phone">Telefono</Label>
+                    <Label htmlFor="phone">{t('quote.form.phone')}</Label>
                     <Input
                       id="phone"
                       type="tel"
@@ -184,7 +188,7 @@ export default function Quote() {
                 {/* Stay Information */}
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                   <div>
-                    <Label htmlFor="checkIn">Data Arrivo *</Label>
+                    <Label htmlFor="checkIn">{t('quote.form.checkIn')} *</Label>
                     <Input
                       id="checkIn"
                       type="date"
@@ -198,7 +202,7 @@ export default function Quote() {
                   </div>
                   
                   <div>
-                    <Label htmlFor="checkOut">Data Partenza *</Label>
+                    <Label htmlFor="checkOut">{t('quote.form.checkOut')} *</Label>
                     <Input
                       id="checkOut"
                       type="date"
@@ -212,16 +216,16 @@ export default function Quote() {
                   </div>
                   
                   <div>
-                    <Label htmlFor="guests">Numero Ospiti *</Label>
+                    <Label htmlFor="guests">{t('quote.form.guests')} *</Label>
                     <Select onValueChange={(value) => setValue("guests", parseInt(value))}>
                       <SelectTrigger className={errors.guests ? "border-destructive" : ""}>
-                        <SelectValue placeholder="Seleziona" />
+                        <SelectValue placeholder={language === 'de' ? "Auswählen" : language === 'en' ? "Select" : "Seleziona"} />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="1">1 persona</SelectItem>
-                        <SelectItem value="2">2 persone</SelectItem>
-                        <SelectItem value="3">3 persone</SelectItem>
-                        <SelectItem value="4">4 persone</SelectItem>
+                        <SelectItem value="1">{language === 'de' ? "1 Person" : language === 'en' ? "1 person" : "1 persona"}</SelectItem>
+                        <SelectItem value="2">{language === 'de' ? "2 Personen" : language === 'en' ? "2 people" : "2 persone"}</SelectItem>
+                        <SelectItem value="3">{language === 'de' ? "3 Personen" : language === 'en' ? "3 people" : "3 persone"}</SelectItem>
+                        <SelectItem value="4">{language === 'de' ? "4 Personen" : language === 'en' ? "4 people" : "4 persone"}</SelectItem>
                       </SelectContent>
                     </Select>
                     {errors.guests && (
@@ -232,16 +236,16 @@ export default function Quote() {
 
                 {/* Room Preference */}
                 <div>
-                  <Label htmlFor="preferredRoom">Preferenza Camera</Label>
+                  <Label htmlFor="preferredRoom">{t('quote.form.preferredRoom')}</Label>
                   <Select onValueChange={(value) => setValue("preferredRoom", value)}>
                     <SelectTrigger>
-                      <SelectValue placeholder="Nessuna preferenza" />
+                      <SelectValue placeholder={language === 'de' ? "Keine Präferenz" : language === 'en' ? "No preference" : "Nessuna preferenza"} />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="none">Nessuna preferenza</SelectItem>
+                      <SelectItem value="none">{language === 'de' ? "Keine Präferenz" : language === 'en' ? "No preference" : "Nessuna preferenza"}</SelectItem>
                       {rooms?.map((room) => (
                         <SelectItem key={room.id} value={room.slug}>
-                          Camera {room.name}
+                          {language === 'de' ? "Zimmer" : language === 'en' ? "Room" : "Camera"} {room.name}
                         </SelectItem>
                       ))}
                     </SelectContent>
@@ -250,7 +254,7 @@ export default function Quote() {
 
                 {/* Additional Services */}
                 <div>
-                  <Label className="text-base font-medium mb-4 block">Servizi Aggiuntivi</Label>
+                  <Label className="text-base font-medium mb-4 block">{t('quote.form.additionalServices')}</Label>
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                     {ADDITIONAL_SERVICES.map((service) => (
                       <div key={service.id} className="flex items-center space-x-2">
@@ -262,7 +266,14 @@ export default function Quote() {
                           }
                         />
                         <Label htmlFor={service.id} className="text-sm">
-                          {service.label}
+                          {language === 'de' 
+                            ? t(`quote.form.services.${service.id}`)
+                            : language === 'en'
+                            ? (service.id === 'navetta' ? 'Free Airport Shuttle' : 
+                               service.id === 'check-in-personalizzato' ? 'Personalized Check-in' :
+                               service.id === 'culla' ? 'Free Baby Crib (Rooms 1, 2, 3)' :
+                               service.id === 'taxi' ? 'Taxi (always available)' : service.label)
+                            : service.label}
                         </Label>
                       </div>
                     ))}
@@ -271,12 +282,12 @@ export default function Quote() {
 
                 {/* Special Requests */}
                 <div>
-                  <Label htmlFor="specialRequests">Richieste Speciali</Label>
+                  <Label htmlFor="specialRequests">{t('quote.form.specialRequests')}</Label>
                   <Textarea
                     id="specialRequests"
                     {...register("specialRequests")}
                     rows={4}
-                    placeholder="Eventuali richieste particolari o informazioni aggiuntive..."
+                    placeholder={language === 'de' ? "Besondere Wünsche oder zusätzliche Informationen..." : language === 'en' ? "Special requests or additional information..." : "Eventuali richieste particolari o informazioni aggiuntive..."}
                   />
                 </div>
 
@@ -287,7 +298,9 @@ export default function Quote() {
                     size="lg" 
                     disabled={createQuoteMutation.isPending}
                   >
-                    {createQuoteMutation.isPending ? "Invio in corso..." : "Invia Richiesta Preventivo"}
+                    {createQuoteMutation.isPending 
+                      ? (language === 'de' ? "Wird gesendet..." : language === 'en' ? "Sending..." : "Invio in corso...") 
+                      : t('quote.form.submit')}
                   </Button>
                 </div>
               </form>
@@ -297,18 +310,22 @@ export default function Quote() {
           {/* Contact Info */}
           <Card className="mt-8">
             <CardHeader>
-              <CardTitle>Hai bisogno di aiuto?</CardTitle>
+              <CardTitle>{language === 'de' ? "Benötigen Sie Hilfe?" : language === 'en' ? "Need help?" : "Hai bisogno di aiuto?"}</CardTitle>
             </CardHeader>
             <CardContent>
               <p className="text-muted-foreground mb-4">
-                Se hai domande o preferisci parlare direttamente con noi, non esitare a contattarci.
+                {language === 'de' 
+                  ? "Wenn Sie Fragen haben oder lieber direkt mit uns sprechen möchten, zögern Sie nicht, uns zu kontaktieren."
+                  : language === 'en' 
+                  ? "If you have questions or prefer to speak directly with us, don't hesitate to contact us."
+                  : "Se hai domande o preferisci parlare direttamente con noi, non esitare a contattarci."}
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
                 <Button variant="outline" asChild>
-                  <a href="tel:3716614341">📞 Chiama ora</a>
+                  <a href="tel:3716614341">📞 {language === 'de' ? "Jetzt anrufen" : language === 'en' ? "Call now" : "Chiama ora"}</a>
                 </Button>
                 <Button variant="outline" asChild>
-                  <a href="mailto:Info@bbcivico250pescara.it">✉️ Invia email</a>
+                  <a href="mailto:Info@bbcivico250pescara.it">✉️ {language === 'de' ? "E-Mail senden" : language === 'en' ? "Send email" : "Invia email"}</a>
                 </Button>
               </div>
             </CardContent>

@@ -1548,15 +1548,27 @@ export const translations = {
         selectRoom: "Zimmer auswählen",
         specialRequests: "Besondere Wünsche (optional)",
         additionalServices: "Zusätzliche Services",
+        firstNamePlaceholder: "Ihr Vorname",
+        lastNamePlaceholder: "Ihr Nachname",
         services: {
-          shuttle: "Flughafen-Shuttle",
-          crib: "Babybett",
-          laundry: "Wäscheservice",
-          bikes: "Fahrradverleih"
+          navetta: "Kostenloser Flughafen-Shuttle",
+          "check-in-personalizzato": "Personalisierter Check-in",
+          culla: "Kostenloses Babybett (Zimmer 1, 2, 3)",
+          taxi: "Taxi (immer verfügbar)"
         },
         submit: "Angebot anfordern",
-        success: "Anfrage erfolgreich gesendet! Wir werden Ihnen so schnell wie möglich antworten.",
-        error: "Fehler beim Senden der Anfrage. Versuchen Sie es erneut."
+        success: "Anfrage erfolgreich gesendet!",
+        successDescription: "Wir werden Ihnen so schnell wie möglich antworten.",
+        error: "Fehler",
+        errorDescription: "Fehler beim Senden der Anfrage. Versuchen Sie es erneut.",
+        validation: {
+          firstName: "Vorname erforderlich",
+          lastName: "Nachname erforderlich",
+          email: "Ungültige E-Mail",
+          checkIn: "Check-in Datum erforderlich",
+          checkOut: "Check-out Datum erforderlich",
+          guests: "Anzahl der Gäste erforderlich"
+        }
       }
     },
 
