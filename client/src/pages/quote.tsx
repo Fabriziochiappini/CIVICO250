@@ -166,7 +166,7 @@ export default function Quote() {
                       id="email"
                       type="email"
                       {...register("email")}
-                      placeholder="ihre-email@beispiel.com"
+                      placeholder="la-tua-email@esempio.com"
                       className={errors.email ? "border-destructive" : ""}
                     />
                     {errors.email && (
