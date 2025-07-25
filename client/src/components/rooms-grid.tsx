@@ -64,6 +64,7 @@ export function RoomsGrid() {
             <div>
               <h3 className="text-2xl font-bold text-foreground mb-2">
                 {language === 'de' ? `Zimmer ${room.name}` : 
+                 language === 'es' ? `Habitación ${room.name}` :
                  language === 'it' ? `Camera ${room.name}` : 
                  `Room ${room.name}`}
               </h3>
