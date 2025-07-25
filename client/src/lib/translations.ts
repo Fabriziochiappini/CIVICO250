@@ -2096,7 +2096,7 @@ export const translations = {
           guests: "Selecciona el número de huéspedes"
         },
         contactHelp: {
-          title: "¿Necesitas ayuda?",
+          title: "Necesitas ayuda?",
           description: "Si tienes preguntas o prefieres hablar directamente con nosotros, no dudes en contactarnos.",
           callNow: "Llamar ahora",
           sendEmail: "Enviar email"
