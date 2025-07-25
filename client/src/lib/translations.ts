@@ -935,47 +935,43 @@ export const translations = {
     // Quote Page
     quote: {
       title: "Request Quote",
-      subtitle: "Fill out the form to receive a personalized quote",
-      step1: "Personal Information",
-      step2: "Stay Details",
-      step3: "Additional Services",
-      step4: "Summary",
-      personalInfo: {
+      subtitle: "Fill out the form to receive a personalized quote for your stay",
+      form: {
+        personalInfo: "Personal Information",
         firstName: "First Name",
         lastName: "Last Name",
         email: "Email",
-        phone: "Phone",
-        country: "Country"
-      },
-      stayDetails: {
+        phone: "Phone (optional)",
+        stayDetails: "Stay Details",
         checkIn: "Check-in",
         checkOut: "Check-out",
         guests: "Number of Guests",
-        room: "Preferred Room",
-        specialRequests: "Special Requests"
-      },
-      additionalServices: {
-        title: "Additional Services",
-        shuttle: "Shuttle Service (€20)",
-        crib: "Baby Crib (€15)",
-        extraBreakfast: "Extra Breakfast (€12)",
-        parking: "Covered Parking (€10)",
-        none: "No additional services"
-      },
-      summary: {
-        title: "Quote Summary",
-        personalInfo: "Personal Information",
-        stayInfo: "Stay Details",
-        services: "Additional Services",
-        submit: "Send Request"
-      },
-      navigation: {
-        next: "Next",
-        previous: "Previous",
-        submit: "Submit"
-      },
-      success: "Request sent successfully! We will contact you soon.",
-      error: "Error sending request"
+        preferredRoom: "Preferred Room (optional)",
+        selectRoom: "Select room",
+        specialRequests: "Special Requests (optional)",
+        additionalServices: "Additional Services",
+        firstNamePlaceholder: "Your first name",
+        lastNamePlaceholder: "Your last name",
+        services: {
+          navetta: "Free Airport Shuttle",
+          "check-in-personalizzato": "Personalized Check-in",
+          culla: "Free Crib (Rooms 1, 2, 3)",
+          taxi: "Taxi (always available)"
+        },
+        submit: "Request Quote",
+        success: "Request sent successfully!",
+        successDescription: "We will respond as soon as possible.",
+        error: "Error",
+        errorDescription: "An error occurred while sending the request. Please try again later.",
+        validation: {
+          firstName: "First name is required",
+          lastName: "Last name is required",
+          email: "Please enter a valid email address",
+          checkIn: "Check-in date is required",
+          checkOut: "Check-out date is required",
+          guests: "Please select number of guests"
+        }
+      }
     },
     
 
