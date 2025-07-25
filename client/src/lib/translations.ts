@@ -406,47 +406,43 @@ export const translations = {
     // Quote Page
     quote: {
       title: "Richiedi Preventivo",
-      subtitle: "Compila il form per ricevere un preventivo personalizzato",
-      step1: "Informazioni Personali",
-      step2: "Dettagli Soggiorno",
-      step3: "Servizi Aggiuntivi",
-      step4: "Riepilogo",
-      personalInfo: {
+      subtitle: "Compila il form per ricevere un preventivo personalizzato per il tuo soggiorno",
+      form: {
+        personalInfo: "Informazioni Personali",
         firstName: "Nome",
         lastName: "Cognome",
         email: "Email",
-        phone: "Telefono",
-        country: "Paese"
-      },
-      stayDetails: {
+        phone: "Telefono (opzionale)",
+        stayDetails: "Dettagli Soggiorno",
         checkIn: "Check-in",
         checkOut: "Check-out",
-        guests: "Numero Ospiti",
-        room: "Camera Preferita",
-        specialRequests: "Richieste Speciali"
-      },
-      additionalServices: {
-        title: "Servizi Aggiuntivi",
-        shuttle: "Servizio Navetta (€20)",
-        crib: "Lettino per bambini (€15)",
-        extraBreakfast: "Colazione Extra (€12)",
-        parking: "Parcheggio Coperto (€10)",
-        none: "Nessun servizio aggiuntivo"
-      },
-      summary: {
-        title: "Riepilogo Preventivo",
-        personalInfo: "Informazioni Personali",
-        stayInfo: "Dettagli Soggiorno",
-        services: "Servizi Aggiuntivi",
-        submit: "Invia Richiesta"
-      },
-      navigation: {
-        next: "Avanti",
-        previous: "Indietro",
-        submit: "Invia"
-      },
-      success: "Richiesta inviata con successo! Vi contatteremo presto.",
-      error: "Errore nell'invio della richiesta"
+        guests: "Numero di Ospiti",
+        preferredRoom: "Camera Preferita (opzionale)",
+        selectRoom: "Seleziona camera",
+        specialRequests: "Richieste Speciali (opzionale)",
+        additionalServices: "Servizi Aggiuntivi",
+        firstNamePlaceholder: "Il tuo nome",
+        lastNamePlaceholder: "Il tuo cognome",
+        services: {
+          navetta: "Navetta Aeroporto Gratuita",
+          "check-in-personalizzato": "Check-in Personalizzato",
+          culla: "Culla Gratuita (Camere 1, 2, 3)",
+          taxi: "Taxi (sempre disponibile)"
+        },
+        submit: "Richiedi Preventivo",
+        success: "Richiesta inviata con successo!",
+        successDescription: "Ti risponderemo il prima possibile.",
+        error: "Errore",
+        errorDescription: "Si è verificato un errore nell'invio della richiesta. Riprova più tardi.",
+        validation: {
+          firstName: "Il nome è obbligatorio",
+          lastName: "Il cognome è obbligatorio",
+          email: "Inserisci un indirizzo email valido",
+          checkIn: "La data di check-in è obbligatoria",
+          checkOut: "La data di check-out è obbligatoria",
+          guests: "Seleziona il numero di ospiti"
+        }
+      }
     },
     
     // Reviews Page
