@@ -1830,7 +1830,7 @@ export const translations = {
       perNight: "por noche",
       includes: "Incluye",
       breakfast: "Desayuno incluido",
-      wifi: "WiFi gratuito",
+      wifi: "Wi-Fi gratuito",
       parking: "Aparcamiento",
       cleaning: "Limpieza diaria",
       whatsIncluded: {
@@ -1843,7 +1843,7 @@ export const translations = {
           description: "Desayuno abundante con productos locales, dulces caseros y especialidades abruzzesas"
         },
         fastWifi: {
-          title: "WiFi Rápido",
+          title: "Wi-Fi Rápido",
           description: "Conexión a internet de alta velocidad gratuita en todas las áreas de la estructura"
         },
         airConditioning: {
