@@ -303,24 +303,18 @@ export default function Quote() {
           {/* Contact Info */}
           <Card className="mt-8">
             <CardHeader>
-              <CardTitle>{language === 'de' ? "Benötigen Sie Hilfe?" : language === 'en' ? "Need help?" : language === 'es' ? "¿Necesitas ayuda?" : "Hai bisogno di aiuto?"}</CardTitle>
+              <CardTitle>{t('quote.form.contactHelp.title')}</CardTitle>
             </CardHeader>
             <CardContent>
               <p className="text-muted-foreground mb-4">
-                {language === 'de' 
-                  ? "Wenn Sie Fragen haben oder lieber direkt mit uns sprechen möchten, zögern Sie nicht, uns zu kontaktieren."
-                  : language === 'en' 
-                  ? "If you have questions or prefer to speak directly with us, don't hesitate to contact us."
-                  : language === 'es'
-                  ? "Si tienes preguntas o prefieres hablar directamente con nosotros, no dudes en contactarnos."
-                  : "Se hai domande o preferisci parlare direttamente con noi, non esitare a contattarci."}
+                {t('quote.form.contactHelp.description')}
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
                 <Button variant="outline" asChild>
-                  <a href="tel:3716614341">📞 {language === 'de' ? "Jetzt anrufen" : language === 'en' ? "Call now" : language === 'es' ? "Llamar ahora" : "Chiama ora"}</a>
+                  <a href="tel:3716614341">📞 {t('quote.form.contactHelp.callNow')}</a>
                 </Button>
                 <Button variant="outline" asChild>
-                  <a href="mailto:Info@bbcivico250pescara.it">✉️ {language === 'de' ? "E-Mail senden" : language === 'en' ? "Send email" : language === 'es' ? "Enviar email" : "Invia email"}</a>
+                  <a href="mailto:Info@bbcivico250pescara.it">✉️ {t('quote.form.contactHelp.sendEmail')}</a>
                 </Button>
               </div>
             </CardContent>

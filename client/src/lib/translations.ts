@@ -441,6 +441,12 @@ export const translations = {
           checkIn: "La data di check-in è obbligatoria",
           checkOut: "La data di check-out è obbligatoria",
           guests: "Seleziona il numero di ospiti"
+        },
+        contactHelp: {
+          title: "Hai bisogno di aiuto?",
+          description: "Se hai domande o preferisci parlare direttamente con noi, non esitare a contattarci.",
+          callNow: "Chiama ora",
+          sendEmail: "Invia email"
         }
       }
     },
@@ -970,6 +976,12 @@ export const translations = {
           checkIn: "Check-in date is required",
           checkOut: "Check-out date is required",
           guests: "Please select number of guests"
+        },
+        contactHelp: {
+          title: "Need help?",
+          description: "If you have questions or prefer to speak directly with us, don't hesitate to contact us.",
+          callNow: "Call now",
+          sendEmail: "Send email"
         }
       }
     },
@@ -1560,6 +1572,12 @@ export const translations = {
           checkIn: "Check-in Datum erforderlich",
           checkOut: "Check-out Datum erforderlich",
           guests: "Anzahl der Gäste erforderlich"
+        },
+        contactHelp: {
+          title: "Benötigen Sie Hilfe?",
+          description: "Wenn Sie Fragen haben oder lieber direkt mit uns sprechen möchten, zögern Sie nicht, uns zu kontaktieren.",
+          callNow: "Jetzt anrufen",
+          sendEmail: "E-Mail senden"
         }
       }
     },
@@ -2076,6 +2094,12 @@ export const translations = {
           checkIn: "La fecha de check-in es obligatoria",
           checkOut: "La fecha de check-out es obligatoria",
           guests: "Selecciona el número de huéspedes"
+        },
+        contactHelp: {
+          title: "¿Necesitas ayuda?",
+          description: "Si tienes preguntas o prefieres hablar directamente con nosotros, no dudes en contactarnos.",
+          callNow: "Llamar ahora",
+          sendEmail: "Enviar email"
         }
       }
     },
