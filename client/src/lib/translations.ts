@@ -2061,7 +2061,8 @@ export const translations = {
           navetta: "Shuttle Aeropuerto Gratuito",
           "check-in-personalizzato": "Check-in Personalizado",
           culla: "Cuna Gratuita (Habitaciones 1, 2, 3)",
-          taxi: "Taxi (siempre disponible)"
+          taxi: "Taxi (siempre disponible)",
+          "wi-fi": "Wi-Fi Gratuito"
         },
         submit: "Solicitar Presupuesto",
         success: "¡Solicitud enviada con éxito!",
