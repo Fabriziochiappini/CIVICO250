@@ -5,13 +5,15 @@ import { Button } from '@/components/ui/button';
 const flagEmojis = {
   it: '🇮🇹',
   en: '🇬🇧',
-  de: '🇩🇪'
+  de: '🇩🇪',
+  es: '🇪🇸'
 };
 
 const languageNames = {
   it: 'Italiano',
   en: 'English',
-  de: 'Deutsch'
+  de: 'Deutsch',
+  es: 'Español'
 };
 
 export function LanguageSwitcher() {
@@ -22,6 +24,8 @@ export function LanguageSwitcher() {
       setLanguage('en');
     } else if (language === 'en') {
       setLanguage('de');
+    } else if (language === 'de') {
+      setLanguage('es');
     } else {
       setLanguage('it');
     }
