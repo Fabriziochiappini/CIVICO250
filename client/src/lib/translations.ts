@@ -372,6 +372,11 @@ export const translations = {
       reception: "Reception:",
       checkin: "Check-in:",
       checkout: "Check-out:",
+      businessHours: {
+        reception: "8:00 - 22:00 su appuntamento",
+        checkin: "15:00 - 23:30",
+        checkout: "06:00 - 10:00"
+      },
       howToReachUs: "Come Raggiungerci",
       howToGetHere: "Come Arrivare",
       howToGetHereSubtitle: "Pescara è facilmente raggiungibile con tutti i mezzi di trasporto",
