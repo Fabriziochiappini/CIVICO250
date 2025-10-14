@@ -525,7 +525,7 @@ export const translations = {
     footer: {
       address: "Via Tiburtina Valeria, 250",
       city: "65128 Pescara, Italia",
-      phone: "+39 333 123 4567",
+      phone: "+39 3716614341",
       email: "info@bbcivico250pescara.it",
       quickLinks: "Link Rapidi",
       followUs: "Seguici",
@@ -1062,7 +1062,7 @@ export const translations = {
     footer: {
       address: "Via Tiburtina Valeria, 250",
       city: "65128 Pescara, Italy",
-      phone: "+39 333 123 4567",
+      phone: "+39 3716614341",
       email: "info@bbcivico250pescara.it",
       quickLinks: "Quick Links",
       followUs: "Follow Us",
@@ -2178,7 +2178,7 @@ export const translations = {
     footer: {
       address: "Via Tiburtina Valeria, 250",
       city: "65128 Pescara, Italia",
-      phone: "+39 333 123 4567",
+      phone: "+39 3716614341",
       email: "info@bbcivico250pescara.it",
       quickLinks: "Enlaces Rápidos",
       followUs: "Síguenos",
