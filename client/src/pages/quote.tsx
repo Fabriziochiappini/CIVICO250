@@ -19,7 +19,7 @@ const createQuoteSchema = (t: any) => z.object({
   firstName: z.string().min(1, t('quote.form.validation.firstName')),
   lastName: z.string().min(1, t('quote.form.validation.lastName')),
   email: z.string().email(t('quote.form.validation.email')),
-  phone: z.string().optional(),
+  phone: z.string().min(1, t('quote.form.validation.phone')),
   checkIn: z.string().min(1, t('quote.form.validation.checkIn')),
   checkOut: z.string().min(1, t('quote.form.validation.checkOut')),
   guests: z.number().min(1, t('quote.form.validation.guests')).max(4),
@@ -175,13 +175,17 @@ export default function Quote() {
                   </div>
                   
                   <div>
-                    <Label htmlFor="phone">{t('quote.form.phone')}</Label>
+                    <Label htmlFor="phone">{t('quote.form.phone')} *</Label>
                     <Input
                       id="phone"
                       type="tel"
                       {...register("phone")}
                       placeholder="+39 123 456 7890"
+                      className={errors.phone ? "border-destructive" : ""}
                     />
+                    {errors.phone && (
+                      <p className="text-sm text-destructive mt-1">{errors.phone.message}</p>
+                    )}
                   </div>
                 </div>
 
