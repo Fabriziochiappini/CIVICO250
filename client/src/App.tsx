@@ -6,6 +6,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
+import { LicenseCodes } from "@/components/license-codes";
 import { CookieBanner } from "@/components/cookie-banner";
 import { MaintenancePage } from "@/components/maintenance-page";
 import { BannerDisplay } from "@/components/banner-display";
@@ -110,6 +111,7 @@ function App() {
             <main className="flex-1">
               <Router />
             </main>
+            <LicenseCodes />
             <Footer />
             <BannerDisplay position="mobile-bottom" />
           </div>
